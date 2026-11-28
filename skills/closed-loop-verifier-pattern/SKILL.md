@@ -1,6 +1,6 @@
 ---
 name: closed-loop-verifier-pattern
-description: Use when implementing closed-loop agent verification — deployed app behaving is the ONLY signal that closes the loop; runtime verifiers drive live app; mocks prove nothing. Triggers on "closed loop verifier", "deployed app verification", "runtime verification", "not mocks", "screenshot driven testing".
+description: Use when implementing closed-loop agent verification — deployed app behaving is the ONLY signal that closes the loop; runtime verifiers drive live app; mocks prove nothing. Triggers on "closed loop verifier", "deployed app verification", "runtime verification", "not mocks", "screenshot driven testing", "TestSprite", "testsprite cli", "verificador de app deployed".
 metadata:
   origin: ECC
   source_docs:
@@ -9,7 +9,6 @@ metadata:
     - https://pptr.dev
   video_source: "EIiXhCaZ4rw - I Mathematically CALCULATED the worth of Codex & Claude Code PLANS (AI Code King)"
   related_skills:
-    - testsprite-cli-integration
     - loop-design-check
     - verification-loop
     - gan-style-harness
@@ -40,6 +39,26 @@ Runtime verifiers (TestSprite, Playwright, Puppeteer) drive o **app deployed com
 - Mock-based testing é suficiente → use testing library padrão
 - Verificação design-time → use `verification-loop`, `loop-design-check`
 
+## Validação Oficial (2026-09-09)
+
+| Claim | Status | Fonte |
+|---|---|---|
+| CLI: `npm install -g @testsprite/testsprite-cli` | ✅ | npm registry |
+| `testsprite setup` + `testsprite auth status` | ✅ | docs testsprite |
+| Drive live app como usuário real, screenshot de falha | ✅ | Vídeo + docs |
+| Open source Apache 2.0; Node 20.19+/22.13+/24+ | ✅ | GitHub + docs |
+
+## Instalação e Setup (TestSprite)
+
+```bash
+node --version  # >= 20.19 || >= 22.13 || >= 24
+npm install -g @testsprite/testsprite-cli
+testsprite setup   # cola API key do dashboard (mostra uma vez só)
+testsprite auth status  # → Connected: true
+```
+
+Alternativa sem dependência extra: `PlaywrightVerifier` em `references/implementation.md` (drive live app com `npx playwright test`).
+
 ---
 
 ## Conceito Central
@@ -62,3 +81,19 @@ CLOSED-LOOP (correto):   Generate → Deploy (real) → Verify (real) → PASS (
 ---
 
 ## Anti-Patterns
+
+- **Verificar local, shipar sem deploy real** — green em mock não prova nada
+- **Testar só `localhost`** — verifier precisa de URL deployed, como usuário real
+- **Auto-patch sem screenshot** — corre cego; sempre anexe screenshot + erro ao prompt de patch
+- **Refactor amplo no patch** — corrigir só a falha específica; risco de regressions novas
+- **Pass-threshold fraco** — TestSprite é binário; use `1.0`
+- **Trust no `returncode` sem ler output** — registrar `test_output` + `error_details` para auditoria
+
+## Fontes
+
+- https://github.com/testsprite/testsprite-cli
+- https://www.npmjs.com/package/@testsprite/testsprite-cli
+- https://playwright.dev
+- https://pptr.dev
+
+Vídeo: `EIiXhCaZ4rw - I Mathematically CALCULATED the worth of Codex & Claude Code PLANS (AI Code King)`.

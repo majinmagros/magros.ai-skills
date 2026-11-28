@@ -1,27 +1,27 @@
 # Auditoria de Skills — Scorecard de Clareza e Saude
 
-> Gerado automaticamente em 2026-10-15 | Projeto: magros.ai-skills | Total: 499 pastas em skills/
+> Gerado automaticamente em 2026-11-28 | Projeto: magros.ai-skills | Total: 517 pastas em skills/
 
 ## Resumo Executivo
 
-- **Media geral:** 99.2/100 (boa — acima do 80 desejavel para corpus premium)
+- **Media geral:** 98.9/100 (boa — acima do 80 desejavel para corpus premium)
 - **Pastas sem SKILL.md:** 0 (quebradas, score 0)
-- **Description sem gatilho quando usar:** 10 / 499 (2.0%) — **padrao critico**
+- **Description sem gatilho quando usar:** 13 / 517 (2.5%) — **padrao critico**
 - **Description com literal block | :** 0 (quebra renderers flat-table)
-- **SKILL.md >200 linhas:** 0 (0.0%) | >500 linhas: 0
-- **Com progressive disclosure (references/scripts):** 206 / 499 (41.3%) — 85% sao monolitos
-- **Distribuicao por faixa:** 0-19:0 | 20-39:0 | 40-59:0 | 60-79:5 | 80-99:31
-- **Conclusao:** Corpus sofre de **inflacao quantitativa** (499 pastas) sem curadoria de foco; 0.0% violam regra de ouro <=200 linhas e 2.0% nao disparam por falta de gatilho. Qualidade media aceitavel, mas cauda longa de skills fracas arrasta discoverability.
+- **SKILL.md >200 linhas:** 1 (0.2%) | >500 linhas: 0
+- **Com progressive disclosure (references/scripts):** 211 / 517 (40.8%) — 85% sao monolitos
+- **Distribuicao por faixa:** 0-19:0 | 20-39:0 | 40-59:0 | 60-79:6 | 80-99:46
+- **Conclusao:** Corpus sofre de **inflacao quantitativa** (517 pastas) sem curadoria de foco; 0.2% violam regra de ouro <=200 linhas e 2.5% nao disparam por falta de gatilho. Qualidade media aceitavel, mas cauda longa de skills fracas arrasta discoverability.
 
 ## Padroes Repetidos (encontrados no conjunto)
 
 | Padrao | Evidencia | Impacto | Acao sistemica |
 |---|---|---|---|
-| Descriptions sem gatilho | 10 skills (2.0%) sem Use when/quando | Skills nunca auto-ativam | Reescrever todas com formula Use when + Triggers on |
+| Descriptions sem gatilho | 13 skills (2.5%) sem Use when/quando | Skills nunca auto-ativam | Reescrever todas com formula Use when + Triggers on |
 | Literal block pipe em description | 0 skills | Quebra renderers flat-table | Trocar pipe por > (folded) |
-| Monolitos >200 linhas | 0 skills | Custo tokens alto, sem disclosure | Fatiar e mover para references/ |
+| Monolitos >200 linhas | 1 skills | Custo tokens alto, sem disclosure | Fatiar e mover para references/ |
 | Mega-monolitos >500 linhas | 0 skills | Impossivel manter | Quebrar em 2-4 skills focadas |
-| Sem progressive disclosure | 293 sem references/scripts | Tudo no SKILL.md | Criar references/ |
+| Sem progressive disclosure | 306 sem references/scripts | Tudo no SKILL.md | Criar references/ |
 | Clusters duplicados | threejs(7), security(11), testing(12), homelab(5), healthcare(5), claude(9) | Overlap e confusao roteamento | Fundir ou diferenciar com Nao use para cruzado |
 | Name != pasta | 6 skills | Quebra tooling | Renomear frontmatter |
 
@@ -29,36 +29,36 @@
 
 | # | Score | Linhas | Skill | Origem | Maior Correcao | Motivos |
 |---|---|---|---|---|---|---|
-| 1 | **73** | 70 | `claude-admin-model-governance` | projeto | Reescrever description com Use when + triggers concretos | sem gatilho quando usar; sem exemplos |
-| 2 | **73** | 54 | `proposta-comercial-auto` | projeto | Reescrever description com Use when + triggers concretos | sem gatilho quando usar; desc longa; sem exemplos |
-| 3 | **73** | 50 | `repurpose-shorts-dm-funnel` | projeto | Reescrever description com Use when + triggers concretos | sem gatilho quando usar; desc longa; sem exemplos |
-| 4 | **73** | 53 | `support-agent-report-card` | projeto | Reescrever description com Use when + triggers concretos | sem gatilho quando usar; desc longa; sem exemplos |
-| 5 | **73** | 117 | `system-one-judgment-triage` | projeto | Reescrever description com Use when + triggers concretos | sem gatilho quando usar; desc longa; sem exemplos |
-| 6 | **80** | 112 | `context-ledger-sync` | projeto | Reescrever description com Use when + triggers concretos | sem gatilho quando usar |
-| 7 | **80** | 61 | `episode-planner-and-script` | projeto | Reescrever description com Use when + triggers concretos | sem gatilho quando usar |
-| 8 | **80** | 85 | `multi-source-researcher` | projeto | Reescrever description com Use when + triggers concretos | sem gatilho quando usar |
-| 9 | **80** | 107 | `post-production-pipeline` | projeto | Reescrever description com Use when + triggers concretos | sem gatilho quando usar |
-| 10 | **80** | 109 | `whatsapp-link-collector` | projeto | Reescrever description com Use when + triggers concretos | sem gatilho quando usar |
-| 11 | **93** | 42 | `agent-misbehavior-controls` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | sem exemplos |
-| 12 | **93** | 53 | `agentic-benchmark-top5` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | sem exemplos |
-| 13 | **93** | 39 | `attention-architecture` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | desc longa; sem exemplos |
-| 14 | **93** | 60 | `cartao-pontos-optimizer` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | desc longa; sem exemplos |
-| 15 | **93** | 70 | `caveman-saida-enxuta` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | desc longa; sem exemplos |
-| 16 | **93** | 59 | `claude-safety-monitoring-window` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | sem exemplos |
-| 17 | **93** | 70 | `claude-zero-retention-frontier` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | sem exemplos |
-| 18 | **93** | 36 | `codebase-mapa-indexado` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | sem exemplos |
-| 19 | **93** | 50 | `codex-subscription-offload` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | desc longa; sem exemplos |
-| 20 | **93** | 37 | `design-code-drift-ci` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | desc longa; sem exemplos |
-| 21 | **93** | 36 | `design-in-repo` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | desc longa; sem exemplos |
-| 22 | **93** | 55 | `drive-screen-os-control` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | desc longa; sem exemplos |
-| 23 | **93** | 36 | `funil-cro-watch` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | sem exemplos |
-| 24 | **93** | 41 | `google-adk-patterns` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | sem exemplos |
-| 25 | **93** | 44 | `harness-arena-comparison` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | sem exemplos |
-| 26 | **93** | 66 | `health-coach-wearables` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | desc longa; sem exemplos |
-| 27 | **93** | 84 | `junior-seniorizado-playbook` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | sem exemplos |
-| 28 | **93** | 40 | `knowledge-work-proxy-eval` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | sem exemplos |
-| 29 | **93** | 63 | `linkedin-inbox-triage` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | desc longa; sem exemplos |
-| 30 | **93** | 37 | `mcp-local-bridge` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | desc longa; sem exemplos |
+| 1 | **73** | 53 | `chatgpt-work-dot-team` | projeto | Reescrever description com Use when + triggers concretos | sem gatilho quando usar; desc longa; sem exemplos |
+| 2 | **73** | 70 | `claude-admin-model-governance` | projeto | Reescrever description com Use when + triggers concretos | sem gatilho quando usar; sem exemplos |
+| 3 | **73** | 54 | `proposta-comercial-auto` | projeto | Reescrever description com Use when + triggers concretos | sem gatilho quando usar; desc longa; sem exemplos |
+| 4 | **73** | 51 | `repurpose-shorts-dm-funnel` | projeto | Reescrever description com Use when + triggers concretos | sem gatilho quando usar; desc longa; sem exemplos |
+| 5 | **73** | 53 | `support-agent-report-card` | projeto | Reescrever description com Use when + triggers concretos | sem gatilho quando usar; desc longa; sem exemplos |
+| 6 | **73** | 141 | `system-one-judgment-triage` | projeto | Reescrever description com Use when + triggers concretos | sem gatilho quando usar; desc longa; sem exemplos |
+| 7 | **80** | 112 | `context-ledger-sync` | projeto | Reescrever description com Use when + triggers concretos | sem gatilho quando usar |
+| 8 | **80** | 61 | `episode-planner-and-script` | projeto | Reescrever description com Use when + triggers concretos | sem gatilho quando usar |
+| 9 | **80** | 105 | `gemini-notebook-video` | projeto | Reescrever description com Use when + triggers concretos | sem gatilho quando usar; desc longa |
+| 10 | **80** | 85 | `multi-source-researcher` | projeto | Reescrever description com Use when + triggers concretos | sem gatilho quando usar |
+| 11 | **80** | 107 | `post-production-pipeline` | projeto | Reescrever description com Use when + triggers concretos | sem gatilho quando usar |
+| 12 | **80** | 138 | `rea-reverse-engineering` | projeto | Reescrever description com Use when + triggers concretos | sem gatilho quando usar; desc curta |
+| 13 | **80** | 109 | `whatsapp-link-collector` | projeto | Reescrever description com Use when + triggers concretos | sem gatilho quando usar |
+| 14 | **81** | 218 | `hyperframes-codex-video` | projeto | Criar references/ para detalhes e reduzir SKILL.md | desc longa; >200 linhas; sem disclosure |
+| 15 | **86** | 70 | `elephant-goldfish-review` | projeto | Adicionar secao ## Quando Ativar com 4-5 gatilhos literais | desc longa; sem secao Quando Ativar; sem exemplos |
+| 16 | **93** | 42 | `agent-misbehavior-controls` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | sem exemplos |
+| 17 | **93** | 51 | `agentes-proativos-duraveis` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | desc longa; sem exemplos |
+| 18 | **93** | 53 | `agentic-benchmark-top5` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | sem exemplos |
+| 19 | **93** | 39 | `attention-architecture` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | desc longa; sem exemplos |
+| 20 | **93** | 70 | `carrossel-autopilot` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | desc longa; sem exemplos |
+| 21 | **93** | 60 | `cartao-pontos-optimizer` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | desc longa; sem exemplos |
+| 22 | **93** | 70 | `caveman-saida-enxuta` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | desc longa; sem exemplos |
+| 23 | **93** | 92 | `character-sheet-consistency` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | desc longa; sem exemplos |
+| 24 | **93** | 59 | `claude-safety-monitoring-window` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | sem exemplos |
+| 25 | **93** | 70 | `claude-zero-retention-frontier` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | sem exemplos |
+| 26 | **93** | 36 | `codebase-mapa-indexado` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | sem exemplos |
+| 27 | **93** | 50 | `codex-subscription-offload` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | desc longa; sem exemplos |
+| 28 | **93** | 35 | `context-handoff-compact` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | sem exemplos |
+| 29 | **93** | 37 | `design-code-drift-ci` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | desc longa; sem exemplos |
+| 30 | **93** | 36 | `design-in-repo` | projeto | Revisar descricao e adicionar 1 exemplo copiavel | desc longa; sem exemplos |
 
 > Correcao de maior valor = a unica mudanca que mais aumenta score/impacto.
 
@@ -74,12 +74,12 @@
 | 6 | 100 | 73 | `ads-reporter-multi` | description com gatilho, <=200 linhas, tem Quando Ativar + exemplos |
 | 7 | 100 | 74 | `aeo-geo-visibility` | description com gatilho, <=200 linhas, tem Quando Ativar + exemplos |
 | 8 | 100 | 50 | `agent-architecture-audit` | description com gatilho, <=200 linhas, tem Quando Ativar + exemplos |
-| 9 | 100 | 70 | `agent-browser` | description com gatilho, <=200 linhas, tem Quando Ativar + exemplos |
+| 9 | 100 | 80 | `agent-browser` | description com gatilho, <=200 linhas, tem Quando Ativar + exemplos |
 | 10 | 100 | 74 | `agent-commerce-interface` | description com gatilho, <=200 linhas, tem Quando Ativar + exemplos |
 | 11 | 100 | 74 | `agent-cost-optimization-batch` | description com gatilho, <=200 linhas, tem Quando Ativar + exemplos |
 | 12 | 100 | 81 | `agent-eval` | description com gatilho, <=200 linhas, tem Quando Ativar + exemplos |
-| 13 | 100 | 126 | `agent-guardrails` | description com gatilho, <=200 linhas, tem Quando Ativar + exemplos |
-| 14 | 100 | 109 | `agent-harness-construction` | description com gatilho, <=200 linhas, tem Quando Ativar + exemplos |
+| 13 | 100 | 139 | `agent-guardrails` | description com gatilho, <=200 linhas, tem Quando Ativar + exemplos |
+| 14 | 100 | 130 | `agent-harness-construction` | description com gatilho, <=200 linhas, tem Quando Ativar + exemplos |
 | 15 | 100 | 65 | `agent-introspection-debugging` | description com gatilho, <=200 linhas, tem Quando Ativar + exemplos |
 
 ## Clusters de Overlap — Analise de Deduplicacao
@@ -99,7 +99,7 @@
 - **Workflows (8)**: `claude-voice-workflow`, `dmux-workflows`, `dynamic-workflow-mode`, `git-workflow`, `memory-import-workflow`, `mle-workflow`, `tdd-workflow`, `workflows`
   - *Diagnostico:* workflows vs dynamic-workflow-mode vs dmux-workflows sao confusos. Acao: renomear descriptions para escopo claro.
 
-## Tabela Completa (condensada) — Todas as 499 skills por faixa
+## Tabela Completa (condensada) — Todas as 517 skills por faixa
 
 ### Faixa 0-39 (Critica - 0 skills)
 
@@ -107,11 +107,11 @@
 > Amostra:
 ... +-15 outras
 
-### Faixa 60-79 (Regular - 5 skills)
-Amostra: `claude-admin-model-governance`(73), `proposta-comercial-auto`(73), `repurpose-shorts-dm-funnel`(73), `support-agent-report-card`(73), `system-one-judgment-triage`(73) ...
+### Faixa 60-79 (Regular - 6 skills)
+Amostra: `chatgpt-work-dot-team`(73), `claude-admin-model-governance`(73), `proposta-comercial-auto`(73), `repurpose-shorts-dm-funnel`(73), `support-agent-report-card`(73), `system-one-judgment-triage`(73) ...
 
-### Faixa 80-99 & 100 (Boa/Excelente - 494 skills)
-Amostra 100pts: `12-factor-agents`, `a2a-interoperability`, `accessibility`, `ads-creative-factory`, `ads-operator`, `ads-reporter-multi`, `aeo-geo-visibility`, `agent-architecture-audit`, `agent-browser`, `agent-commerce-interface`, `agent-cost-optimization-batch`, `agent-eval`, `agent-guardrails`, `agent-harness-construction`, `agent-introspection-debugging` ... (463 com 100pts)
+### Faixa 80-99 & 100 (Boa/Excelente - 511 skills)
+Amostra 100pts: `12-factor-agents`, `a2a-interoperability`, `accessibility`, `ads-creative-factory`, `ads-operator`, `ads-reporter-multi`, `aeo-geo-visibility`, `agent-architecture-audit`, `agent-browser`, `agent-commerce-interface`, `agent-cost-optimization-batch`, `agent-eval`, `agent-guardrails`, `agent-harness-construction`, `agent-introspection-debugging` ... (465 com 100pts)
 
 ## Plano de Correcao Priorizado (ordem de esforco x ganho)
 

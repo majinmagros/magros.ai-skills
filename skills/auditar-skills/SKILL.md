@@ -68,7 +68,7 @@ Para cada description, rode 3 testes antes de aprovar:
 2. **Paráfrase** — 3 formas diferentes de pedir a mesma coisa disparam? Se não, amplie sem virar genérico.
 3. **Negativo** — 2 pedidos parecidos-mas-diferentes NÃO disparam? Se disparam, estreite + declare non-triggers explícitos.
 
-Reescrita: 1 verbo de ação + objeto + contexto de quando usar + non-trigger. Ver o lado autor em `skill-creator-methodology` (§ 4 práticas Anthropic).
+Reescrita: 1 verbo de ação + objeto + contexto de quando usar + non-trigger. Ver o lado autor em `criar-skill` (§ 7.1 práticas Anthropic).
 
 ## 4c. Teste dial — valores duros por 100 palavras (Fase 2, 26/09/2026)
 

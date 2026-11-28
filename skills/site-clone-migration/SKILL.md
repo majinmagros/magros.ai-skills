@@ -1,6 +1,6 @@
 ---
 name: site-clone-migration
-description: "Use when cloning any existing website into a new stack with Claude Code: extract screenshots plus HTML/fonts/colors, download assets, rebuild section by section with parallel agents, and verify with visual diff. Triggers on \"clone website\", \"site clone\", \"wordpress migration\", \"restack site\". Non-triggers: designing a new site from scratch (use cloud-design-prototyping). Outcome: a Next/React plus Tailwind plus TS repo that matches the source layout section by section."
+description: "Use when cloning any existing website into a new stack with Claude Code: extract screenshots plus HTML/fonts/colors, download assets, rebuild section by section with parallel agents, and verify with visual diff. Triggers on \"clone website\", \"site clone\", \"wordpress migration\", \"restack site\". Non-triggers: designing a new site from scratch (use cloud-design). Outcome: a Next/React plus Tailwind plus TS repo that matches the source layout section by section."
 metadata:
   origin: ECC
 ---
@@ -50,6 +50,21 @@ a Next/React + Tailwind + TS repo. Includes a WordPress -> repo exit path.
    200 in the new app.
 8. Ship gate: full-page diff plus link check plus build pass. No merge
    while any section diff is open.
+
+## Animated and 3D pages
+
+Screenshot diff não cobre motion: uma cena Three.js/Rive parada pode dar diff
+zero e ficar errada no play. (Fonte: Gustavo Campelo `hADqyWY8Oqo`, skill
+`Reanimate`.)
+
+1. Identifique o runtime no HTML: `<canvas>` + `three` no bundle = Three.js;
+   `.riv` = Rive; GSAP/ScrollTrigger = timeline de scroll.
+2. Capture motion: screen recording de 10–20s rolando a seção, mais a URL.
+3. Reconstrua com a **mesma** lib (Three.js com Three.js, Rive com Rive) —
+   reimplementar em CSS/WebGL cru vira drift.
+4. Diff de motion: amostre 5–8 frames do recording e compare com frames
+   equivalentes do rebuild. Gate: ≤2% de diferença visual por frame; acima
+   disso, ajuste câmera/curva de easing antes de seguir.
 
 ## Section Acceptance
 
