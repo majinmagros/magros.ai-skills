@@ -1,6 +1,6 @@
 ---
 name: agent-guardrails
-description: Use when designing security for LLM agents and agentic applications — protecting them from prompt injection, jailbreaking, data exfiltration, and malicious tool calls. Triggers on "proteger o agente", "prompt injection", "jailbreak", "guard rails", "guardrail", "segurança de agente de IA", "agente recebeu prompt malicioso", "proteger API de agente", "evitar que a IA faça besteira". Covers layered defenses (input intent-checking, output filtering, tool allowlists, scope enforcement, human approval gates), read-only-first rollout with kill switch, pre-automation pain check, and metric accountability, and how to apply them in Claude Code, Codex, and custom agents.
+description: Use when designing or hardening security for LLM agents and agentic applications — protecting them from prompt injection, jailbreaking, data exfiltration, over-action, and malicious tool calls. Triggers on "proteger o agente", "prompt injection", "jailbreak", "guard rails", "guardrail", "agent guardrails", "agent safety guards", "prevenir over-action agente", "segurança agente LLM", "segurança de agente de IA", "agente recebeu prompt malicioso", "proteger API de agente", "evitar que a IA faça besteira". Covers layered defenses (input intent-checking, output filtering, tool allowlists, scope enforcement, human approval gates), read-only-first rollout with kill switch, full tool-invocation logging, deterministic hooks, adversarial testing, pre-automation pain check, and metric accountability, in Claude Code, Codex, and custom agents.
 metadata:
   origin: ECC
 ---
@@ -70,6 +70,19 @@ Fonte: Nate Herk `@nateherk/Ktnwygcnd8U` ("Claude Code is Starting To Get Danger
 ### Camada 4 — Rede e integrações (MCP/A2A)
 
 - **MCP/A2A remotos são inputs não confiáveis**: todo tool result/artefato de
+  outro agente entra como dado rotulado. Nunca herda autoridade do chamador;
+  valide schema e escopo antes de agir sobre ele.
+
+### Camada 5 — Log, hooks e teste adversarial
+
+- **Log completo**: registre toda tool invocation com contexto (quem pediu,
+  argumentos, resultado, aprovação). Sem trilha, não há auditoria nem métrica.
+- **Hooks determinísticos**: use `PreToolUse`/`PostToolUse` para impor allowlist
+  e redlines em código, não só em prosa. Regra de prompt é intenção; hook é
+  garantia (ver `rules-to-hooks-auditor`).
+- **Teste adversarial contínuo**: rode inputs maliciosos e edge cases
+  regularmente (injeção, jailbreak, over-action, exfiltração). Gate verde é
+  evidência só se o teste adversário rodou.
 
 ## Fronteira de chamada (Batch 16, #46)
 

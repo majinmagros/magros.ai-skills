@@ -1,5 +1,16 @@
 [
   {
+    "name": "chatgpt-work-dot-team",
+    "score": 73,
+    "lines": 53,
+    "reasons": [
+      "sem gatilho quando usar",
+      "desc longa",
+      "sem exemplos"
+    ],
+    "fix": "Reescrever description com Use when + triggers concretos"
+  },
+  {
     "name": "claude-admin-model-governance",
     "score": 73,
     "lines": 70,
@@ -23,7 +34,7 @@
   {
     "name": "repurpose-shorts-dm-funnel",
     "score": 73,
-    "lines": 50,
+    "lines": 51,
     "reasons": [
       "sem gatilho quando usar",
       "desc longa",
@@ -45,7 +56,7 @@
   {
     "name": "system-one-judgment-triage",
     "score": 73,
-    "lines": 117,
+    "lines": 141,
     "reasons": [
       "sem gatilho quando usar",
       "desc longa",
@@ -72,6 +83,16 @@
     "fix": "Reescrever description com Use when + triggers concretos"
   },
   {
+    "name": "gemini-notebook-video",
+    "score": 80,
+    "lines": 105,
+    "reasons": [
+      "sem gatilho quando usar",
+      "desc longa"
+    ],
+    "fix": "Reescrever description com Use when + triggers concretos"
+  },
+  {
     "name": "multi-source-researcher",
     "score": 80,
     "lines": 85,
@@ -90,6 +111,16 @@
     "fix": "Reescrever description com Use when + triggers concretos"
   },
   {
+    "name": "rea-reverse-engineering",
+    "score": 80,
+    "lines": 138,
+    "reasons": [
+      "sem gatilho quando usar",
+      "desc curta"
+    ],
+    "fix": "Reescrever description com Use when + triggers concretos"
+  },
+  {
     "name": "whatsapp-link-collector",
     "score": 80,
     "lines": 109,
@@ -99,10 +130,42 @@
     "fix": "Reescrever description com Use when + triggers concretos"
   },
   {
+    "name": "hyperframes-codex-video",
+    "score": 81,
+    "lines": 218,
+    "reasons": [
+      "desc longa",
+      ">200 linhas",
+      "sem disclosure"
+    ],
+    "fix": "Criar references/ para detalhes e reduzir SKILL.md"
+  },
+  {
+    "name": "elephant-goldfish-review",
+    "score": 86,
+    "lines": 70,
+    "reasons": [
+      "desc longa",
+      "sem secao Quando Ativar",
+      "sem exemplos"
+    ],
+    "fix": "Adicionar secao ## Quando Ativar com 4-5 gatilhos literais"
+  },
+  {
     "name": "agent-misbehavior-controls",
     "score": 93,
     "lines": 42,
     "reasons": [
+      "sem exemplos"
+    ],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
+    "name": "agentes-proativos-duraveis",
+    "score": 93,
+    "lines": 51,
+    "reasons": [
+      "desc longa",
       "sem exemplos"
     ],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
@@ -127,6 +190,16 @@
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
+    "name": "carrossel-autopilot",
+    "score": 93,
+    "lines": 70,
+    "reasons": [
+      "desc longa",
+      "sem exemplos"
+    ],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
     "name": "cartao-pontos-optimizer",
     "score": 93,
     "lines": 60,
@@ -140,6 +213,16 @@
     "name": "caveman-saida-enxuta",
     "score": 93,
     "lines": 70,
+    "reasons": [
+      "desc longa",
+      "sem exemplos"
+    ],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
+    "name": "character-sheet-consistency",
+    "score": 93,
+    "lines": 92,
     "reasons": [
       "desc longa",
       "sem exemplos"
@@ -184,6 +267,15 @@
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
+    "name": "context-handoff-compact",
+    "score": 93,
+    "lines": 35,
+    "reasons": [
+      "sem exemplos"
+    ],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
     "name": "design-code-drift-ci",
     "score": 93,
     "lines": 37,
@@ -209,6 +301,35 @@
     "lines": 55,
     "reasons": [
       "desc longa",
+      "sem exemplos"
+    ],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
+    "name": "enterprise-ai-readiness",
+    "score": 93,
+    "lines": 110,
+    "reasons": [
+      "desc longa",
+      "sem exemplos"
+    ],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
+    "name": "explicacao-em-degraus",
+    "score": 93,
+    "lines": 69,
+    "reasons": [
+      "desc longa",
+      "sem exemplos"
+    ],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
+    "name": "fable-5-prompt-workflow",
+    "score": 93,
+    "lines": 30,
+    "reasons": [
       "sem exemplos"
     ],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
@@ -242,6 +363,16 @@
   },
   {
     "name": "health-coach-wearables",
+    "score": 93,
+    "lines": 66,
+    "reasons": [
+      "desc longa",
+      "sem exemplos"
+    ],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
+    "name": "jev-realtime-ui",
     "score": 93,
     "lines": 66,
     "reasons": [
@@ -299,6 +430,16 @@
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
+    "name": "monitor-novidades-ia",
+    "score": 93,
+    "lines": 51,
+    "reasons": [
+      "desc longa",
+      "sem exemplos"
+    ],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
     "name": "saas-to-vps-coolify",
     "score": 93,
     "lines": 48,
@@ -332,6 +473,25 @@
     "score": 93,
     "lines": 39,
     "reasons": [
+      "sem exemplos"
+    ],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
+    "name": "video-editor-claude-code",
+    "score": 93,
+    "lines": 31,
+    "reasons": [
+      "sem exemplos"
+    ],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
+    "name": "youtube-channel-autopilot",
+    "score": 93,
+    "lines": 74,
+    "reasons": [
+      "desc longa",
       "sem exemplos"
     ],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
@@ -416,7 +576,7 @@
   {
     "name": "agent-browser",
     "score": 100,
-    "lines": 70,
+    "lines": 80,
     "reasons": [
       "desc longa"
     ],
@@ -448,7 +608,7 @@
   {
     "name": "agent-guardrails",
     "score": 100,
-    "lines": 126,
+    "lines": 139,
     "reasons": [
       "desc longa"
     ],
@@ -457,7 +617,7 @@
   {
     "name": "agent-harness-construction",
     "score": 100,
-    "lines": 109,
+    "lines": 130,
     "reasons": [],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
@@ -466,6 +626,15 @@
     "score": 100,
     "lines": 65,
     "reasons": [],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
+    "name": "agent-observability",
+    "score": 100,
+    "lines": 142,
+    "reasons": [
+      "desc longa"
+    ],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
@@ -552,7 +721,7 @@
   {
     "name": "ai-tutor-system",
     "score": 100,
-    "lines": 76,
+    "lines": 86,
     "reasons": [
       "desc longa"
     ],
@@ -613,6 +782,15 @@
     "name": "approval-loop-morning-digest",
     "score": 100,
     "lines": 78,
+    "reasons": [
+      "desc longa"
+    ],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
+    "name": "approval-rejection-board",
+    "score": 100,
+    "lines": 115,
     "reasons": [
       "desc longa"
     ],
@@ -782,6 +960,13 @@
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
+    "name": "blender-previs-animatic",
+    "score": 100,
+    "lines": 120,
+    "reasons": [],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
     "name": "blueprint",
     "score": 100,
     "lines": 65,
@@ -905,6 +1090,13 @@
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
+    "name": "claude-code-mods",
+    "score": 100,
+    "lines": 196,
+    "reasons": [],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
     "name": "claude-connector-strategy",
     "score": 100,
     "lines": 78,
@@ -914,7 +1106,7 @@
   {
     "name": "claude-cowork-patterns",
     "score": 100,
-    "lines": 78,
+    "lines": 87,
     "reasons": [],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
@@ -963,14 +1155,14 @@
   {
     "name": "claude-voice-workflow",
     "score": 100,
-    "lines": 38,
+    "lines": 54,
     "reasons": [],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
     "name": "claude5-prompt-rewrite",
     "score": 100,
-    "lines": 73,
+    "lines": 83,
     "reasons": [
       "desc longa"
     ],
@@ -993,8 +1185,10 @@
   {
     "name": "closed-loop-verifier-pattern",
     "score": 100,
-    "lines": 65,
-    "reasons": [],
+    "lines": 101,
+    "reasons": [
+      "desc longa"
+    ],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
@@ -1014,17 +1208,10 @@
   {
     "name": "cloud-design",
     "score": 100,
-    "lines": 65,
+    "lines": 121,
     "reasons": [
       "desc longa"
     ],
-    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
-  },
-  {
-    "name": "cloud-design-prototyping",
-    "score": 100,
-    "lines": 71,
-    "reasons": [],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
@@ -1065,7 +1252,7 @@
   {
     "name": "coletar-oportunidades-youtube",
     "score": 100,
-    "lines": 113,
+    "lines": 160,
     "reasons": [
       "desc longa"
     ],
@@ -1095,7 +1282,7 @@
   {
     "name": "computer-use-agent-patterns",
     "score": 100,
-    "lines": 65,
+    "lines": 64,
     "reasons": [],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
@@ -1148,7 +1335,7 @@
   {
     "name": "context-budget",
     "score": 100,
-    "lines": 73,
+    "lines": 91,
     "reasons": [],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
@@ -1266,7 +1453,7 @@
   {
     "name": "criar-skill",
     "score": 100,
-    "lines": 123,
+    "lines": 178,
     "reasons": [
       "desc longa"
     ],
@@ -1402,7 +1589,7 @@
   {
     "name": "design-system",
     "score": 100,
-    "lines": 70,
+    "lines": 78,
     "reasons": [],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
@@ -1453,7 +1640,7 @@
   {
     "name": "dmux-workflows",
     "score": 100,
-    "lines": 50,
+    "lines": 59,
     "reasons": [],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
@@ -1541,7 +1728,7 @@
   {
     "name": "email-ops",
     "score": 100,
-    "lines": 78,
+    "lines": 86,
     "reasons": [],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
@@ -1564,7 +1751,7 @@
   {
     "name": "engenharia-de-grafos",
     "score": 100,
-    "lines": 74,
+    "lines": 92,
     "reasons": [
       "desc longa"
     ],
@@ -1666,7 +1853,7 @@
   {
     "name": "frontend-design-direction",
     "score": 100,
-    "lines": 78,
+    "lines": 90,
     "reasons": [],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
@@ -1722,7 +1909,7 @@
   {
     "name": "gauntlet-loop",
     "score": 100,
-    "lines": 65,
+    "lines": 136,
     "reasons": [
       "desc longa"
     ],
@@ -1770,7 +1957,7 @@
   {
     "name": "glm-integration-patterns",
     "score": 100,
-    "lines": 73,
+    "lines": 72,
     "reasons": [],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
@@ -1837,7 +2024,7 @@
   {
     "name": "grilling",
     "score": 100,
-    "lines": 55,
+    "lines": 95,
     "reasons": [],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
@@ -1868,6 +2055,13 @@
     "name": "gsap-skills",
     "score": 100,
     "lines": 65,
+    "reasons": [],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
+    "name": "h3-structured-video-prompt",
+    "score": 100,
+    "lines": 126,
     "reasons": [],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
@@ -1986,18 +2180,18 @@
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
-    "name": "hyperframes-codex-video",
+    "name": "hyperledger-fabric-generator",
     "score": 100,
-    "lines": 153,
+    "lines": 65,
     "reasons": [
       "desc longa"
     ],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
-    "name": "hyperledger-fabric-generator",
+    "name": "image-token-compression",
     "score": 100,
-    "lines": 65,
+    "lines": 111,
     "reasons": [
       "desc longa"
     ],
@@ -2250,7 +2444,7 @@
   {
     "name": "llm-leaderboard-tracker",
     "score": 100,
-    "lines": 103,
+    "lines": 110,
     "reasons": [
       "desc longa"
     ],
@@ -2273,8 +2467,10 @@
   {
     "name": "local-llm-efficiency",
     "score": 100,
-    "lines": 57,
-    "reasons": [],
+    "lines": 143,
+    "reasons": [
+      "desc longa"
+    ],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
@@ -2407,15 +2603,10 @@
   {
     "name": "metahuman-to-unreal-pipeline",
     "score": 100,
-    "lines": 65,
-    "reasons": [],
-    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
-  },
-  {
-    "name": "metahuman-unreal-blueprint",
-    "score": 100,
-    "lines": 65,
-    "reasons": [],
+    "lines": 92,
+    "reasons": [
+      "desc longa"
+    ],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
@@ -2633,7 +2824,7 @@
   {
     "name": "orch-pipeline",
     "score": 100,
-    "lines": 73,
+    "lines": 82,
     "reasons": [],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
@@ -2707,7 +2898,7 @@
   {
     "name": "plan",
     "score": 100,
-    "lines": 65,
+    "lines": 74,
     "reasons": [
       "desc longa"
     ],
@@ -2807,7 +2998,7 @@
   {
     "name": "prompt-builder",
     "score": 100,
-    "lines": 99,
+    "lines": 122,
     "reasons": [
       "desc longa"
     ],
@@ -3017,7 +3208,7 @@
   {
     "name": "roteamento-modelos-baratos",
     "score": 100,
-    "lines": 105,
+    "lines": 113,
     "reasons": [
       "desc longa"
     ],
@@ -3035,7 +3226,7 @@
   {
     "name": "roteiro-engenheiro-ia-2026",
     "score": 100,
-    "lines": 85,
+    "lines": 92,
     "reasons": [],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
@@ -3153,6 +3344,13 @@
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
+    "name": "script-backed-skill",
+    "score": 100,
+    "lines": 131,
+    "reasons": [],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
     "name": "search-first",
     "score": 100,
     "lines": 72,
@@ -3224,7 +3422,7 @@
   {
     "name": "site-clone-migration",
     "score": 100,
-    "lines": 73,
+    "lines": 88,
     "reasons": [
       "desc longa"
     ],
@@ -3234,13 +3432,6 @@
     "name": "skill-comply",
     "score": 100,
     "lines": 60,
-    "reasons": [],
-    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
-  },
-  {
-    "name": "skill-creator-methodology",
-    "score": 100,
-    "lines": 80,
     "reasons": [],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
@@ -3314,7 +3505,7 @@
   {
     "name": "spec-kit",
     "score": 100,
-    "lines": 65,
+    "lines": 75,
     "reasons": [
       "desc longa"
     ],
@@ -3360,7 +3551,7 @@
   {
     "name": "strategic-compact",
     "score": 100,
-    "lines": 73,
+    "lines": 82,
     "reasons": [],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
@@ -3376,14 +3567,16 @@
   {
     "name": "sub-agent-cost-guard",
     "score": 100,
-    "lines": 65,
-    "reasons": [],
+    "lines": 98,
+    "reasons": [
+      "desc longa"
+    ],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
     "name": "subscription-tier-routing",
     "score": 100,
-    "lines": 83,
+    "lines": 108,
     "reasons": [],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
@@ -3448,7 +3641,7 @@
   {
     "name": "team-agent-orchestration",
     "score": 100,
-    "lines": 65,
+    "lines": 96,
     "reasons": [],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
@@ -3481,13 +3674,6 @@
     "name": "terminal-ops",
     "score": 100,
     "lines": 74,
-    "reasons": [],
-    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
-  },
-  {
-    "name": "testsprite-cli-integration",
-    "score": 100,
-    "lines": 65,
     "reasons": [],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
@@ -3554,7 +3740,7 @@
   {
     "name": "triagem-bug",
     "score": 100,
-    "lines": 80,
+    "lines": 83,
     "reasons": [
       "desc longa"
     ],
@@ -3637,8 +3823,10 @@
   {
     "name": "verification-loop",
     "score": 100,
-    "lines": 84,
-    "reasons": [],
+    "lines": 93,
+    "reasons": [
+      "desc longa"
+    ],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
@@ -3681,7 +3869,7 @@
   {
     "name": "visual-qa-designer",
     "score": 100,
-    "lines": 73,
+    "lines": 81,
     "reasons": [
       "desc longa"
     ],
@@ -3697,8 +3885,10 @@
   {
     "name": "voice-cloning-local",
     "score": 100,
-    "lines": 65,
-    "reasons": [],
+    "lines": 88,
+    "reasons": [
+      "desc longa"
+    ],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {

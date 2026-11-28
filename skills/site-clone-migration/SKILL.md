@@ -1,6 +1,6 @@
 ---
 name: site-clone-migration
-description: "Use when cloning any existing website into a new stack with Claude Code: extract screenshots plus HTML/fonts/colors, download assets, rebuild section by section with parallel agents, and verify with visual diff. Triggers on \"clone website\", \"site clone\", \"wordpress migration\", \"restack site\". Non-triggers: designing a new site from scratch (use cloud-design-prototyping). Outcome: a Next/React plus Tailwind plus TS repo that matches the source layout section by section."
+description: "Use when cloning any existing website into a new stack with Claude Code: extract screenshots plus HTML/fonts/colors, download assets, rebuild section by section with parallel agents, and verify with visual diff. Triggers on \"clone website\", \"site clone\", \"wordpress migration\", \"restack site\". Non-triggers: designing a new site from scratch (use cloud-design). Outcome: a Next/React plus Tailwind plus TS repo that matches the source layout section by section."
 metadata:
   origin: ECC
 ---

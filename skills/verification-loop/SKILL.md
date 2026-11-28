@@ -80,7 +80,7 @@ A primeira vez que o loop funcionar, salve os passos que funcionaram como verify
 
 ### Non-goals (não duplique)
 
-- App deployed comportando-se p/ usuário real, screenshot de falha, patch + rerun → `closed-loop-verifier-pattern` (+ `testsprite-cli-integration`).
+- App deployed comportando-se p/ usuário real, screenshot de falha, patch + rerun → `closed-loop-verifier-pattern`.
 - QA visual com checklist de designer → `browser-qa`.
 - Loop genérico (goal decidível, anti-spin) → `loop-design-check`.
 ## Evidencia no PR e teste como usuario (leva YouTube 2026-11-11)

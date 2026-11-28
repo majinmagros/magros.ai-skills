@@ -16,7 +16,7 @@ Rastrear e monitorar o uso de skills e agentes em tempo real para orquestração
 
 ## Quando NÃO usar
 
-- Para criar skill nova (use `criar-skill` / `skill-creator-methodology`)
+- Para criar skill nova (use `criar-skill`)
 - Para mapear skills disponíveis (use `skill-map`)
 - Para auditar qualidade de skills (use `auditar-skills`)
 

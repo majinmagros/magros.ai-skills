@@ -31,7 +31,7 @@ Pipeline completo **MetaHuman Identity Solve**: photo requirements, marker place
 - ChatAvatar/Rodin pipeline → use `hyper3d-rodin-pipeline`
 - MetaHuman to Unreal → use `metahuman-to-unreal-pipeline`
 - Animation retarget → use `metahuman-animation-retarget`
-- Animation Blueprint → use `metahuman-unreal-blueprint`
+- Animation Blueprint → use `metahuman-to-unreal-pipeline`
 - Rodin API → use `hyper3d-rodin-api`
 
 ## Pipeline Overview

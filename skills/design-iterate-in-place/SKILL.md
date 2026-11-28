@@ -1,6 +1,6 @@
 ---
 name: design-iterate-in-place
-description: "Use when iterating an existing design in place with A/B variants, an editable artboard, and anti-slop moodboards instead of generating from zero. Triggers on \"iterate design\", \"design variants\", \"artboard edit\", \"click to edit\", \"anti-slop\". Non-triggers: blank-page prototype generation (use cloud-design-prototyping), generic UI polish rules (use frontend-design-direction). Outcome: variant set against the existing system plus an edited winner ready to implement."
+description: "Use when iterating an existing design in place with A/B variants, an editable artboard, and anti-slop moodboards instead of generating from zero. Triggers on \"iterate design\", \"design variants\", \"artboard edit\", \"click to edit\", \"anti-slop\". Non-triggers: blank-page prototype generation (use cloud-design), generic UI polish rules (use frontend-design-direction). Outcome: variant set against the existing system plus an edited winner ready to implement."
 metadata:
   origin: ECC
 ---
@@ -52,7 +52,7 @@ not zero-to-one.
 
 ## Relations
 
-- `cloud-design-prototyping`: external prototype flow; this skill is the
+- `cloud-design`: external prototype flow; this skill is the
   in-place counterpart for existing designs.
 - `frontend-design-direction`: product design judgment reused in diagnosis.
 - `impeccable-design`: live multi-version editing behind the artboard step.

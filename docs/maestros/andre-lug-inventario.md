@@ -25,7 +25,7 @@
 | Design com IA / Claude Code | `Zuj6whVyjNE`, `ytkoL0i2_iY` | `taste`, `frontend-design-direction`, `frontend-slides` |
 | Second brain / Obsidian + IA | `AjD4JCS8kio`, `SDpSGlU_zLk` | `obsidian-cli`, `context-ledger`, `knowledge-ops` |
 | Custo / tokens / pricing | `L4-z6XFxMyY`, `k4YRl6RckhY`, `G3nbB61F__s`, `OPoEICRuiXI` | `cost-tracking`, `roteamento-modelos-baratos`, `subscription-tier-routing` |
-| Agentes / autonomia / segurança | `rAsjX94cYFs`, `ywmiH9KzcvY`, `Khrdg-aU6Nk` | `agent-safety-guards`, `agent-guardrails`, `autonomous-agent-harness` |
+| Agentes / autonomia / segurança | `rAsjX94cYFs`, `ywmiH9KzcvY`, `Khrdg-aU6Nk` | `agent-guardrails`, `autonomous-agent-harness` |
 | REA / engenharia reversa | `aXZQdXGGkjc` | `rea-reverse-engineering` |
 | Specs / prompt engineering | `xKWapKyg1U4` | `intent-driven-development`, `prompt-builder` |
 | Google AI Studio / Maps / Gemini | `zVPUvUo61NE`, `QsKnewpO4HM`, `SSsE2nybR8A` | `google-adk-patterns`, `gemini-cli-agent-skills` |
