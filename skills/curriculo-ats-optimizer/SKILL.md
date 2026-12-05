@@ -77,3 +77,45 @@ Copie a descrição da vaga e extraia: cargo exato, hard skills (React, Node.js,
 **Antes → Depois:**
 - ❌ "Responsável pelo desenvolvimento de aplicações web"
 - ✅ "Desenvolvi aplicação web em React/Next.js com API REST Node.js + PostgreSQL; deploy em AWS com CI/CD, reduzindo tempo de entrega em 30%"
+
+## 5. Pipeline de busca de emprego (leva YouTube 2026-12-03)
+
+Fonte: biragreffe, "How to use MUSE better than 99% of people"
+(`8ACiLH3M_A0`). O currículo otimizado é só o passo 1 — o pipeline
+completo é: currículo a partir do seu contexto → busca de vagas com
+match → versão sob medida por vaga → candidatura automática →
+monitoramento de vagas novas.
+
+### Passo 1 — Currículo a partir do contexto
+Monte o currículo-base a partir do perfil do usuário (experiência,
+stack, projetos) com as regras das seções 2–4. Esse é o documento-mãe;
+as versões por vaga derivam dele, nunca do zero.
+
+### Passo 2 — Busca de vagas com match
+Busque vagas (LinkedIn, Gupy, Kenoby, Vagas.com) com os critérios do
+usuário: cargo, stack, faixa salarial, remoto/presencial, região.
+Pontue o match por vaga (keywords do § 3) e apresente só o top 10 —
+o resto é ruído.
+
+### Passo 3 — Versão sob medida por vaga
+Para cada vaga do top 10, gere **uma versão do currículo** ajustada
+àquela descrição: cargo literal no resumo, keywords da vaga
+distribuídas (§ 3), bullets reescritos com o vocabulário da vaga.
+Nomeie `curriculo-<empresa>-<vaga>.pdf`. Nunca envie o currículo-base
+genérico quando existe versão sob medida.
+
+### Passo 4 — Candidatura (com aprovação)
+O agente preenche e envia a candidatura — mas **nunca sem a lista
+aprovada**: mostre vaga + versão do currículo + carta (se houver) e
+só envie o que o usuário aprovar. Candidatura em massa sem revisão é
+spam e queima o perfil.
+
+### Passo 5 — Monitoramento diário/semanal
+Agende a varredura: todo dia (ou 1x por semana, conforme o usuário)
+o agente busca vagas novas nos mesmos critérios e avisa quando surgir
+match forte — e, se autorizado, **já se inscreve** com a versão sob
+medida. Registre: vaga | data | versão enviada | status.
+
+### Regra
+- 1 vaga = 1 versão do currículo. Reaproveitar versão de outra vaga
+  é o erro que o ATS percebe primeiro.

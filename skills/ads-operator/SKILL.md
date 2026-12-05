@@ -71,3 +71,37 @@ Auditoria: campanha C1, CPA R$48 (alvo R$30), termo Y gastou R$600 sem conversã
 Proposta A1: pausar termo Y → hipótese: CPA cai ~15% em 7 dias (risco: -10% volume)
 Gate: humano responde "aprovado A1" → executa via API → loga hipótese em cliente-x/log.md
 ```
+
+## Conexão nativa via Muse (leva YouTube 2026-12-03)
+
+Fonte: biragreffe, "How to use MUSE better than 99% of people"
+(`8ACiLH3M_A0`). Além do MCP/API, o Muse conecta a conta de ads de
+forma **nativa**: você vincula o Business Manager / conta de anúncios
+na tela de conexões do Muse e passa a operar por linguagem natural —
+pausar, subir, relatar e alertar — sem montar app nem MCP.
+
+### Fluxo de conexão (uma vez por conta)
+1. No Muse, abra as conexões e vincule o **Business Manager** e a
+   **conta de anúncios** (Meta; Google Ads segue o fluxo do § 0).
+2. Confirme o acesso: liste as contas visíveis e confira se batem com
+   as que você opera. Conta errada vinculada = relatório errado.
+3. Registre como no § 0: fuso, moeda, CPA/ROAS alvo, teto de gasto
+   por mudança.
+
+### O que dá para pedir por voz/chat
+- "Pausa a campanha X" / "sobe o orçamento do conjunto Y para R$ 100/dia"
+- "Me traz o relatório de ontem" (gasto, CPA/ROAS, frequência)
+- "Me alerta se o CPA passar de R$ 40" (alerta recorrente)
+
+### Guardrails (valem as mesmas do pipeline)
+- **Gate humano continua obrigatório** para qualquer escrita (§ 3):
+  conexão nativa não é permissão automática. "Aprovado A1" antes de
+  executar, sempre.
+- **Teto por mudança**: acima do teto registrado, re-aprovação — mesmo
+  que o pedido tenha vindo por voz no carro.
+- **Verifique o que foi feito**: depois de cada execução, peça o
+  comprovante (id da campanha + valor alterado) e confira no Ads Manager.
+  Conexão nativa não dispensa prova.
+- **Não misture contas**: se o Muse tem 2 BMs conectados, nomeie a conta
+  em todo pedido ("na conta da Loja X, pausa..."). Pedido sem conta =
+  parado até você especificar.

@@ -56,3 +56,35 @@ Concorrente: X | Formato: UGC 9:16 | Hook: "pare de..." | Oferta: tripwire R$27 
 
 - Foco em EVIDÊNCIA (anúncios ativos, páginas públicas), não em achismo sobre
   a estratégia do concorrente.
+
+## 5. Fluxo completo: do anúncio ao anúncio parecido (leva YouTube 2026-12-03)
+
+Fonte: biragreffe, "How to use MUSE better than 99% of people"
+(`8ACiLH3M_A0`): garimpar anúncios de hamburguerias em Alphaville na
+Ads Library, pegar os mais longevos, jogar numa planilha e criar um
+anúncio parecido com as imagens do seu site. Este é o fluxo fim-a-fim
+que a seção 3 alimenta.
+
+1. **Garimpe por região + nicho**: na Meta Ads Library, filtre por
+   anunciante da região (ex.: "hamburguerias em Alphaville") e liste
+   os anúncios ativos com link, formato e data de início.
+2. **Longevidade = sinal de performance**: anúncio rodando há meses
+   provavelmente dá resultado — anunciante não sustenta criativo que
+   não vende. Ordene por tempo no ar (mais longevo primeiro) e marque
+   os top 5.
+3. **Planilha**: uma linha por anúncio — concorrente | link | formato |
+   hook | oferta | tempo no ar | observações. A planilha é o entregável;
+   sem ela, a pesquisa evapora.
+4. **Infira performance**: sem acesso aos números deles, use proxies —
+   tempo no ar, variações do mesmo criativo (indica teste vencedor),
+   comentários/engajamento visível. Registre a inferência como
+   inferência, nunca como dado.
+5. **Crie o seu parecido**: a partir do hook/oferta vencedor, crie um
+   anúncio seu usando **as imagens do seu próprio site** (não copie o
+   criativo do concorrente — copie a estrutura: hook + oferta + formato).
+   Rode por `ads-creative-factory` ou `marketing-campaign` e valide
+   com `agente-revisor-leve` antes de publicar.
+
+### Regra
+- Longevo ≠ garantido: valide com 1 teste pequeno antes de escalar o
+  orçamento no anúncio inspirado no concorrente.
