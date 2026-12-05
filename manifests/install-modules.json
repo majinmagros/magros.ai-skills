@@ -539,7 +539,8 @@
         "skills/agent-misbehavior-controls",
         "skills/claude-safety-monitoring-window",
         "skills/claude-zero-retention-frontier",
-        "skills/vibe-security-scanner"
+        "skills/vibe-security-scanner",
+        "skills/muse-cofre-senhas"
       ],
       "targets": [
         "claude",
@@ -702,7 +703,10 @@
         "skills/meeting-task-listener",
         "skills/telegram-channel-operator",
         "skills/meeting-brief-pre-read",
-        "skills/health-coach-wearables"
+        "skills/health-coach-wearables",
+        "skills/muse-assistente-pessoal",
+        "skills/muse-spaces",
+        "skills/muse-ligacoes-ia"
       ],
       "targets": [
         "claude",
@@ -851,7 +855,9 @@
         "skills/post-production-pipeline",
         "skills/repurpose-shorts-dm-funnel",
         "skills/ugc-seedance-talking-head",
-        "skills/video-editor-claude-code"
+        "skills/video-editor-claude-code",
+        "skills/muse-orcamentos",
+        "skills/site-preparado-para-agentes"
       ],
       "targets": [
         "claude",
@@ -1025,7 +1031,8 @@
         "skills/google-adk-patterns",
         "skills/vercel-eve-filesystem",
         "skills/software-factory-orchestrator",
-        "skills/fable-5-prompt-workflow"
+        "skills/fable-5-prompt-workflow",
+        "skills/agente-revisor-leve"
       ],
       "targets": [
         "claude",
