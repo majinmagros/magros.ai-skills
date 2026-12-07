@@ -21,19 +21,19 @@ Este repositório é uma **base do bundle ECC v2.2.0** ([Everything Claude Code]
 
 ## Catálogo
 
-Access to 68 agents, 529 skills, and 94 legacy command shims.
+Access to 68 agents, 530 skills, and 94 legacy command shims.
 
 | Feature | Claude Code | Cursor IDE | Codex CLI | OpenCode |
 |---------|------------|------------|-----------|----------|
 | Agents | PASS: 68 agents | Shared | Shared | 1 |
 | Commands | PASS: 94 commands | Shared | Shared | 1 |
-| Skills | PASS: 529 skills | Shared | Shared | 1 |
+| Skills | PASS: 530 skills | Shared | Shared | 1 |
 
 ## Conteúdo (atualizado em 2026-12-07)
 
-- **529 `SKILL.md`** no total (contagem real de diretórios em `skills/`).
+- **530 `SKILL.md`** no total (contagem real de diretórios em `skills/`).
 - **432** herdadas do upstream ECC v2.2.0.
-- **97 autorais** (em português ou originais; lista curada em [`manifests/skills-autorais.json`](manifests/skills-autorais.json)):
+- **98 autorais** (em português ou originais; lista curada em [`manifests/skills-autorais.json`](manifests/skills-autorais.json)):
 
 ### Autorais — núcleo
 
@@ -179,7 +179,7 @@ em português/enriquecidas** — não são duplicatas cruas:
 
 ```
 |-- agents/           # 68 specialized subagents for delegation
-skills/          # todas as skills (432 ECC + 97 autorais; lista autorais em manifests/skills-autorais.json)
+skills/          # todas as skills (432 ECC + 98 autorais; lista autorais em manifests/skills-autorais.json)
   doctor/                  # autoral
   engenharia-de-grafos/    # autoral
   grills/                  # autoral
