@@ -2,6 +2,7 @@
   "version": 1,
   "description": "Fonte unica de verdade das skills autorais (escritas/adaptadas pelo autor do repo, fora do bundle ECC). Gerada a partir dos commits de autoria (git log, excluido o import do bundle).",
   "skills": [
+    "agent-config-audit",
     "agent-misbehavior-controls",
     "agent-safety-guards",
     "agente-revisor-leve",

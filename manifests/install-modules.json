@@ -540,7 +540,8 @@
         "skills/claude-safety-monitoring-window",
         "skills/claude-zero-retention-frontier",
         "skills/vibe-security-scanner",
-        "skills/muse-cofre-senhas"
+        "skills/muse-cofre-senhas",
+        "skills/agent-config-audit"
       ],
       "targets": [
         "claude",
