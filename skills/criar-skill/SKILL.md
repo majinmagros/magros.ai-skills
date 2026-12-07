@@ -134,3 +134,47 @@ projeto** (`.claude/skills`, versionada) para o que depende de dominio/stack/con
 local. Skill de projeto e artefato de engenharia: entra no PR e evolui com o codigo; skill
 global e preferencia pessoal e nao deve carregar contexto de um cliente. Duplicar nos dois
 lugares e o erro mais comum - escolha um e referencie o outro.
+
+## Skills de rotina pessoal no Muse (leva YouTube 2026-12-03)
+
+Fonte: biragreffe, "How to use MUSE better than 99% of people"
+(`8ACiLH3M_A0`). No Muse, skill não é só para código: ela vira
+**checklist pessoal** que o agente executa sozinho, no horário marcado.
+Você ensina a rotina uma vez ("me ajuda a criar a skill") e ele repete
+todo dia — o computador dele nunca desliga.
+
+### Quando vira skill de rotina
+- A tarefa se repete no mesmo horário (todo dia às 8h, toda segunda).
+- Os passos são fixos (abrir planilha → checar → marcar → avisar).
+- O gatilho é tempo, não você pedindo.
+
+### Como criar (o Muse ajuda a escrever)
+1. **Descreva a rotina em voz alta**: "todo dia às 8h, cheque a
+   planilha de comprovantes de pagamento e marque os que já foram
+   pagos, me avisando o que falta".
+2. **Peça pra ele materializar**: "cria uma skill com essa rotina e
+   agenda ela". Ele escreve a skill (passos + fonte de dados + saída)
+   e registra o agendamento.
+3. **Teste 2 dias**: confira se ele marcou certo e se o aviso chegou.
+   Erro de rotina no dia 1 é barato; no dia 30 é bagunça acumulada.
+
+### Anatomia da skill de rotina
+| Campo | Exemplo |
+|---|---|
+| Gatilho | Todo dia às 8h |
+| Fonte | Planilha de comprovantes (link/caminho) |
+| Passos | Abrir → comparar com pagamentos → marcar pagos → listar pendentes |
+| Saída | Mensagem curta: pagos X, faltam Y (lista) |
+| Falha | Se a planilha não abrir, avisa e não marca nada (nunca inventa) |
+
+### Guardrails
+- **Nunca marque como pago sem evidência**: sem comprovante, fica
+  pendente. Rotina que "resolve" sozinha inventando dado é pior que
+  rotina que avisa.
+- **1 rotina = 1 skill**: rotina de comprovantes não vira rotina de
+  vagas. Misturar rotinas mistura falhas.
+- **Revisão mensal**: rotina sem revisão apodrece (planilha mudou de
+  lugar, coluna mudou de nome). 1x por mês, pergunte ao Muse o que a
+  rotina fez e se o fluxo ainda está certo.
+- **Custo**: rotina diária consome tokens todo dia; some o custo
+  mensal antes de agendar 10 rotinas.
