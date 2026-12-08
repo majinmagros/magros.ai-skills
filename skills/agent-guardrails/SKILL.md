@@ -1,6 +1,6 @@
 ---
 name: agent-guardrails
-description: Use when designing security for LLM agents and agentic applications — protecting them from prompt injection, jailbreaking, data exfiltration, and malicious tool calls. Triggers on "proteger o agente", "prompt injection", "jailbreak", "guard rails", "guardrail", "segurança de agente de IA", "agente recebeu prompt malicioso", "proteger API de agente", "evitar que a IA faça besteira". Covers layered defenses (input intent-checking, output filtering, tool allowlists, scope enforcement, human approval gates), read-only-first rollout with kill switch, pre-automation pain check, and metric accountability, and how to apply them in Claude Code, Codex, and custom agents.
+description: Use when designing security for LLM agents and agentic applications — protecting them from prompt injection, jailbreaking, data exfiltration, and malicious tool calls. Triggers on "proteger o agente", "prompt injection", "jailbreak", "guard rails", "guardrail", "segurança de agente de IA", "agente recebeu prompt malicioso", "proteger API de agente", "evitar que a IA faça besteira". Covers layered defenses (input intent-checking, output filtering, tool allowlists, scope enforcement, human approval gates), read-only-first rollout with kill switch, pre-automation pain check, metric accountability, and corporate governance (auditability in banks and exchanges, maturity curve), and how to apply them in Claude Code, Codex, and custom agents.
 metadata:
   origin: ECC
 ---
@@ -115,6 +115,89 @@ Fonte: Nate Herk `@nateherk/Ktnwygcnd8U`. Quanto mais potente o agente, mais ape
 - **Acesso progressivo, nunca tudo de uma vez**: comece read-only; depois drafts antes de publicar/enviar; aprovação humana sempre para dinheiro, delete e publicação. Registre toda ação em log e tenha kill switch (desligar rápido se estranhar). Não é binário: defina o que lê, o que muda, o que exige aprovação e o que é rastreável depois.
 - **Questionário do insurer** (use como checklist de prontidão): quais agentes podem enviar dinheiro? Quais tocam dados de cliente? Algum implementa código? Ações registradas onde? Quem desliga? Se não responde, não está pronto — e atacante usa a mesma IA contra você (phishing, scan, pós-comprometimento).
 - **Contrato de métrica antes de construir**: baseline, meta, prazo (ex.: presença por horário antes/depois do lembrete). Mais: "o que pode dar errado e quem checa?" — defina interceptação humana no diálogo com cliente real e log de cada mensagem. Na pergunta "funcionou? / estava sob controle?", mostre métrica + trilha (quem aprovou, o que aconteceu no incerto). Erro do agente é seu; acerto bem medido é seu crédito.
+
+## Governança corporativa — guardrails como ponte (Além da Ciência #22)
+
+Fonte: "SACANI RESPONDE: A IA JÁ ESTÁ FORA DO CONTROLE HUMANO?"
+(Além da Ciência #22, `T7eak9hogNs`, 2026-06-22). A tese do
+episódio é que a IA já está fora do controle humano *na prática*:
+o humano no loop virou figurativo — a IA analisa trilhões de dados
+e ninguém consegue revisar tudo. O controle real não vem de revisar
+cada decisão, e sim de guardrails e governança.
+
+### Empresas 5 anos atrás — e por quê
+
+As empresas estão ~5 anos atrás dos indivíduos no uso de IA, por
+necessidade de **auditabilidade e previsibilidade**: uma empresa não
+pode adotar o que não consegue auditar depois. O indivíduo testa
+na hora; a empresa precisa responder "quem aprovou, o que aconteceu,
+o que foi feito no incerto" — e só adota o que passa nesse crivo.
+
+Isso é vantagem para quem aprende agora: quando as empresas chegarem
+lá, quem já trabalha com guardrails assume a frente. E é o motivo
+pelo qual guardrails são o tema desta seção — não são um acessório
+de segurança, são **o que permite a adoção**.
+
+### Guardrails como ponte para ambientes de alta governança
+
+Em bancos, bolsa de valores e qualquer ambiente regulado, a pergunta
+não é "a IA funciona?" — é "a IA é auditável?". Guardrails são a
+ponte entre as duas perguntas:
+
+| Exigência da governança | O que o guardrail entrega |
+|---|---|
+| Auditabilidade | Log de cada ação: quem pediu, o que o agente fez, quem aprovou |
+| Previsibilidade | Escopo fechado: o agente só faz o que está na allowlist |
+| Reversibilidade | Kill switch + rollback: dá para desligar e desfazer rápido |
+| Responsabilidade | Dono nomeado por decisão: erro do agente é erro de quem o colocou lá |
+| Limite de blast radius | Redlines e sandbox: o pior caso é contido antes de acontecer |
+
+Sem essa ponte, o comitê de risco veta a IA — e o veto dura anos.
+Com ela, o projeto passa porque cada exigência tem um controle
+correspondente. É assim que se vende IA para dentro de banco:
+não com "o modelo é inteligente", mas com "tudo é auditável,
+tudo tem dono e tudo desliga".
+
+### A curva de maturação (hype → maturação → adoção)
+
+1. **Hype** — todo mundo quer IA, ninguém pergunta pelo controle.
+   Guardrails parecem burocracia.
+2. **Maturação** — o primeiro incidente (ou o primeiro veto do
+   comitê) mostra que controle é pré-requisito, não enfeite.
+   Guardrails viram o projeto em si.
+3. **Adoção** — com guardrails provados, a IA escala: mais times,
+   mais casos de uso, mais autonomia — porque cada expansão tem
+   trilha de auditoria.
+
+Tentar pular da fase 1 para a 3 sem passar pela 2 é o erro clássico:
+o projeto é vetado no primeiro incidente e a IA fica marcada como
+"arriscada" por anos. A maturação não atrasa a adoção — ela é o
+que torna a adoção possível.
+
+### Guardrails como implementação prática das leis de Asimov
+
+Asimov imaginou três leis para robôs não ferirem humanos. Na prática,
+ninguém implementa "leis" — implementa guardrails: redlines que o
+agente não cruza, allowlists que limitam o que ele toca, gates
+humanos nas decisões de impacto. A IA deixada aberta, sem limites,
+"vai que nem câncer" (expressão do episódio): cresce em todas as
+direções, inclusive nas que você não queria. Guardrail é a lei de
+Asimov escrita como código, log e gate — não como prosa no system
+prompt (que, como visto na seção "Fronteira de chamada", não é
+fronteira de segurança).
+
+### Checklist de governança (use antes de levar o agente para produção corporativa)
+
+- [ ] Cada ação do agente é registrada com quem pediu, o que foi
+  feito e quem aprovou
+- [ ] Existe kill switch documentado — e alguém já testou desligar
+- [ ] Escopo fechado em allowlist; fora dela, o agente pede
+  aprovação humana
+- [ ] Redlines de ações proibidas (ex.: apagar dados, enviar para
+  fora, acessar `.env`)
+- [ ] Dono nomeado por cada tipo de decisão de impacto
+- [ ] Auditoria externa consegue reconstruir um incidente a partir
+  dos logs (faça o teste: pegue um log e reconstrua o que aconteceu)
 
 ## Exemplo
 
