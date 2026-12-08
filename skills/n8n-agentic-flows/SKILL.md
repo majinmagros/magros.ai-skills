@@ -1,6 +1,6 @@
 ---
 name: n8n-agentic-flows
-description: "Use when use para orquestrar agentes autônomos dentro do N8N 2.0 usando MCP, nós de IA (Gemini/Claude), guardrails, e automações visuais com triggers de webhooks/GitHub. Triggers em \"n8n\", \"automação visual\", \"nós de agentes\", \"guardrails n8n\", \"MCP no n8n\". Foca em... Triggers on \"n8n-agentic-flows\", \"n8n agentic flows\", \"flows\"."
+description: "Use when use para orquestrar agentes autônomos dentro do N8N 2.0 usando MCP, nós de IA (Gemini/Claude), guardrails, e automações visuais com triggers de webhooks/GitHub. Triggers em \"n8n\", \"automação visual\", \"nós de agentes\", \"guardrails n8n\", \"MCP no n8n\". Inclui matriz de decisão N8N vs Claude Code para escolher a ferramenta certa. Triggers on \"n8n-agentic-flows\", \"n8n agentic flows\", \"flows\", \"N8N ou Claude Code\"."
 ---
 
 # Skill: N8N 2.0 Agentic Flows — Orquestração Visual com MCP
@@ -20,6 +20,43 @@ Framework para construir automações robustas e visualmente gerenciáveis usand
 2. **Nós de IA como caixas pretas:** Cada nó de IA (LLM) no N8N deve receber apenas o contexto necessário para aquela tarefa. Evite passar o "mundo inteiro" em cada nó.
 3. **Guardrails antes e depois:** Sempre valide o output de um nó de IA antes de passar para o próximo nó de automação.
 4. **MCP para extensibilidade:** Use servidores MCP para que o agente tenha acesso às ferramentas (scripts locais, DB, APIs) que o N8N nativamente não orquestra bem.
+
+## Matriz de decisão — N8N ou Claude Code?
+
+Fonte: pergunta da plateia em "SACANI RESPONDE: A IA JÁ ESTÁ FORA
+DO CONTROLE HUMANO?" (Além da Ciência #22, `T7eak9hogNs`, 2026-06-22):
+Claude Code ou N8N para um projeto — serviço interno ou escalar para
+outras empresas? A resposta do episódio vira o critério abaixo.
+
+| Critério | N8N | Claude Code / agente |
+|---|---|---|
+| Você precisa controlar todas as camadas | ✅ Orquestração visual, triggers, I/O — tudo visível e auditável | ❌ O agente decide o caminho; você vê o resultado |
+| A IA é uma caixa-preta com guardrails | ✅ Nó de IA isolado, com validação antes e depois | ⚠️ Possível, mas exige disciplina de escopo (veja `agent-guardrails`) |
+| O fluxo precisa ser entendido por não-programadores | ✅ Visual, autoexplicativo | ❌ Código e prompts |
+| O trabalho é aberto, exploratório, com muito código novo | ⚠️ Nós de código viram gambiarra | ✅ O agente escreve, testa e itera |
+| Escalar para outras empresas (multi-tenant) | ✅ Mesmo fluxo, credenciais por cliente | ⚠️ Cada deploy é um agente novo para configurar e auditar |
+| Governança e auditabilidade estritas | ✅ Cada nó deixa trilha | ⚠️ Trilha existe, mas é menos legível para auditor |
+
+**Regra de decisão:**
+
+- **Escolha N8N quando o controle importa mais que a velocidade de
+  criação**: serviço interno com dados sensíveis, fluxo que outra
+  pessoa precisa entender e auditar, ou quando a IA deve ficar
+  contida num nó com guardrails nas bordas.
+- **Escolha Claude Code / agente quando a criação importa mais que o
+  controle**: protótipo, sistema novo com muito código, trabalho
+  exploratório — e migre para N8N (ou endureça com guardrails) quando
+  o sistema virar produção (veja `vibe-coding-seguro`).
+- **Os dois combinam**: N8N orquestrando e chamando um agente Claude
+  Code como nó de inteligência — o visual do N8N com o cérebro do
+  agente. É o desenho recomendado quando o fluxo tem partes
+  previsíveis (N8N) e partes que exigem raciocínio (agente).
+
+**O N8N não está "com os dias contados".** O que muda é o jeito de
+usar: fluxos passam a ser criados com IA nativa (a própria IA monta
+o fluxo), e o valor do N8N migra da "montagem manual" para o
+"controle das camadas". Quem aprende N8N hoje aprende a governar
+fluxos com IA dentro — não a montar nó por nó para sempre.
 
 ## Pipeline sugerido no N8N
 
@@ -49,6 +86,8 @@ Ação final: POST em API, salvar em DB, enviar mensagem.
 - `mcp-server-patterns` — Fundamental para conectar o agente a ferramentas locais.
 - `automation-audit-ops` — Para auditar os fluxos de trabalho no N8N.
 - `team-agent-orchestration` — Para gerenciar múltiplos agentes dentro de um fluxo maior no N8N.
+- `agent-guardrails` — Gates humanos, allowlists e redlines; a base da matriz de decisão N8N vs Claude Code.
+- `vibe-coding-seguro` — O caminho protótipo → revisão sênior → produção quando o sistema criado no agente precisa endurecer.
 
 ## Anti-padrões
 

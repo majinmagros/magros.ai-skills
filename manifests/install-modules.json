@@ -270,7 +270,8 @@
         "skills/design-iterate-in-place",
         "skills/mcp-local-bridge",
         "skills/design-in-repo",
-        "skills/design-code-drift-ci"
+        "skills/design-code-drift-ci",
+        "skills/powerbi-claude-mcp"
       ],
       "targets": [
         "claude",
@@ -541,7 +542,8 @@
         "skills/claude-zero-retention-frontier",
         "skills/vibe-security-scanner",
         "skills/muse-cofre-senhas",
-        "skills/agent-config-audit"
+        "skills/agent-config-audit",
+        "skills/vibe-coding-seguro"
       ],
       "targets": [
         "claude",
@@ -1035,7 +1037,9 @@
         "skills/vercel-eve-filesystem",
         "skills/software-factory-orchestrator",
         "skills/fable-5-prompt-workflow",
-        "skills/agente-revisor-leve"
+        "skills/agente-revisor-leve",
+        "skills/clone-digital-claude-code",
+        "skills/finops-tokens-ia"
       ],
       "targets": [
         "claude",
