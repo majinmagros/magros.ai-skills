@@ -3,6 +3,8 @@
  * build-catalog.js — gera docs/data/skills.json a partir do repo.
  * Lê: cada skills/<id>/SKILL.md (frontmatter + corpo), manifests/install-modules.json (módulo/custo),
  * manifests/skills-autorais.json (lista curada, fonte única — mesma de scripts/ci/count-skills.js).
+ * Preserva category/category2 do catálogo anterior por id (a classificação por área é
+ * curadoria manual — sem isso, cada regeneração apagaria as categorias).
  * Sincroniza os contadores do README.md (seção Conteúdo) com os números gerados.
  * Uso: node scripts/build-catalog.js
  */
@@ -51,6 +53,17 @@ function main() {
   }
 
   const skills = [];
+  // Categorias por área são curadoria manual (campo category/category2 no
+  // catálogo). Preservar por id para a regeneração não apagá-las.
+  const prevCategories = new Map();
+  if (fs.existsSync(OUT_FILE)) {
+    try {
+      const prev = JSON.parse(fs.readFileSync(OUT_FILE, 'utf8'));
+      for (const s of prev.skills || []) {
+        if (s.category) prevCategories.set(s.id, { category: s.category, category2: s.category2 || null });
+      }
+    } catch { /* catálogo anterior ilegível — categorias não preservadas */ }
+  }
   for (const dir of fs.readdirSync(SKILLS_DIR, { withFileTypes: true })) {
     if (!dir.isDirectory() || dir.name.startsWith('.')) continue;
     const skillMd = path.join(SKILLS_DIR, dir.name, 'SKILL.md');
@@ -59,7 +72,7 @@ function main() {
     const { fm, body } = parseFrontmatter(content);
     const mod = skillToModule[dir.name];
     const isAutoral = AUTORAIS.has(dir.name);
-    skills.push({
+    const skill = {
       id: dir.name,
       name: fm.name || dir.name,
       description: fm.description || '',
@@ -70,7 +83,13 @@ function main() {
       defaultInstall: mod ? mod.defaultInstall : null,
       body,
       github: `https://github.com/majinmagros/magros.ai-skills/tree/master/skills/${dir.name}`
-    });
+    };
+    const prev = prevCategories.get(dir.name);
+    if (prev) {
+      skill.category = prev.category;
+      if (prev.category2) skill.category2 = prev.category2;
+    }
+    skills.push(skill);
   }
 
   skills.sort((a, b) => a.id.localeCompare(b.id));

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SKILL STUDIO // magros.ai-skills</title>
-<meta name="description" content="Catálogo interativo das 314 skills de IA do repositório magros.ai-skills.">
+<meta name="description" content="Catálogo interativo das 541 skills de IA do repositório magros.ai-skills.">
 <link rel="icon" href="assets/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,6 +85,9 @@
     <button class="chip" data-filter="autoral">AUTORAIS</button>
     <button class="chip" data-filter="ecc">ECC</button>
   </div>
+  <div class="chips chips-cat" id="catChips" aria-label="Filtrar por área">
+    <!-- chips de categoria gerados por app.js -->
+  </div>
   <select id="moduleFilter" class="module-filter" title="Filtrar por módulo">
     <option value="">MÓDULO: TODOS</option>
   </select>
@@ -99,6 +102,57 @@
   <p class="status-line" id="statusLine">carregando catálogo...</p>
   <div class="grid" id="grid"></div>
 </main>
+
+<section class="packs" id="packsSection" aria-label="Pacotes de skills">
+  <h2 class="packs-title">PACOTES CURADOS</h2>
+  <p class="packs-sub">Não sabe por onde começar? Cada pacote é um combo de 5 skills para um objetivo só — clique numa skill para ver os detalhes.</p>
+  <div class="pack-grid">
+    <article class="pack-card">
+      <h3>FRONT-END MODERNO</h3>
+      <p class="pack-desc">Do componente à tela final: interfaces rápidas, bonitas e com movimento.</p>
+      <ul class="pack-skills">
+        <li><button class="pack-skill" data-id="react-patterns"><strong>react-patterns</strong><span>Padrões React prontos para produção — componentes, estado e performance sem reinventar a roda.</span></button></li>
+        <li><button class="pack-skill" data-id="vue-patterns"><strong>vue-patterns</strong><span>O equivalente em Vue: Composition API, reatividade e arquitetura de apps Vue.</span></button></li>
+        <li><button class="pack-skill" data-id="motion-ui"><strong>motion-ui</strong><span>Microinterações e animações que fazem a interface parecer viva, não só bonita.</span></button></li>
+        <li><button class="pack-skill" data-id="astro-site-ops"><strong>astro-site-ops</strong><span>Sites rápidos com Astro: conteúdo estático com ilhas interativas só onde precisa.</span></button></li>
+        <li><button class="pack-skill" data-id="vite-patterns"><strong>vite-patterns</strong><span>Build e dev server velozes com Vite — o alicerce de qualquer front-end moderno.</span></button></li>
+      </ul>
+    </article>
+    <article class="pack-card">
+      <h3>BACK-END SÓLIDO</h3>
+      <p class="pack-desc">A fundação que segura tudo: APIs, dados e migrações sem drama.</p>
+      <ul class="pack-skills">
+        <li><button class="pack-skill" data-id="backend-patterns"><strong>backend-patterns</strong><span>A base de tudo: arquitetura, organização e os padrões que todo back-end precisa.</span></button></li>
+        <li><button class="pack-skill" data-id="api-design"><strong>api-design</strong><span>APIs bem desenhadas — contratos claros, versionamento e erros que fazem sentido.</span></button></li>
+        <li><button class="pack-skill" data-id="fastapi-patterns"><strong>fastapi-patterns</strong><span>FastAPI na prática: endpoints, validação e async do jeito certo.</span></button></li>
+        <li><button class="pack-skill" data-id="prisma-patterns"><strong>prisma-patterns</strong><span>Acesso a dados tipado e seguro com Prisma, sem escrever SQL na mão.</span></button></li>
+        <li><button class="pack-skill" data-id="database-migrations"><strong>database-migrations</strong><span>Evoluir o banco sem quebrar nada: migrações com rollback e zero drama.</span></button></li>
+      </ul>
+    </article>
+    <article class="pack-card">
+      <h3>DESIGN &amp; UI</h3>
+      <p class="pack-desc">Do conceito ao pixel: consistência, bom gosto e revisão visual.</p>
+      <ul class="pack-skills">
+        <li><button class="pack-skill" data-id="design-system"><strong>design-system</strong><span>Tokens, componentes e consistência — um design system que escala junto com o produto.</span></button></li>
+        <li><button class="pack-skill" data-id="cloud-design"><strong>cloud-design</strong><span>Prototipagem rápida na nuvem para validar a ideia antes de escrever código.</span></button></li>
+        <li><button class="pack-skill" data-id="frontend-design-direction"><strong>frontend-design-direction</strong><span>Direção de design para front-end: do conceito ao layout que guia quem vai codar.</span></button></li>
+        <li><button class="pack-skill" data-id="impeccable-design"><strong>impeccable-design</strong><span>O olhar apurado: os detalhes que separam um layout bom de um impecável.</span></button></li>
+        <li><button class="pack-skill" data-id="visual-qa-designer"><strong>visual-qa-designer</strong><span>Revisão visual sistemática — caçar os deslizes que o olho deixa passar.</span></button></li>
+      </ul>
+    </article>
+    <article class="pack-card">
+      <h3>REFINAMENTO &amp; QUALIDADE</h3>
+      <p class="pack-desc">Revisão, testes e refatoração: o código entra bom e sai melhor.</p>
+      <ul class="pack-skills">
+        <li><button class="pack-skill" data-id="doctor"><strong>doctor</strong><span>Diagnóstico de peso morto: tudo o que o projeto carrega sem precisar.</span></button></li>
+        <li><button class="pack-skill" data-id="anti-hallucination"><strong>anti-hallucination</strong><span>Verificação contra invenção da IA: o que não existe, não entra.</span></button></li>
+        <li><button class="pack-skill" data-id="grills"><strong>grills</strong><span>Stress-test do código: perguntas duras antes do usuário fazer.</span></button></li>
+        <li><button class="pack-skill" data-id="tdd-workflow"><strong>tdd-workflow</strong><span>Testes antes do código — o ciclo que mantém tudo verde.</span></button></li>
+        <li><button class="pack-skill" data-id="codehealth-mcp"><strong>codehealth-mcp</strong><span>Saúde do código medida de verdade, direto no seu editor.</span></button></li>
+      </ul>
+    </article>
+  </div>
+</section>
 
 <section class="dashboard" id="dashboardSection" hidden aria-label="Dashboard de execução">
   <div class="dash-head">
@@ -219,10 +273,13 @@
 </div>
 
 <section class="support" aria-label="Apoie o projeto">
-  <h2 class="support-title">APOIE O PROJETO</h2>
-  <p class="support-text">Este repositório é mantido de forma independente e voluntária. Se as skills te ajudam, considere apoiar — qualquer valor é bem-vindo e ajuda a manter o projeto no ar.</p>
+  <h2 class="support-title">APOIE O PROJETO <span class="support-heart" aria-hidden="true">💚</span></h2>
+  <p class="support-text">Feito com carinho, de forma independente e voluntária — e sempre gratuito. Se alguma skill já te economizou um tempinho (ou te salvou o dia 😅) e você quiser e puder, qualquer valor ajuda a manter o projeto no ar. Sem obrigação nenhuma, viu? Só se fizer sentido pra você.</p>
   <div class="support-body">
-    <img src="assets/pix-qrcode.png" alt="QR Code Pix para doação" class="support-qr">
+    <div class="support-qr-wrap">
+      <span class="support-finger" aria-hidden="true">👉</span>
+      <img src="assets/pix-qrcode.png" alt="QR Code Pix para doação" class="support-qr">
+    </div>
     <div class="support-links">
       <p><strong>Pix (chave aleatória):</strong><br><code>64ca5fb5-edcb-4e86-a95f-502d12f53a9d</code></p>
       <p>Do exterior: envie pela <a href="https://wise.com" target="_blank" rel="noopener">Wise</a> usando esta chave Pix.</p>

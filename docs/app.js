@@ -4,11 +4,19 @@ import { marked } from 'https://cdn.jsdelivr.net/npm/marked@12.0.2/lib/marked.es
 const state = {
   data: null,
   filter: 'all',
+  category: 'all',
   module: '',
   sort: 'name',
   query: '',
   clima: 'subtle',
 };
+
+// Ordem canônica das categorias por área (mesma ordem dos chips do site).
+const CATEGORY_ORDER = [
+  'Front-end', 'Back-end', 'Design & UI', 'IA & Agentes', 'Dados & Pesquisa',
+  'Qualidade & Refinamento', 'DevOps & Infra', 'Automação & Produtividade',
+  'Segurança', 'Negócios & Conteúdo', 'Mídia & Criação',
+];
 
 const els = {
   grid: document.getElementById('grid'),
@@ -20,6 +28,8 @@ const els = {
     modules: document.getElementById('cModules'),
   },
   chips: [...document.querySelectorAll('.chip')],
+  catChips: document.getElementById('catChips'),
+  packsSection: document.getElementById('packsSection'),
   moduleFilter: document.getElementById('moduleFilter'),
   sort: document.getElementById('sort'),
   detail: document.getElementById('detail'),
@@ -140,6 +150,7 @@ async function load() {
   els.counters.autorais.textContent = s.counts.autorais;
   els.counters.modules.textContent = s.counts.modules;
   populateModules();
+  populateCategories();
   els.status.textContent = `${s.counts.total} skills · ${s.counts.autorais} autorais · ${s.counts.ecc} ECC · ${s.counts.modules} módulos`;
   render();
 }
@@ -150,13 +161,27 @@ function populateModules() {
     modules.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
 }
 
+function populateCategories() {
+  if (!els.catChips) return;
+  const counts = {};
+  for (const s of state.data.skills) {
+    if (s.category) counts[s.category] = (counts[s.category] || 0) + 1;
+  }
+  const cats = CATEGORY_ORDER.filter(c => counts[c]);
+  els.catChips.innerHTML =
+    '<button class="chip active" data-category="all">TODAS</button>' +
+    cats.map(c => `<button class="chip" data-category="${esc(c)}">${esc(c.toUpperCase())} (${counts[c]})</button>`).join('');
+}
+
 function matches(skill) {
   if (state.filter === 'autoral' && skill.origin !== 'autoral') return false;
   if (state.filter === 'ecc' && skill.origin !== 'ecc') return false;
+  if (state.category && state.category !== 'all' &&
+      skill.category !== state.category && skill.category2 !== state.category) return false;
   if (state.module && skill.module !== state.module) return false;
   if (state.query) {
     const q = state.query.toLowerCase();
-    const hay = `${skill.name} ${skill.description} ${skill.module} ${skill.origin}`.toLowerCase();
+    const hay = `${skill.name} ${skill.description} ${skill.module} ${skill.origin} ${skill.category || ''} ${skill.category2 || ''}`.toLowerCase();
     if (!hay.includes(q)) return false;
   }
   return true;
@@ -197,6 +222,7 @@ function cardHtml(s) {
     <p class="card-desc">${esc((s.description || '').slice(0, 180))}</p>
     <div class="card-meta">
       ${cost}
+      ${s.category ? `<span class="cat-tag">${esc(s.category)}</span>` : ''}
       ${s.module ? `<span>${esc(s.module)}</span>` : ''}
       ${s.stability ? `<span>${esc(s.stability)}</span>` : ''}
     </div>
@@ -210,6 +236,7 @@ function openDetail(id) {
   const installCmd = `install.sh --skills ${s.id}`;
   const meta = [
     `ORIGEM: ${s.origin.toUpperCase()}`,
+    s.category ? `ÁREA: ${s.category}${s.category2 ? ` · ${s.category2}` : ''}` : '',
     s.module ? `MÓDULO: ${s.module}` : '',
     s.cost ? `CUSTO: ${s.cost}` : '',
     s.stability ? `ESTABILIDADE: ${s.stability}` : '',
@@ -1962,6 +1989,22 @@ els.chips.forEach(chip => chip.addEventListener('click', () => {
   state.filter = chip.dataset.filter;
   render();
 }));
+if (els.catChips) {
+  els.catChips.addEventListener('click', e => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    [...els.catChips.querySelectorAll('.chip')].forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    state.category = chip.dataset.category;
+    render();
+  });
+}
+if (els.packsSection) {
+  els.packsSection.addEventListener('click', e => {
+    const btn = e.target.closest('.pack-skill');
+    if (btn) openDetail(btn.dataset.id);
+  });
+}
 els.moduleFilter.addEventListener('change', () => { state.module = els.moduleFilter.value; render(); });
 els.sort.addEventListener('change', () => { state.sort = els.sort.value; render(); });
 

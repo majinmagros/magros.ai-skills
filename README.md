@@ -29,6 +29,26 @@ Access to 68 agents, 541 skills, and 94 legacy command shims.
 | Commands | PASS: 94 commands | Shared | Shared | 1 |
 | Skills | PASS: 541 skills | Shared | Shared | 1 |
 
+## Navegue por área
+
+As 541 skills estão organizadas por área no [SKILL STUDIO](https://majinmagros.github.io/magros.ai-skills/) — use os chips de categoria para filtrar o catálogo (cada skill tem 1 área principal e, quando faz sentido, 1 secundária):
+
+| Área | Skills |
+|------|-------:|
+| IA & Agentes | 116 |
+| Qualidade & Refinamento | 100 |
+| Automação & Produtividade | 57 |
+| Negócios & Conteúdo | 57 |
+| Back-end | 41 |
+| Mídia & Criação | 37 |
+| Front-end | 34 |
+| Segurança | 30 |
+| Dados & Pesquisa | 29 |
+| DevOps & Infra | 25 |
+| Design & UI | 15 |
+
+O site também tem **Pacotes curados** — combos de 5 skills para um objetivo só: Front-end Moderno, Back-end Sólido, Design & UI e Refinamento & Qualidade.
+
 ## Conteúdo (atualizado em 2026-12-07)
 
 - **541 `SKILL.md`** no total (contagem real de diretórios em `skills/`).
