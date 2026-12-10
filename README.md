@@ -288,6 +288,7 @@ Biografia completa em [`AUTHOR.md`](AUTHOR.md).
 Este repositório é mantido de forma independente e voluntária. Se as skills te ajudam, considere apoiar o trabalho — **qualquer valor é bem-vindo** e ajuda a manter o projeto no ar.
 
 - **Pix (chave aleatória):** `64ca5fb5-edcb-4e86-a95f-502d12f53a9d` — transfira de qualquer banco, com o valor que quiser. Aponte a câmera do app do banco para o QR Code abaixo.
+- **Do exterior:** envie pela [Wise](https://wise.com) usando a chave Pix acima — o valor chega em reais na conta.
 - **GitHub Sponsors:** [github.com/sponsors/majinmagros](https://github.com/sponsors/majinmagros) — doação única ou mensal.
 
 <img src="assets/images/pix-qrcode.png" alt="QR Code Pix para doação" width="240">
