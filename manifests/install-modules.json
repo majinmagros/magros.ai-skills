@@ -271,7 +271,8 @@
         "skills/mcp-local-bridge",
         "skills/design-in-repo",
         "skills/design-code-drift-ci",
-        "skills/powerbi-claude-mcp"
+        "skills/powerbi-claude-mcp",
+        "skills/mcp-server-python"
       ],
       "targets": [
         "claude",
@@ -709,7 +710,9 @@
         "skills/health-coach-wearables",
         "skills/muse-assistente-pessoal",
         "skills/muse-spaces",
-        "skills/muse-ligacoes-ia"
+        "skills/muse-ligacoes-ia",
+        "skills/n8n-mcp-server",
+        "skills/n8n-inbox-triage"
       ],
       "targets": [
         "claude",
@@ -860,7 +863,8 @@
         "skills/ugc-seedance-talking-head",
         "skills/video-editor-claude-code",
         "skills/muse-orcamentos",
-        "skills/site-preparado-para-agentes"
+        "skills/site-preparado-para-agentes",
+        "skills/muse-colab-gpu-offload"
       ],
       "targets": [
         "claude",
@@ -1039,7 +1043,10 @@
         "skills/fable-5-prompt-workflow",
         "skills/agente-revisor-leve",
         "skills/clone-digital-claude-code",
-        "skills/finops-tokens-ia"
+        "skills/finops-tokens-ia",
+        "skills/devin-ecosystem",
+        "skills/opencode-agents",
+        "skills/claude-code-plugin-builder"
       ],
       "targets": [
         "claude",
