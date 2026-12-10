@@ -943,3 +943,12 @@ main {
   .graph-svg { height: 380px; }
   .dash-modes { margin-left: 0; }
 }
+.support { max-width: 1100px; margin: 32px auto; padding: 24px; border: 1px solid var(--accent); border-radius: 12px; }
+.support-title { font-family: var(--mono); color: var(--accent); letter-spacing: .15em; font-size: 18px; margin: 0 0 8px; }
+.support-text { color: var(--text); font-size: 14px; margin: 0; }
+.support-body { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
+.support-qr { width: 180px; height: 180px; border-radius: 8px; background: #fff; padding: 8px; }
+.support-links { font-size: 13px; color: var(--text); }
+.support-links p { margin: 8px 0; }
+.support-links a { color: var(--accent); }
+.support-links code { font-family: var(--mono); font-size: 12px; word-break: break-all; }
