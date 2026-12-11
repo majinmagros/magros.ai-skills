@@ -757,37 +757,40 @@ function refreshNodePosition(node) {
 function attachFlowDrag(svg) {
   let dragging = null;
   let offX = 0, offY = 0;
-  svg.addEventListener('mousedown', (e) => {
+  const toFlow = (clientX, clientY) => {
+    const rect = svg.getBoundingClientRect();
+    return { rect, scaleX: 1000 / rect.width, scaleY: 480 / rect.height };
+  };
+  // Pointer Events: o mesmo arraste funciona com mouse e com o dedo no celular.
+  svg.addEventListener('pointerdown', (e) => {
     const target = e.target.closest ? e.target.closest('.flow-node') : null;
     if (!target) return;
     const id = target.getAttribute('data-node');
     const node = getNodeById(id);
     if (!node) return;
     e.preventDefault();
-    const rect = svg.getBoundingClientRect();
-    const scaleX = 1000 / rect.width;
-    const scaleY = 480 / rect.height;
+    const { rect, scaleX, scaleY } = toFlow(e.clientX, e.clientY);
     dragging = node;
     offX = (e.clientX - rect.left) * scaleX - node.x;
     offY = (e.clientY - rect.top) * scaleY - node.y;
     target.classList.add('dragging');
   });
-  window.addEventListener('mousemove', (e) => {
+  window.addEventListener('pointermove', (e) => {
     if (!dragging) return;
-    const rect = svg.getBoundingClientRect();
-    const scaleX = 1000 / rect.width;
-    const scaleY = 480 / rect.height;
+    const { rect, scaleX, scaleY } = toFlow(e.clientX, e.clientY);
     dragging.x = Math.min(950, Math.max(50, (e.clientX - rect.left) * scaleX - offX));
     dragging.y = Math.min(460, Math.max(20, (e.clientY - rect.top) * scaleY - offY));
     refreshNodePosition(dragging);
   });
-  window.addEventListener('mouseup', () => {
+  const endDrag = () => {
     if (!dragging) return;
     const g = dashState.nodeEls[dragging.id];
     if (g) g.classList.remove('dragging');
     saveFlowLayout();
     dragging = null;
-  });
+  };
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
 }
 
 function dashTick(ts) {
@@ -832,6 +835,20 @@ function setAllEdges(cls) { DASH_EDGES.forEach((_, i) => setEdge(i, cls)); }
 
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
+// Checagem local da skill (metadados reais do catálogo): 40 descrição +
+// 20 módulo + 25 gatilhos + 15 custo/estabilidade. É a "nota" mostrada na
+// verificação do fluxo — honesta como checagem de metadados, não como
+// julgamento de qualidade por IA.
+function localCheckScore(skill) {
+  if (!skill) return 0;
+  let score = 0;
+  if (skill.description) score += 40;
+  if (skill.module) score += 20;
+  if (skill.triggers && skill.triggers.length) score += 25;
+  if (skill.cost || skill.stability) score += 15;
+  return score;
+}
+
 function dashLogEntry(kind, skill, prompt) {
   try {
     const arr = JSON.parse(localStorage.getItem(EXEC_KEY) || '[]');
@@ -873,6 +890,9 @@ async function dashRun(forcedSkillId) {
   if (dashState.running) return;
   playSfx('scanner');
   dashState.running = true;
+  // P4 mínimo: latência REAL medida aqui (performance.now) — antes telmLat
+  // nunca era preenchido.
+  const t0 = performance.now();
   if (els.dashPlay) els.dashPlay.disabled = true;
   const skills = (state.data && state.data.skills) || [];
   let pick = null;
@@ -892,10 +912,22 @@ async function dashRun(forcedSkillId) {
   if (els.telmSkill) els.telmSkill.textContent = skillName;
   if (els.telmModel) els.telmModel.textContent = 'opencode/deepseek-v4.1-flash-free';
   if (els.telmStatus) els.telmStatus.textContent = 'EXECUTANDO';
-  if (els.telmTok) els.telmTok.textContent = '—';
+  // P4 mínimo: tokens são uma ESTIMATIVA honesta do prompt (~4 caracteres por
+  // token, regra prática) — não há chamada real de IA para contar de verdade.
+  if (els.telmTok) els.telmTok.textContent = '~' + Math.max(1, Math.ceil(prompt.length / 4));
+  if (els.telmLat) els.telmLat.textContent = '…';
   setAllNodes(''); setAllEdges(''); setLadderStep(-1);
+  // Restaura o texto da escada (a verificação mostra a nota da última execução).
+  if (els.telmLadder) {
+    const items = els.telmLadder.querySelectorAll('li');
+    if (items[4]) items[4].textContent = DASH_LADDER[4];
+  }
   setStatus('run', 'EXECUTANDO');
   emitSkillEvent('skill:start', { skillId: skillName, module, prompt, forced: !!forcedSkillId });
+
+  // P4 mínimo: durações variam a cada execução (antes: sleep fixo de 200ms
+  // em todas as etapas, o que deixava o padrão repetido e óbvio).
+  const stepMs = (base) => Math.round(base * (0.7 + Math.random() * 0.6));
 
   const step = async (idx, dur) => {
     const node = DASH_NODES[idx];
@@ -917,21 +949,31 @@ async function dashRun(forcedSkillId) {
     setEdge(idx === 2 ? 1 : idx === 3 ? 2 : idx === 4 ? 3 : idx, 'done');
   };
 
-  await step(0, 200);                       // prompt
-  await step(1, 200);                       // roteamento
+  await step(0, stepMs(180));                       // prompt
+  await step(1, stepMs(320));                       // roteamento (analisa contexto)
   playSfx('loading');
-  setEdge(2, 'run'); await step(2, 200);    // skill → subagente
+  setEdge(2, 'run'); await step(2, stepMs(220));    // skill → subagente
   emitSkillEvent('skill:step', { step: 2, skillId: skillName, module, status: 'activate' });
   setNode('subagente', 'run'); setEdge(3, 'run'); setLadderStep(3, 'step-run');
   emitSkillEvent('skill:step', { step: 3, skillId: skillName, module, status: 'activate' });
-  await sleep(200);
+  await sleep(stepMs(300));
   setNode('subagente', 'done');
-  setEdge(4, 'run'); await step(4, 200);    // verificação
-  setLadderStep(4, 'step-run'); await sleep(200);
-  setNode('verificacao', 'done');
-  setEdge(5, 'run'); await step(5, 200);    // entrega
+  setEdge(4, 'run'); await step(4, stepMs(260));    // verificação
+  setLadderStep(4, 'step-run'); await sleep(stepMs(180));
+  // P4 mínimo: a "nota" da verificação agora é calculada de verdade a partir
+  // de um checklist local da skill (descrição, módulo, gatilhos, custo/
+  // estabilidade) — não é um julgamento de IA, é checagem de metadados,
+  // e o status final mostra o valor. (O id 'verificacao' não existe — o
+  // certo é 'verif', já marcado como done pelo step(4) — linha morta removida.)
+  const checkScore = localCheckScore(pick);
+  if (els.telmLadder) {
+    const items = els.telmLadder.querySelectorAll('li');
+    if (items[4]) items[4].textContent = `VERIFICAÇÃO · NOTA ${checkScore}/100`;
+  }
+  setEdge(5, 'run'); await step(5, stepMs(160));    // entrega
   playSfx('done');
-  setStatus('ok', 'ENTREGA CONCLUÍDA · OK');
+  if (els.telmLat) els.telmLat.textContent = Math.round(performance.now() - t0) + ' ms';
+  setStatus('ok', `ENTREGA CONCLUÍDA · OK · NOTA LOCAL ${checkScore}/100`);
   setAllEdges('done');
   emitSkillEvent('skill:end', { skillId: skillName, module, prompt });
   dashLogEntry('run', skillName, prompt);
@@ -965,21 +1007,26 @@ function dashSetMode(mode) {
 }
 
 /* ---- grafo estilo Obsidian (force-directed) ---- */
-const GRAPH_LAYOUT_KEY = 'skillstudio.graphlayout';
+// v2: layouts salvos na v1 estavam colapsados no chão (bug do peso constante) —
+// a chave nova faz o grafo re-semear na primeira carga após o conserto.
+const GRAPH_LAYOUT_KEY = 'skillstudio.graphlayout.v2';
 const GRAPH_COLORS = ['#00ff66', '#00ccff', '#ff00ff', '#ff9900', '#ff0066', '#ffd700', '#00ffbf', '#ff6b6b'];
 const PHYS = {
-  repulsion: 1400,    // força de repulsão de carga
+  repulsion: 1000,    // força de repulsão de carga (reduzida de 1400: com a
+                      // gravidade ao centro mais forte, menos empurrão p/ as bordas)
   linkDist: 105,      // comprimento de repouso da mola
   linkStrength: 0.06, // rigidez da mola (tensão)
-  gravity: 0.010,     // atração suave ao centro
+  gravity: 0.020,     // atração suave ao centro (era 0.010: rede mais centrada,
+                      // quase nenhum nó encostando no chão — validado em simulação)
   damping: 0.86,      // atrito por frame
   alphaDecay: 0.006,  // quão rápido a simulação "assenta"
-  minAlpha: 0.04,     // agitação residual mínima (vivo, nunca 100% parado)
+  minAlpha: 0.04,     // ponto de assentamento: abaixo daqui a simulação
+                      // congela (sem agitação residual — P0)
 };
 const graphState = {
   nodes: [], links: [], built: false, zoom: 1, panX: 0, panY: 0,
   dragging: null, dragOff: { x: 0, y: 0 },
-  active: null, animRaf: 0, alpha: 1, ticks: 0,
+  active: null, focus: null, animRaf: 0, alpha: 1, ticks: 0,
 };
 
 /* ---- barramento de eventos (fluxo ↔ grafo ↔ telemetria) ---- */
@@ -1071,13 +1118,12 @@ function initGraphView() {
     buildGraphLegend(GRAPH_COLORS);
     attachGraphDrag();
     attachGraphZoom();
-    initDetailPanelHandlers();
     els.graphReset.addEventListener('click', resetGraphLayout);
   }
   const view = els.graphWrap && !els.graphWrap.hidden;
-  if (view && !graphState.animRaf) {
+  if (view) {
     graphState.alpha = 1;
-    graphTickLoop();
+    ensureGraphLoop();
   }
   window.__graphState = graphState; // exposto para debug/automação
 }
@@ -1127,6 +1173,7 @@ function buildGraphSvg() {
 
   graphState.active = null;
   graphState.built = true;
+  applyGraphFocus();
   graphTick();
 }
 
@@ -1134,7 +1181,8 @@ function positionNodeEl(n) {
   const el = graphState.els.nodes[n.id];
   if (!el) return;
   const isMod = n.kind === 'module';
-  const r = n.r;
+  // nó em foco fica 50% maior para se destacar da vizinhança
+  const r = n.r * (graphState.focus === n.id ? 1.5 : 1);
   el.g.setAttribute('transform', `translate(${n.x}, ${n.y})`);
   el.body.setAttribute('r', r);
   const t = el.g.querySelector('.g-node-title');
@@ -1215,28 +1263,20 @@ function physicsStep() {
   });
 
   // gravidade ao centro + damping + integração
+  // P0: NÃO há mais "peso" descendente constante. O antigo `n.vy += 0.5`
+  // não era multiplicado por alpha, então quando a simulação esfriava
+  // (alpha → minAlpha) as forças que seguravam os nós sumiam para ~4%
+  // mas o peso continuava integral — a rede inteira desabava e ficava
+  // empilhada no chão. Só a atração suave ao centro (escalada por alpha)
+  // e as molas seguram a rede agora. O nó ativo puxa 2x para o centro,
+  // sem o antigo empuxo de "balão".
   nodes.forEach(n => {
     if (n.fixed) return;
-    const isActive = n.id === graphState.active;
-    if (isActive) {
-      // Balão: sem peso descendente; empuxo ascendente constante p/ flutuar e se destacar
-      n.vy -= 0.15;
-      n.vx += (G_CX - n.x) * PHYS.gravity * 2 * a;
-      n.vy += (G_CY - n.y) * PHYS.gravity * 2 * a;
-    } else {
-      // Peso: Força descendente extra constante
-      n.vy += 0.5;
-      n.vx += (G_CX - n.x) * PHYS.gravity * a;
-      n.vy += (G_CY - n.y) * PHYS.gravity * a;
-    }
+    const pull = n.id === graphState.active ? 2 : 1;
+    n.vx += (G_CX - n.x) * PHYS.gravity * pull * a;
+    n.vy += (G_CY - n.y) * PHYS.gravity * pull * a;
     n.vx *= PHYS.damping;
     n.vy *= PHYS.damping;
-    
-    // Centralização forçada se nó estiver muito longe (ex: na "gaveta" superior esquerda)
-    if (n.x < 100 && n.y < 100) {
-        n.vx += 1.0;
-        n.vy += 1.0;
-    }
 
     const maxV = 3;
     if (n.vx > maxV) n.vx = maxV; else if (n.vx < -maxV) n.vx = -maxV;
@@ -1270,18 +1310,36 @@ function graphTick() {
   if (graphState.alpha > PHYS.minAlpha) {
     physicsStep();
     graphState.alpha *= (1 - PHYS.alphaDecay);
-  } else {
-    graphState.alpha = PHYS.minAlpha;
-    physicsStep(); // mantém leve agitação residual
   }
+  // P0: quando alpha chega ao mínimo a simulação CONGELA — nada de
+  // physicsStep() com "agitação residual": sem forças rodando, a rede
+  // fica assentada até a próxima interação (que reaquece via reheatGraph).
   refreshGraphPositions();
+}
+
+function ensureGraphLoop() {
+  if (els.graphWrap && !els.graphWrap.hidden && !graphState.animRaf) {
+    graphState.animRaf = requestAnimationFrame(graphTickLoop);
+  }
+}
+
+// Reaquece a simulação e garante que o loop de animação esteja rodando.
+// Use sempre que alpha for elevado (arraste, foco, destaque, reset).
+function reheatGraph(alpha) {
+  graphState.alpha = Math.max(graphState.alpha, alpha);
+  ensureGraphLoop();
 }
 
 function graphTickLoop() {
   graphState.animRaf = 0;
   if (!els.graphWrap || els.graphWrap.hidden) return;
   graphTick();
-  graphState.animRaf = requestAnimationFrame(graphTickLoop);
+  // Para o loop quando a rede assenta (alpha no mínimo) e ninguém está
+  // arrastando: sem física rodando, o refresh a cada frame só gastaria bateria.
+  // Qualquer interação reaquece e religa o loop via reheatGraph().
+  if (graphState.alpha > PHYS.minAlpha || graphState.dragging) {
+    graphState.animRaf = requestAnimationFrame(graphTickLoop);
+  }
 }
 
 function loadGraphLayout() {
@@ -1342,15 +1400,30 @@ function resetGraphLayout() {
   graphState.nodes.forEach(n => { n.vx = 0; n.vy = 0; n.fixed = false; });
   seedGraphLayout();
   graphState.zoom = 1; graphState.panX = 0; graphState.panY = 0;
+  clearGraphFocus();
   graphState.alpha = 1;
+  ensureGraphLoop();
   refreshGraphPositions();
   saveGraphLayout();
 }
 
 function attachGraphDrag() {
   const svg = els.graphSvg;
-  svg.addEventListener('mousemove', (e) => {
-    if (graphState.dragging) return;
+  const pointers = new Map(); // pointerId -> {x, y} (client)
+  let pinch = null; // {startDist, startZoom}
+  let downInfo = null; // {id, x, y, t, pointerId} — para distinguir clique de arraste
+
+  // Converte coordenadas do cliente para o espaço do grafo (viewBox 1000x560).
+  const toGraph = (clientX, clientY) => {
+    const rect = svg.getBoundingClientRect();
+    const scaleX = 1000 / (rect.width / graphState.zoom);
+    const scaleY = 560 / (rect.height / graphState.zoom);
+    return { rect, scaleX, scaleY };
+  };
+
+  // Hover só faz sentido com mouse; no toque o pointermove é o arraste.
+  svg.addEventListener('pointermove', (e) => {
+    if (graphState.dragging || e.pointerType !== 'mouse') return;
     const g = e.target.closest('.g-node');
     const hoverId = g ? g.getAttribute('data-id') : null;
     graphState.nodes.forEach(n => {
@@ -1374,43 +1447,92 @@ function attachGraphDrag() {
       }
     });
   });
-  svg.addEventListener('mousedown', (e) => {
-    const g = e.target.closest('.g-node');
-    if (g) {
-      e.preventDefault();
-      const id = g.getAttribute('data-id');
-      const node = graphState.nodes.find(n => n.id === id);
-      if (!node) return;
-      const rect = svg.getBoundingClientRect();
-      const scaleX = 1000 / (rect.width / graphState.zoom);
-      const scaleY = 560 / (rect.height / graphState.zoom);
-      graphState.dragging = node;
-      node.fixed = true;
-      node.vx = 0; node.vy = 0;
-      graphState.dragOff.x = (e.clientX - rect.left) * scaleX - node.x;
-      graphState.dragOff.y = (e.clientY - rect.top) * scaleY - node.y;
-      g.classList.add('dragging');
-      setGraphActive(id);
+
+  svg.addEventListener('pointerdown', (e) => {
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 2) {
+      // Pinça: cancela o arraste de nó e inicia o zoom por pinça.
+      if (graphState.dragging) {
+        const g = graphState.els.nodes[graphState.dragging.id];
+        if (g) g.g.classList.remove('dragging');
+        graphState.dragging.fixed = false;
+        graphState.dragging = null;
+      }
+      downInfo = null;
+      const pts = [...pointers.values()];
+      pinch = { startDist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y), startZoom: graphState.zoom };
+      return;
     }
+    const g = e.target.closest('.g-node');
+    downInfo = { id: g ? g.getAttribute('data-id') : null, x: e.clientX, y: e.clientY, t: performance.now(), pointerId: e.pointerId };
+    if (!g) return; // toque no fundo: só registra para detectar o clique (limpar foco)
+    e.preventDefault();
+    const id = downInfo.id;
+    const node = graphState.nodes.find(n => n.id === id);
+    if (!node) return;
+    const { rect, scaleX, scaleY } = toGraph(e.clientX, e.clientY);
+    graphState.dragging = node;
+    node.fixed = true;
+    node.vx = 0; node.vy = 0;
+    graphState.dragOff.x = (e.clientX - rect.left) * scaleX - node.x;
+    graphState.dragOff.y = (e.clientY - rect.top) * scaleY - node.y;
+    g.classList.add('dragging');
+    setGraphActive(id);
   });
-  window.addEventListener('mousemove', (e) => {
+
+  window.addEventListener('pointermove', (e) => {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && pointers.size >= 2) {
+      const pts = [...pointers.values()];
+      const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      if (dist > 0 && pinch.startDist > 0) {
+        graphState.zoom = Math.min(2.5, Math.max(0.4, pinch.startZoom * (dist / pinch.startDist)));
+        applyGraphTransform();
+      }
+      return;
+    }
     if (!graphState.dragging) return;
-    const rect = els.graphSvg.getBoundingClientRect();
-    const scaleX = 1000 / (rect.width / graphState.zoom);
-    const scaleY = 560 / (rect.height / graphState.zoom);
+    const { rect, scaleX, scaleY } = toGraph(e.clientX, e.clientY);
     graphState.dragging.x = Math.min(995, Math.max(5, (e.clientX - rect.left) * scaleX - graphState.dragOff.x));
     graphState.dragging.y = Math.min(555, Math.max(5, (e.clientY - rect.top) * scaleY - graphState.dragOff.y));
     graphTick();
   });
-  window.addEventListener('mouseup', () => {
-    if (!graphState.dragging) return;
-    const g = graphState.els.nodes[graphState.dragging.id];
+
+  const endPointer = (e, cancelled) => {
+    const wasPinch = !!pinch;
+    pointers.delete(e.pointerId);
+    if (pinch && pointers.size < 2) {
+      pinch = null;
+      if (wasPinch) saveGraphLayout();
+    }
+    const info = downInfo;
+    downInfo = null;
+    if (!graphState.dragging) {
+      // Clique no fundo (sem arrastar nó): sai do foco e fecha o painel.
+      if (!cancelled && info && info.id === null &&
+        Math.hypot(e.clientX - info.x, e.clientY - info.y) < 6 &&
+        performance.now() - info.t < 800) {
+        clearGraphFocus();
+        closeGraphDetail();
+      }
+      return;
+    }
+    const wasClick = !cancelled && info && info.pointerId === e.pointerId &&
+      Math.hypot(e.clientX - info.x, e.clientY - info.y) < 6 &&
+      performance.now() - info.t < 800;
+    const id = graphState.dragging.id;
+    const g = graphState.els.nodes[id];
     if (g) g.g.classList.remove('dragging');
     graphState.dragging.fixed = false;
     graphState.dragging = null;
     graphState.alpha = 1; // reaquece a rede: nós conectados "puxam" de volta
+    ensureGraphLoop();
     saveGraphLayout();
-  });
+    if (wasClick) handleGraphNodeClick(id);
+  };
+  window.addEventListener('pointerup', (e) => endPointer(e, false));
+  window.addEventListener('pointercancel', (e) => endPointer(e, true));
 }
 
 function attachGraphZoom() {
@@ -1432,6 +1554,70 @@ function setGraphActive(id) {
   graphTick();
 }
 
+/* ---- modo foco (P1): clique num nó mostra só ele + vizinhos ---- */
+// Vizinhança de foco: o nó + o módulo dele + as irmãs do mesmo módulo.
+// (O grafo é uma estrela módulo→skill, então as irmãs só se alcançam via módulo;
+// é a mesma vizinhança que o painel de detalhes mostra em CONEXÕES.)
+function focusNeighborIds(id) {
+  const node = graphState.nodes.find(n => n.id === id);
+  if (!node) return new Set();
+  const keep = new Set([id]);
+  if (node.kind === 'module') {
+    graphState.nodes.forEach(n => { if (n.kind === 'skill' && n.module === node.name) keep.add(n.id); });
+  } else {
+    keep.add('mod:' + node.module);
+    graphState.nodes.forEach(n => { if (n.kind === 'skill' && n.module === node.module) keep.add(n.id); });
+  }
+  return keep;
+}
+
+function applyGraphFocus() {
+  if (!graphState.els || !graphState.els.nodes) return;
+  const focus = graphState.focus;
+  const keep = focus ? focusNeighborIds(focus) : null;
+  graphState.nodes.forEach(n => {
+    const el = graphState.els.nodes[n.id];
+    if (!el) return;
+    el.g.classList.toggle('dimmed', !!keep && !keep.has(n.id));
+    el.g.classList.toggle('focused', n.id === focus);
+  });
+  graphState.links.forEach((l, i) => {
+    const line = graphState.els.links[i];
+    if (!line) return;
+    line.classList.toggle('dimmed', !!keep && !(keep.has(l.source) && keep.has(l.target)));
+  });
+}
+
+function setGraphFocus(id) {
+  graphState.focus = id;
+  applyGraphFocus();
+  refreshGraphPositions(); // atualiza o raio do nó em foco
+}
+
+function clearGraphFocus() {
+  if (!graphState.focus) return;
+  graphState.focus = null;
+  applyGraphFocus();
+  refreshGraphPositions();
+}
+
+// Abre o painel de detalhes do nó (skill ou módulo) pelo id do grafo.
+function openDetailForNode(id) {
+  if (id.startsWith('mod:')) openModuleDetail(id.slice(4), true);
+  else if (id.startsWith('sk:')) openGraphDetail(id.slice(3), true);
+}
+
+// Clique (sem arrastar) num nó: foca + abre detalhes; 2º clique volta.
+function handleGraphNodeClick(id) {
+  if (graphState.focus === id) {
+    clearGraphFocus();
+    closeGraphDetail();
+  } else {
+    setGraphFocus(id);
+    openDetailForNode(id);
+  }
+}
+
 /* ---- destaque em tempo real (fluxo → grafo) ---- */
 function highlightGraphNode(skillId, module) {
   const ids = ['sk:' + skillId, 'mod:' + (module || 'outros')];
@@ -1442,7 +1628,7 @@ function highlightGraphNode(skillId, module) {
     setTimeout(() => el.g.classList.remove('pulse'), 2600);
   });
   // reaquece leve para dar vida ao nó destacado
-  graphState.alpha = Math.max(graphState.alpha, 0.6);
+  reheatGraph(0.6);
   graphTick();
 }
 
@@ -1554,6 +1740,7 @@ function closeGraphDetail() {
   detailState.trail = [];
   els.detailPanel.hidden = true;
   try { localStorage.removeItem(DETAIL_KEY); } catch (_) {}
+  clearGraphFocus();
   if (graphState.built) setGraphActive(null);
 }
 function jumpGraphCrumb(i) {
@@ -1620,24 +1807,6 @@ els.detailCrumb.addEventListener('click', e => {
   if (crumb) jumpGraphCrumb(Number(crumb.dataset.crumb));
 });
 
-function initDetailPanelHandlers() {
-  // duplo clique no nó do grafo abre o painel (compatível com drag)
-  els.graphSvg.addEventListener('dblclick', e => {
-    window.__dblDebug = (window.__dblDebug || 0) + 1;
-    const g = e.target.closest('.g-node');
-    if (!g) return;
-    const id = g.getAttribute('data-id');
-    window.__dblTarget = id;
-    try {
-      if (id.startsWith('mod:')) openModuleDetail(id.slice(4), true);
-      else openGraphDetail(id, true);
-    } catch (err) {
-      window.__dblError = err.message + ' @ ' + (err.stack || '').split('\n')[1];
-    }
-    window.__dblAfter = { s: id, found: !!findSkillById(id.slice(3)), stateData: !!(state && state.data), nSk: state && state.data ? state.data.skills.length : -1, hidden: els.detailPanel.hidden, elId: els.detailPanel && els.detailPanel.id, sameAsDoc: els.detailPanel === document.getElementById('detailPanel'), runBtn: !!els.detailRunBtn };
-  });
-}
-
 /* ---- auto-run (execução contínua) ---- */
 const AUTO_KEY = 'skillstudio.auto';
 const AUTO_INTERVAL_KEY = 'skillstudio.autoInterval';
@@ -1685,6 +1854,7 @@ function rebuildGraph() {
   const data = graphData();
   graphState.nodes = data.nodes;
   graphState.links = data.links;
+  graphState.focus = null; // o conjunto de nós mudou: o foco antigo não vale mais
   Object.keys(saved).forEach(id => {
     const n = graphState.nodes.find(x => x.id === id);
     if (n) { n.x = saved[id].x; n.y = saved[id].y; n.fixed = true; }
@@ -1694,9 +1864,9 @@ function rebuildGraph() {
   buildNodeMap();
   buildGraphSvg();
   buildGraphLegend(graphState.colors || GRAPH_COLORS);
-  if (!graphState.animRaf && els.graphWrap && !els.graphWrap.hidden) {
+  if (els.graphWrap && !els.graphWrap.hidden) {
     graphState.alpha = 1;
-    graphTickLoop();
+    ensureGraphLoop();
   }
 }
 function setGraphFilter(mode) {

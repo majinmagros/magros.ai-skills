@@ -158,10 +158,10 @@
   <div class="dash-head">
     <div class="dash-heading">
       <span class="dash-title">DASHBOARD DE EXECUÇÃO</span>
-      <span class="dash-sub">fluxo em tempo real · prompt → roteamento → skill → subagente → verificação → entrega</span>
+      <span class="dash-sub">demonstração simulada · prompt → roteamento → skill → subagente → verificação → entrega</span>
     </div>
     <div class="dash-actions">
-      <button class="dash-btn" id="dashPlay" title="Executar um fluxo de demonstração">▶ EXECUTAR</button>
+      <button class="dash-btn" id="dashPlay" title="Executar um fluxo de demonstração (simulado, sem chamada real de IA)">▶ EXECUTAR</button>
       <button class="dash-btn ghost" id="dashAuto" title="Executar automaticamente em loop">↻ AUTO</button>
       <span class="auto-interval"><input type="number" id="dashAutoInterval" value="8" min="4" max="60" title="Intervalo em segundos">s</span>
       <button class="dash-btn ghost" id="dashClear" title="Limpar histórico local">LIMPAR</button>
@@ -176,7 +176,7 @@
     <div id="dashFlowWrap" class="dash-flow-wrap">
       <div class="dash-flow" id="dashFlow">
         <svg id="flowSvg" class="flow-svg" viewBox="0 0 1000 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Fluxo de execução de agentes e skills"></svg>
-        <p class="dash-hint">clique em EXECUTAR para percorrer o fluxo · arraste as caixinhas para reorganizar · interações no catálogo ficam no histórico local</p>
+        <p class="dash-hint">demonstração simulada — sem chamada real de IA · clique em EXECUTAR para percorrer o fluxo · arraste as caixinhas para reorganizar · interações no catálogo ficam no histórico local</p>
       </div>
     </div>
     <div id="graphWrap" class="graph-wrap" hidden>
@@ -192,7 +192,7 @@
           <span class="graph-legend" id="graphLegend"></span>
         </div>
         <svg id="graphSvg" class="graph-svg" role="img" aria-label="Grafo de skills estilo Obsidian"></svg>
-        <p class="dash-hint">grafo interativo · arraste os nós · role para zoom · duplo clique para detalhes · conexões entre módulos e skills</p>
+        <p class="dash-hint">grafo interativo · clique num nó para focar e ver detalhes · clique de novo (ou no fundo) para voltar · arraste os nós · role para zoom · no celular: 1 dedo arrasta, pinça dá zoom</p>
       </div>
     </div>
     <aside class="dash-telemetry" aria-label="Telemetria">
@@ -224,7 +224,7 @@
         <div class="telm-cell"><span class="telm-lbl">MODELO</span><p class="telm-val" id="telmModel">—</p></div>
         <div class="telm-cell"><span class="telm-lbl">STATUS</span><p class="telm-val status-ok" id="telmStatus">OCIOSO</p></div>
         <div class="telm-cell"><span class="telm-lbl">LATÊNCIA</span><p class="telm-val" id="telmLat">—</p></div>
-        <div class="telm-cell"><span class="telm-lbl">TOKENS</span><p class="telm-val" id="telmTok">—</p></div>
+        <div class="telm-cell"><span class="telm-lbl">TOKENS · EST.</span><p class="telm-val" id="telmTok">—</p></div>
       </div>
       <div class="telm-block">
         <span class="telm-lbl">ESCOADA PLANEJADA</span>
