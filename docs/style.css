@@ -662,8 +662,9 @@ main {
   background: var(--panel);
   padding: 10px;
   position: relative;
+  overflow-x: auto;
 }
-.flow-svg { width: 100%; height: auto; display: block; }
+.flow-svg { width: 100%; height: auto; display: block; touch-action: none; }
 .dash-hint {
   font-family: var(--mono);
   font-size: 10px;
@@ -847,9 +848,14 @@ main {
   stroke-width: 3px;
 }
 .g-node.active .g-node-title { fill: var(--accent); }
-.g-link { stroke: var(--border); stroke-width: 1; fill: none; transition: stroke .2s; }
+.g-link { stroke: var(--border); stroke-width: 1; fill: none; transition: stroke .2s, opacity .25s; }
 .g-link.active { stroke: var(--accent); }
 .g-link.trace { stroke: var(--amber); stroke-width: 1.5; }
+/* modo foco (P1): fora da vizinhança some, o nó em foco cresce e brilha */
+.g-node.dimmed { opacity: .12; }
+.g-link.dimmed { opacity: .05; }
+.g-node.focused .g-node-body { stroke-width: 3; filter: drop-shadow(0 0 12px currentColor); }
+.g-node.focused .g-node-title { fill: var(--accent); }
 
 /* ---- auto-run ---- */
 .dash-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -878,7 +884,7 @@ main {
 
 /* ---- pulsar quando skill é executada + física elástica / pulo ---- */
 .g-node {
-  transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity .25s;
 }
 .g-node.pulse {
   animation: g-bounce-spring 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite alternate;
@@ -944,6 +950,9 @@ main {
   .dash-body { grid-template-columns: 1fr; }
   .player-cluster { max-width: 100%; }
   .graph-svg { height: 380px; }
+  /* fluxo legível no celular: o SVG não encolhe até ficar ilegível —
+     mantém 640px de largura mínima e rola na horizontal */
+  .flow-svg { min-width: 640px; }
   .dash-modes { margin-left: 0; }
 }
 .packs { max-width: 1500px; margin: 0 auto; padding: 8px 28px 40px; position: relative; z-index: 2; }
