@@ -271,6 +271,9 @@
         "skills/mcp-local-bridge",
         "skills/design-in-repo",
         "skills/design-code-drift-ci",
+        "skills/figma-designer",
+        "skills/landing-page-design",
+        "skills/redesign-existing-projects",
         "skills/powerbi-claude-mcp",
         "skills/mcp-server-python"
       ],
@@ -432,6 +435,7 @@
         "skills/anti-hallucination",
         "skills/auditar-skills",
         "skills/doctor",
+        "skills/landing-page-audit",
         "skills/encontrar-skill",
         "skills/goal",
         "skills/grill-with-docs",
