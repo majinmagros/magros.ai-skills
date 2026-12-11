@@ -21,22 +21,22 @@ Este repositório é uma **base do bundle ECC v2.2.0** ([Everything Claude Code]
 
 ## Catálogo
 
-Access to 68 agents, 541 skills, and 94 legacy command shims.
+Access to 68 agents, 545 skills, and 94 legacy command shims.
 
 | Feature | Claude Code | Cursor IDE | Codex CLI | OpenCode |
 |---------|------------|------------|-----------|----------|
 | Agents | PASS: 68 agents | Shared | Shared | 1 |
 | Commands | PASS: 94 commands | Shared | Shared | 1 |
-| Skills | PASS: 541 skills | Shared | Shared | 1 |
+| Skills | PASS: 545 skills | Shared | Shared | 1 |
 
 ## Navegue por área
 
-As 541 skills estão organizadas por área no [SKILL STUDIO](https://majinmagros.github.io/magros.ai-skills/) — use os chips de categoria para filtrar o catálogo (cada skill tem 1 área principal e, quando faz sentido, 1 secundária):
+As 545 skills estão organizadas por área no [SKILL STUDIO](https://majinmagros.github.io/magros.ai-skills/) — use os chips de categoria para filtrar o catálogo (cada skill tem 1 área principal e, quando faz sentido, 1 secundária):
 
 | Área | Skills |
 |------|-------:|
 | IA & Agentes | 116 |
-| Qualidade & Refinamento | 100 |
+| Qualidade & Refinamento | 101 |
 | Automação & Produtividade | 57 |
 | Negócios & Conteúdo | 57 |
 | Back-end | 41 |
@@ -45,15 +45,15 @@ As 541 skills estão organizadas por área no [SKILL STUDIO](https://majinmagros
 | Segurança | 30 |
 | Dados & Pesquisa | 29 |
 | DevOps & Infra | 25 |
-| Design & UI | 15 |
+| Design & UI | 18 |
 
 O site também tem **Pacotes curados** — combos de 5 skills para um objetivo só: Front-end Moderno, Back-end Sólido, Design & UI e Refinamento & Qualidade.
 
 ## Conteúdo (atualizado em 2026-12-07)
 
-- **541 `SKILL.md`** no total (contagem real de diretórios em `skills/`).
+- **545 `SKILL.md`** no total (contagem real de diretórios em `skills/`).
 - **432** herdadas do upstream ECC v2.2.0.
-- **109 autorais** (em português ou originais; lista curada em [`manifests/skills-autorais.json`](manifests/skills-autorais.json)):
+- **113 autorais** (em português ou originais; lista curada em [`manifests/skills-autorais.json`](manifests/skills-autorais.json)):
 
 ### Autorais — núcleo
 
@@ -199,7 +199,7 @@ em português/enriquecidas** — não são duplicatas cruas:
 
 ```
 |-- agents/           # 68 specialized subagents for delegation
-skills/          # todas as skills (432 ECC + 109 autorais; lista autorais em manifests/skills-autorais.json)
+skills/          # todas as skills (432 ECC + 113 autorais; lista autorais em manifests/skills-autorais.json)
   doctor/                  # autoral
   engenharia-de-grafos/    # autoral
   grills/                  # autoral
