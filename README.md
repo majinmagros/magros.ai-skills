@@ -51,9 +51,9 @@ O site também tem **Pacotes curados** — combos de 5 skills para um objetivo s
 
 ## Conteúdo (atualizado em 2026-12-07)
 
-- **545 `SKILL.md`** no total (contagem real de diretórios em `skills/`).
+- **546 `SKILL.md`** no total (contagem real de diretórios em `skills/`).
 - **432** herdadas do upstream ECC v2.2.0.
-- **113 autorais** (em português ou originais; lista curada em [`manifests/skills-autorais.json`](manifests/skills-autorais.json)):
+- **114 autorais** (em português ou originais; lista curada em [`manifests/skills-autorais.json`](manifests/skills-autorais.json)):
 
 ### Autorais — núcleo
 
@@ -199,7 +199,7 @@ em português/enriquecidas** — não são duplicatas cruas:
 
 ```
 |-- agents/           # 68 specialized subagents for delegation
-skills/          # todas as skills (432 ECC + 113 autorais; lista autorais em manifests/skills-autorais.json)
+skills/          # todas as skills (432 ECC + 114 autorais; lista autorais em manifests/skills-autorais.json)
   doctor/                  # autoral
   engenharia-de-grafos/    # autoral
   grills/                  # autoral
