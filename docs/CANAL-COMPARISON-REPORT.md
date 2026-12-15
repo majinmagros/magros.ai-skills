@@ -59,29 +59,29 @@
 
 | Skill Maestros | Video/Conceito | Skills no Repo que Cobrem | Status |
 |---|---|---|---|
-| `superpowers` | GLA_Lvalo4s (TDD, tarefas 2-5min) | `superpowers`, `tdd-workflow` | ✅ Coberto |
-| `anti-hallucination` | G0qgb6b_8sc (fact-checker) | `anti-hallucination` | ✅ Coberto |
-| `taste` | GLA_Lvalo4s (Frontend Design) | `taste`, `frontend-design-direction` | ✅ Coberto |
-| `criatividade` | G0qgb6b_8sc (front-end slides) | `criatividade`, `frontend-slides` | ✅ Coberto |
-| `grilling` | r11NfCSepTE (interrogatório) | `grilling`, `grill-with-docs`, `plan` | ✅ Coberto |
-| `goal` | me8p-E7GvpQ (/goal) | `goal` | ✅ Coberto |
-| `graph-engineering` | eMkCr9bTBQQ | `graph-engineering`, `score-loop` | ✅ Coberto |
-| `dnb-production` | 4UWjYd-IUF4 (loop engineering) | `dnb-production`, `graph-engineering` | ✅ Coberto |
-| `gauntlet-loop` | BgXwUTyV0P4 | `gauntlet-loop`, `gan-style-harness` | ✅ Coberto |
-| `workflows` | 49XJl3LPTBU | `workflows`, `dynamic-workflow-mode` | ✅ Coberto |
-| `routines` | xF4OSjO5dBo | `routines` | ✅ Coberto |
-| `graphify` | 6d3xjbh6bno | `graphify` | ✅ Coberto |
-| `prompt-builder` | G0qgb6b_8sc (prompt) | `prompt-builder`, `prompt-optimizer` | ✅ Coberto |
-| `criar-skill` | z3uEqe624nw + P7jJ3XCQj9c | `criar-skill`, `auditar-skills` | ✅ Coberto |
+| `superpowers` | GLA_Lvalo4s (TDD, tarefas 2-5min) | `superpowers`, `tdd-workflow` | [OK] Coberto |
+| `anti-hallucination` | G0qgb6b_8sc (fact-checker) | `anti-hallucination` | [OK] Coberto |
+| `taste` | GLA_Lvalo4s (Frontend Design) | `taste`, `frontend-design-direction` | [OK] Coberto |
+| `criatividade` | G0qgb6b_8sc (front-end slides) | `criatividade`, `frontend-slides` | [OK] Coberto |
+| `grilling` | r11NfCSepTE (interrogatório) | `grilling`, `grill-with-docs`, `plan` | [OK] Coberto |
+| `goal` | me8p-E7GvpQ (/goal) | `goal` | [OK] Coberto |
+| `graph-engineering` | eMkCr9bTBQQ | `graph-engineering`, `score-loop` | [OK] Coberto |
+| `dnb-production` | 4UWjYd-IUF4 (loop engineering) | `dnb-production`, `graph-engineering` | [OK] Coberto |
+| `gauntlet-loop` | BgXwUTyV0P4 | `gauntlet-loop`, `gan-style-harness` | [OK] Coberto |
+| `workflows` | 49XJl3LPTBU | `workflows`, `dynamic-workflow-mode` | [OK] Coberto |
+| `routines` | xF4OSjO5dBo | `routines` | [OK] Coberto |
+| `graphify` | 6d3xjbh6bno | `graphify` | [OK] Coberto |
+| `prompt-builder` | G0qgb6b_8sc (prompt) | `prompt-builder`, `prompt-optimizer` | [OK] Coberto |
+| `criar-skill` | z3uEqe624nw + P7jJ3XCQj9c | `criar-skill`, `auditar-skills` | [OK] Coberto |
 
 ### 3.2 Gaps Maestros da IA que PODEM estar no repo
 
 | Gap Original | Skills do Repo que Podem Cobrir | Status |
 |---|---|---|
-| `humanizar-texto` | `humanizar-texto`, `plain-language-response` | ✅ Criado |
-| `pesquisa-social` | `pesquisa-social`, `deep-research` | ✅ Criado |
-| `encontrar-skill` | `encontrar-skill`, `skill-map`, `skill-scout` | ✅ Criado |
-| `fact-checker` completo | `anti-hallucination` (já tem hierarquia de fontes) | ✅ Coberto |
+| `humanizar-texto` | `humanizar-texto`, `plain-language-response` | [OK] Criado |
+| `pesquisa-social` | `pesquisa-social`, `deep-research` | [OK] Criado |
+| `encontrar-skill` | `encontrar-skill`, `skill-map`, `skill-scout` | [OK] Criado |
+| `fact-checker` completo | `anti-hallucination` (já tem hierarquia de fontes) | [OK] Coberto |
 
 ---
 
@@ -91,21 +91,21 @@
 
 | Tema EnzoSparo | Skills do Repo | Status |
 |---|---|---|
-| N8N 2.0 + MCP + Guardrails | `n8n-agentic-flows`, `mcp-server-patterns`, `automation-audit-ops` | ✅ Criado |
-| Antigravity 2.0 + Subagentes | `agentic-os`, `team-agent-orchestration`, `autonomous-loops` | ✅ Coberto |
-| Grafos de Conhecimento (Karpathy) | `graphify`, `engenharia-de-grafos`, `iterative-retrieval` | ✅ Coberto |
-| Geração Multimídia (VEO, Sora) | `fal-ai-media`, `video-editing`, `remotion-video-creation` | ✅ Coberto |
-| Claude Code + Skills | `criar-skill`, `skill-map`, `superpowers` | ✅ Coberto |
-| Automações Visuais | `n8n-agentic-flows`, `dmux-workflows` | ✅ Coberto |
+| N8N 2.0 + MCP + Guardrails | `n8n-agentic-flows`, `mcp-server-patterns`, `automation-audit-ops` | [OK] Criado |
+| Antigravity 2.0 + Subagentes | `agentic-os`, `team-agent-orchestration`, `autonomous-loops` | [OK] Coberto |
+| Grafos de Conhecimento (Karpathy) | `graphify`, `engenharia-de-grafos`, `iterative-retrieval` | [OK] Coberto |
+| Geração Multimídia (VEO, Sora) | `fal-ai-media`, `video-editing`, `remotion-video-creation` | [OK] Coberto |
+| Claude Code + Skills | `criar-skill`, `skill-map`, `superpowers` | [OK] Coberto |
+| Automações Visuais | `n8n-agentic-flows`, `dmux-workflows` | [OK] Coberto |
 
 ### 4.2 Gaps EnzoSparo que PODEM estar no repo
 
 | Gap EnzoSparo | Skills do Repo que Podem Cobrir | Status |
 |---|---|---|
-| Integração N8N com MCP | `n8n-agentic-flows`, `mcp-server-patterns` | ✅ Criado |
-| Método Karpathy de grafos | `graphify`, `engenharia-de-grafos` | ✅ Coberto |
-| Agentes autônomos no-code | `agentic-os`, `autonomous-loops` | ✅ Coberto |
-| Guardrails em LLMs | `safety-guard`, `security-review` | ✅ Coberto |
+| Integração N8N com MCP | `n8n-agentic-flows`, `mcp-server-patterns` | [OK] Criado |
+| Método Karpathy de grafos | `graphify`, `engenharia-de-grafos` | [OK] Coberto |
+| Agentes autônomos no-code | `agentic-os`, `autonomous-loops` | [OK] Coberto |
+| Guardrails em LLMs | `safety-guard`, `security-review` | [OK] Coberto |
 
 ---
 
@@ -115,24 +115,24 @@
 
 | Skill Spec-Kit | Função | Status |
 |---|---|---|
-| `constituicao-projeto` | Princípios inegociáveis | ✅ Ativa |
-| `clarificar` | Interrogatório de ambiguidade | ✅ Ativa |
-| `checklist-requisitos` | Validação de requisitos | ✅ Ativa |
-| `auditoria-artefatos` | Análise read-only | ✅ Ativa |
-| `convergencia` | Gap code vs spec | ✅ Ativa |
-| `triagem-ideias` | Go/kill | ✅ Ativa |
-| `triagem-bug` | Triage de bugs | ✅ Ativa |
-| `plan` | Planejamento | ✅ Ativa |
-| `plan-canvas` | Canvas de plano | ✅ Ativa |
-| `plan-orchestrate` | Orquestração de planos | ✅ Ativa |
+| `constituicao-projeto` | Princípios inegociáveis | [OK] Ativa |
+| `clarificar` | Interrogatório de ambiguidade | [OK] Ativa |
+| `checklist-requisitos` | Validação de requisitos | [OK] Ativa |
+| `auditoria-artefatos` | Análise read-only | [OK] Ativa |
+| `convergencia` | Gap code vs spec | [OK] Ativa |
+| `triagem-ideias` | Go/kill | [OK] Ativa |
+| `triagem-bug` | Triage de bugs | [OK] Ativa |
+| `plan` | Planejamento | [OK] Ativa |
+| `plan-canvas` | Canvas de plano | [OK] Ativa |
+| `plan-orchestrate` | Orquestração de planos | [OK] Ativa |
 
 ### 5.2 Gaps Spec-Kit
 
 | Necessidade | Skills do Repo | Status |
 |---|---|---|
-| Validação de spec antes de implementar | `checklist-requisitos`, `auditoria-artefatos` | ✅ Coberto |
-| Rastreabilidade spec → código | `convergencia` | ✅ Coberto |
-| Gate de qualidade | `delivery-gate`, `eval-harness` | ✅ Coberto |
+| Validação de spec antes de implementar | `checklist-requisitos`, `auditoria-artefatos` | [OK] Coberto |
+| Rastreabilidade spec → código | `convergencia` | [OK] Coberto |
+| Gate de qualidade | `delivery-gate`, `eval-harness` | [OK] Coberto |
 
 ---
 
@@ -194,7 +194,7 @@
 ## 8. Recomendações
 
 ### 8.1 Ações Imediatas (esta semana)
-1. ✅ Skill `n8n-agentic-flows` criada e publicada
+1. [OK] Skill `n8n-agentic-flows` criada e publicada
 2. Revisar `ENZO-VERSO.md` para escopo de 201 transcrições
 3. Consolidar skills de benchmark (3 → 1)
 4. Consolidar skills de security (4 → 2)
