@@ -97,7 +97,7 @@ async function main() {
         console.log(`    Found: ${result.title} (${result.channel}) [${result.duration}]`);
         urls.push({ url: result.url, title: sanitizeFileName(result.title) });
       } else {
-        console.log(`    ❌ No result found`);
+        console.log(`    x No result found`);
       }
       // delay para evitar rate limit
       await sleep(2000);
@@ -127,7 +127,7 @@ async function main() {
         '--user-agent', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
         '--no-warnings',
       ];
-      console.log(`  ▶ ${u.url}`);
+      console.log(`  > ${u.url}`);
       const result = runYtDlp(args);
       if (result.error) {
         console.log(`    ERRO: ${result.error.message}`);
