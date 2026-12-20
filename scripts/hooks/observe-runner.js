@@ -33,15 +33,39 @@ function resolveTarget(rootDir, relPath) {
   return resolvedTarget;
 }
 
+let resolvedShell = null;
+let resolvedShellIsWsl = null;
+
+function shellIsWsl(shell) {
+  const probe = spawnSync(shell, ['-c', 'uname -r'], {
+    stdio: ['ignore', 'pipe', 'ignore'],
+    encoding: 'utf8',
+    windowsHide: true
+  });
+  return !probe.error && probe.status === 0 && /microsoft|wsl/i.test(String(probe.stdout || ''));
+}
+
 function toShellPath(filePath) {
   const normalized = String(filePath || '');
   if (process.platform !== 'win32') {
     return normalized;
   }
 
-  return normalized
+  const converted = normalized
     .replace(/^([A-Za-z]):[\\/]/, (_, driveLetter) => `/${driveLetter.toLowerCase()}/`)
     .replace(/\\/g, '/');
+
+  if (resolvedShellIsWsl === null) {
+    const shell = resolvedShell || (process.env.BASH && process.env.BASH.trim()) || 'bash';
+    resolvedShellIsWsl = shellIsWsl(shell);
+    resolvedShell = shell;
+  }
+
+  if (resolvedShellIsWsl) {
+    return converted.replace(/^\/([a-z])/, '/mnt/$1');
+  }
+
+  return converted;
 }
 
 function findShellBinary() {
@@ -65,6 +89,8 @@ function findShellBinary() {
     // System32\bash.exe (WSL launcher) spawns even with no distro installed but
     // exits non-zero, so `!probe.error` alone would treat it as a usable shell.
     if (!probe.error && probe.status === 0) {
+      resolvedShell = candidate;
+      resolvedShellIsWsl = process.platform === 'win32' ? shellIsWsl(candidate) : false;
       return candidate;
     }
   }

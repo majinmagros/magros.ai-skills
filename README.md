@@ -21,17 +21,17 @@ Este repositório é uma **base do bundle ECC v2.2.0** ([Everything Claude Code]
 
 ## Catálogo
 
-Access to 68 agents, 545 skills, and 94 legacy command shims.
+Access to 69 agents, 547 skills, and 94 legacy command shims.
 
 | Feature | Claude Code | Cursor IDE | Codex CLI | OpenCode |
 |---------|------------|------------|-----------|----------|
-| Agents | PASS: 68 agents | Shared | Shared | 1 |
+| Agents | PASS: 69 agents | Shared | Shared | 1 |
 | Commands | PASS: 94 commands | Shared | Shared | 1 |
-| Skills | PASS: 545 skills | Shared | Shared | 1 |
+| Skills | PASS: 547 skills | Shared | Shared | 1 |
 
 ## Navegue por área
 
-As 545 skills estão organizadas por área no [SKILL STUDIO](https://majinmagros.github.io/magros.ai-skills/) — use os chips de categoria para filtrar o catálogo (cada skill tem 1 área principal e, quando faz sentido, 1 secundária):
+As 546 skills estão organizadas por área no [SKILL STUDIO](https://majinmagros.github.io/magros.ai-skills/) — use os chips de categoria para filtrar o catálogo (cada skill tem 1 área principal e, quando faz sentido, 1 secundária):
 
 | Área | Skills |
 |------|-------:|
@@ -51,9 +51,9 @@ O site também tem **Pacotes curados** — combos de 5 skills para um objetivo s
 
 ## Conteúdo (atualizado em 2026-12-07)
 
-- **546 `SKILL.md`** no total (contagem real de diretórios em `skills/`).
+- **547 `SKILL.md`** no total (contagem real de diretórios em `skills/`).
 - **432** herdadas do upstream ECC v2.2.0.
-- **114 autorais** (em português ou originais; lista curada em [`manifests/skills-autorais.json`](manifests/skills-autorais.json)):
+- **115 autorais** (em português ou originais; lista curada em [`manifests/skills-autorais.json`](manifests/skills-autorais.json)):
 
 ### Autorais — núcleo
 
@@ -198,8 +198,8 @@ em português/enriquecidas** — não são duplicatas cruas:
 ## Estrutura
 
 ```
-|-- agents/           # 68 specialized subagents for delegation
-skills/          # todas as skills (432 ECC + 114 autorais; lista autorais em manifests/skills-autorais.json)
+|-- agents/           # 69 specialized subagents for delegation
+skills/          # todas as skills (432 ECC + 115 autorais; lista autorais em manifests/skills-autorais.json)
   doctor/                  # autoral
   engenharia-de-grafos/    # autoral
   grills/                  # autoral
