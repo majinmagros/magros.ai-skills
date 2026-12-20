@@ -21,17 +21,17 @@ Este repositório é uma **base do bundle ECC v2.2.0** ([Everything Claude Code]
 
 ## Catálogo
 
-Access to 68 agents, 545 skills, and 94 legacy command shims.
+Access to 68 agents, 546 skills, and 94 legacy command shims.
 
 | Feature | Claude Code | Cursor IDE | Codex CLI | OpenCode |
 |---------|------------|------------|-----------|----------|
 | Agents | PASS: 68 agents | Shared | Shared | 1 |
 | Commands | PASS: 94 commands | Shared | Shared | 1 |
-| Skills | PASS: 545 skills | Shared | Shared | 1 |
+| Skills | PASS: 546 skills | Shared | Shared | 1 |
 
 ## Navegue por área
 
-As 545 skills estão organizadas por área no [SKILL STUDIO](https://majinmagros.github.io/magros.ai-skills/) — use os chips de categoria para filtrar o catálogo (cada skill tem 1 área principal e, quando faz sentido, 1 secundária):
+As 546 skills estão organizadas por área no [SKILL STUDIO](https://majinmagros.github.io/magros.ai-skills/) — use os chips de categoria para filtrar o catálogo (cada skill tem 1 área principal e, quando faz sentido, 1 secundária):
 
 | Área | Skills |
 |------|-------:|
@@ -51,9 +51,9 @@ O site também tem **Pacotes curados** — combos de 5 skills para um objetivo s
 
 ## Conteúdo (atualizado em 2026-12-07)
 
-- **545 `SKILL.md`** no total (contagem real de diretórios em `skills/`).
+- **546 `SKILL.md`** no total (contagem real de diretórios em `skills/`).
 - **432** herdadas do upstream ECC v2.2.0.
-- **113 autorais** (em português ou originais; lista curada em [`manifests/skills-autorais.json`](manifests/skills-autorais.json)):
+- **114 autorais** (em português ou originais; lista curada em [`manifests/skills-autorais.json`](manifests/skills-autorais.json)):
 
 ### Autorais — núcleo
 
@@ -199,7 +199,7 @@ em português/enriquecidas** — não são duplicatas cruas:
 
 ```
 |-- agents/           # 68 specialized subagents for delegation
-skills/          # todas as skills (432 ECC + 113 autorais; lista autorais em manifests/skills-autorais.json)
+skills/          # todas as skills (432 ECC + 114 autorais; lista autorais em manifests/skills-autorais.json)
   doctor/                  # autoral
   engenharia-de-grafos/    # autoral
   grills/                  # autoral
