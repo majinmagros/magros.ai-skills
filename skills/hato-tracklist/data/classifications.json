@@ -1,0 +1,402 @@
+{
+  "bessey|no vaseline": {
+    "artist": "Bessey",
+    "title": "No Vaseline",
+    "genre": "other",
+    "confidence": "alta",
+    "source": "Night Bass: bass house",
+    "at": "2026-12-15"
+  },
+  "shdws|come get me": {
+    "artist": "Shdws",
+    "title": "Come Get Me",
+    "genre": "other",
+    "confidence": "media",
+    "source": "Box of Cats = bass house",
+    "at": "2026-12-15"
+  },
+  "fisher flowdan|boost up": {
+    "artist": "FISHER, Flowdan",
+    "title": "Boost Up",
+    "genre": "other",
+    "confidence": "alta",
+    "source": "FISHER: tech house (Catch & Release)",
+    "at": "2026-12-15"
+  },
+  "2mwad|pond music video": {
+    "artist": "2mwad",
+    "title": "POND [Music Video]",
+    "genre": "other",
+    "confidence": "media",
+    "source": "2mwad: UK rap/drill",
+    "at": "2026-12-15"
+  },
+  "will k jay1 ms banks|loose pt 3": {
+    "artist": "WILL K, JAY1, Ms Banks",
+    "title": "Loose Pt. 3",
+    "genre": "other",
+    "confidence": "alta",
+    "source": "Sweat It Out: 'bass house'",
+    "at": "2026-12-15"
+  },
+  "valorant 8ae|my lawyer said don t": {
+    "artist": "VALORANT, 8AE",
+    "title": "my lawyer said don't",
+    "genre": "other",
+    "confidence": "alta",
+    "source": "VALORANT/8AE: hip hop",
+    "at": "2026-12-15"
+  },
+  "level up|the other side": {
+    "artist": "LEVEL UP",
+    "title": "The Other Side",
+    "genre": "dubstep",
+    "confidence": "media",
+    "source": "LEVEL UP e produtor de dubstep; canais Dubstep uNk/LevelUpDub",
+    "at": "2026-12-15"
+  },
+  "sammy virji spice flowdan|match my mood": {
+    "artist": "Sammy Virji, Spice, Flowdan",
+    "title": "Match My Mood",
+    "genre": "other",
+    "confidence": "alta",
+    "source": "Sammy Virji: UK garage (remixes marcados ukg)",
+    "at": "2026-12-15"
+  },
+  "gbb25 quarter finals|junno vs mahiro": {
+    "artist": "GBB25 Quarter Finals",
+    "title": "JUNNO VS MAHIRO",
+    "genre": "other",
+    "confidence": "alta",
+    "source": "GBB25: batalha de beatbox (Swissbeatbox)",
+    "at": "2026-12-15"
+  },
+  "hol|banga": {
+    "artist": "HOL!",
+    "title": "BANGA",
+    "genre": "dubstep",
+    "confidence": "alta",
+    "source": "HOL!: SoundCloud genre 'Dubstep' (riddim)",
+    "at": "2026-12-15"
+  },
+  "waeys|crux": {
+    "artist": "Waeys",
+    "title": "Crux",
+    "genre": "dnb",
+    "confidence": "alta",
+    "source": "Critical Music: Waeys - Crux 'Drum & Bass'",
+    "at": "2026-12-15"
+  },
+  "ivory hammerhead dani king|bad for you": {
+    "artist": "IVORY, Hammerhead, Dani King",
+    "title": "Bad For You",
+    "genre": "dnb",
+    "confidence": "alta",
+    "source": "Monstercat Uncaged: genre 'Drum & Bass', tags DnB",
+    "at": "2026-12-15"
+  },
+  "jebroer maxwell lizot|guck mal": {
+    "artist": "Jebroer, Maxwell, LIZOT",
+    "title": "Guck Mal",
+    "genre": "other",
+    "confidence": "media",
+    "source": "Jebroer: hardstyle/uptempo alemao",
+    "at": "2026-12-15"
+  },
+  "rejecta act of rage|never give up act of rage remix": {
+    "artist": "Rejecta, Act Of Rage",
+    "title": "Never Give Up - Act Of Rage Remix",
+    "genre": "other",
+    "confidence": "alta",
+    "source": "Scantraxx: hardstyle (Act of Rage remix)",
+    "at": "2026-12-15"
+  },
+  "n vitral bombsquad nolz|the awakening official harmony of hardcore 2026 anthem": {
+    "artist": "N-Vitral, BOMBSQUAD, Nolz",
+    "title": "The Awakening (Official Harmony of Hardcore 2026 Anthem)",
+    "genre": "other",
+    "confidence": "alta",
+    "source": "Harmony of Hardcore 2026 anthem: hardcore",
+    "at": "2026-12-15"
+  },
+  "tomi rmx dura dj|el comit de disciplina 2": {
+    "artist": "Tomi Rmx, Dura DJ",
+    "title": "El Comit� De Disciplina 2",
+    "genre": "other",
+    "confidence": "alta",
+    "source": "Tomi Rmx: SoundCloud genre Reggaeton (RKT)",
+    "at": "2026-12-15"
+  },
+  "franko dlh dj pablo pacoremix|infynia": {
+    "artist": "Franko DLH, DJ PABLO, PACOREMIX",
+    "title": "Infynia",
+    "genre": "other",
+    "confidence": "alta",
+    "source": "Franko DLH: SoundCloud Cumbia/RKT",
+    "at": "2026-12-15"
+  },
+  "mph|raw urboin8 bootleg": {
+    "artist": "MPH",
+    "title": "Raw (UrBoiN8 Bootleg)",
+    "genre": "dubstep",
+    "confidence": "alta",
+    "source": "UrBoiN8: SoundCloud genre 'Dubstep', tags 140/Dubstep",
+    "at": "2026-12-15"
+  },
+  "phatadam|come down": {
+    "artist": "PhatAdam",
+    "title": "Come Down",
+    "genre": "other",
+    "confidence": "media",
+    "source": "PhatAdam: SoundCloud House (UKG/bassline)",
+    "at": "2026-12-15"
+  },
+  "lonelysoul|misery": {
+    "artist": "Lonelysoul.",
+    "title": "Misery",
+    "genre": "other",
+    "confidence": "alta",
+    "source": "lonelysoul.: SoundCloud House",
+    "at": "2026-12-15"
+  },
+  "ramirez|the fo five": {
+    "artist": "Ramirez",
+    "title": "The fo Five",
+    "genre": "other",
+    "confidence": "alta",
+    "source": "Ramirez (G59): phonk/rap",
+    "at": "2026-12-15"
+  },
+  "wooli and mad dubz|train tune": {
+    "artist": "Wooli & MAD DUBZ",
+    "title": "Train Tune",
+    "genre": "dubstep",
+    "confidence": "alta",
+    "source": "WOOLI x MAD DUBZ: SoundCloud genre 'Dubstep', tags riddim/140",
+    "at": "2026-12-15"
+  },
+  "junkie kid lister|90s baby club mix": {
+    "artist": "Junkie Kid, Lister",
+    "title": "90S Baby - Club Mix",
+    "genre": "other",
+    "confidence": "alta",
+    "source": "Junkie Kid: tags hard techno/hard dance",
+    "at": "2026-12-15"
+  },
+  "samuel moriero teletech|blast em": {
+    "artist": "Samuel Moriero, Teletech",
+    "title": "Blast Em",
+    "genre": "other",
+    "confidence": "alta",
+    "source": "Teletech/Samuel Moriero: hard techno",
+    "at": "2026-12-15"
+  },
+  "kx chr|bad boy": {
+    "artist": "KX CHR",
+    "title": "BAD BOY",
+    "genre": "other",
+    "confidence": "alta",
+    "source": "SoundCloud 'Hardcore / Hard Techno' (Bounce & Bass)",
+    "at": "2026-12-15"
+  },
+  "i prevail|pray": {
+    "artist": "I Prevail",
+    "title": "Pray",
+    "genre": "other",
+    "confidence": "alta",
+    "source": "I Prevail: metalcore (Fearless Records)",
+    "at": "2026-12-15"
+  },
+  "boogie t izzy vadim eklypse zouth|psych zouth eklypse remix": {
+    "artist": "Boogie T, Izzy Vadim, EKLYPSE, Zouth",
+    "title": "Psych - Zouth, Eklypse Remix",
+    "genre": "dubstep",
+    "confidence": "alta",
+    "source": "EKLYPSE: genre 'Dubstep', tags #riddim #140",
+    "at": "2026-12-15"
+  },
+  "svdko klo|save u": {
+    "artist": "SVDKO, Klo",
+    "title": "SAVE U",
+    "genre": "other",
+    "confidence": "media",
+    "source": "SVDKO: SoundCloud 'Dance' nesta faixa (o artista faz dubstep/bass em outras)",
+    "at": "2026-12-15"
+  },
+  "caster|voodoo": {
+    "artist": "Caster",
+    "title": "Voodoo",
+    "genre": "dubstep",
+    "confidence": "media",
+    "source": "WAKAAN (selo de dubstep); outras faixas de Caster no selo marcadas Dubstep",
+    "at": "2026-12-15"
+  },
+  "marshmello samplifire ivory|mellofire ivory remix": {
+    "artist": "Marshmello, Samplifire, IVORY",
+    "title": "MELLOFIRE (IVORY REMIX)",
+    "genre": "dubstep",
+    "confidence": "alta",
+    "source": "IVORY: SoundCloud genre 'Dubstep' (tags Riddim/trench)",
+    "at": "2026-12-15"
+  },
+  "drake|road trips": {
+    "artist": "Drake",
+    "title": "Road Trips",
+    "genre": "other",
+    "confidence": "alta",
+    "source": "Drake: rap",
+    "at": "2026-12-15"
+  },
+  "gino waeys|arrivata": {
+    "artist": "Gino, Waeys",
+    "title": "Arrivata",
+    "genre": "dnb",
+    "confidence": "alta",
+    "source": "Critical Music: 'Drum & Bass'",
+    "at": "2026-12-15"
+  },
+  "drake|hoe phase": {
+    "artist": "Drake",
+    "title": "Hoe Phase",
+    "genre": "other",
+    "confidence": "alta",
+    "source": "Drake: rap",
+    "at": "2026-12-15"
+  },
+  "the prophet deepack d fence|stampuhh d fence remix": {
+    "artist": "The Prophet, Deepack, D-Fence",
+    "title": "Stampuhh!! - D-Fence Remix",
+    "genre": "other",
+    "confidence": "alta",
+    "source": "Scantraxx: hardcore (D-Fence remix)",
+    "at": "2026-12-15"
+  },
+  "jackro|lose control": {
+    "artist": "Jackro",
+    "title": "Lose Control",
+    "genre": "other",
+    "confidence": "media",
+    "source": "Jackro e do roster Q-dance/Filthy Face = hardstyle/rawstyle",
+    "at": "2026-12-15"
+  },
+  "jackro|in the dark": {
+    "artist": "Jackro",
+    "title": "In The Dark",
+    "genre": "other",
+    "confidence": "media",
+    "source": "Jackro = hardstyle/rawstyle",
+    "at": "2026-12-15"
+  },
+  "dopeboii rudeboi|de locos": {
+    "artist": "Dopeboii, Rudeboi",
+    "title": "De Locos",
+    "genre": "other",
+    "confidence": "baixa",
+    "source": "sem genero em nenhuma fonte; RudeBoi & DopeBoii fazem bass/phonk",
+    "at": "2026-12-15"
+  },
+  "eva simons feat konshens|policeman rudeboi and dopeboii remix": {
+    "artist": "Eva Simons Feat. Konshens",
+    "title": "POLICEMAN ( RudeBoi & DopeBoii REMIX )",
+    "genre": "other",
+    "confidence": "baixa",
+    "source": "remix dos mesmos RudeBoi & DopeBoii; nenhuma fonte marca dnb/dubstep",
+    "at": "2026-12-15"
+  },
+  "itzjordieee|wtfamb": {
+    "artist": "Itzjordieee",
+    "title": "WTFAMB",
+    "genre": "dnb",
+    "confidence": "alta",
+    "source": "SoundCloud do artista: genre 'Drum & Bass', tags DNB/Filth",
+    "at": "2026-12-15"
+  },
+  "molecular smg|talon": {
+    "artist": "Molecular, SMG",
+    "title": "Talon",
+    "genre": "dnb",
+    "confidence": "alta",
+    "source": "Drum&BassArena: Molecular & SMG - Talon (Drum & Bass)",
+    "at": "2026-12-15"
+  },
+  "neon steve|howl at the moon": {
+    "artist": "Neon Steve",
+    "title": "Howl At The Moon",
+    "genre": "other",
+    "confidence": "baixa",
+    "source": "SoundCloud 'Dance & EDM'; Neon Steve e bass house, nao dnb",
+    "at": "2026-12-15"
+  },
+  "bessey|uh": {
+    "artist": "Bessey",
+    "title": "Uh",
+    "genre": "other",
+    "confidence": "alta",
+    "source": "Bessey = bass house (Night Bass); FOXsound marca #techhouse",
+    "at": "2026-12-15"
+  },
+  "bessey|fatal dose": {
+    "artist": "Bessey",
+    "title": "Fatal Dose",
+    "genre": "other",
+    "confidence": "alta",
+    "source": "Night Bass: 'classic bass house energy'",
+    "at": "2026-12-15"
+  },
+  "bessey|somn like dis": {
+    "artist": "Bessey",
+    "title": "Somn Like Dis",
+    "genre": "other",
+    "confidence": "alta",
+    "source": "Night Bass (bass house)",
+    "at": "2026-12-15"
+  },
+  "samuel moriero regain|original flow": {
+    "artist": "Samuel Moriero, Regain",
+    "title": "ORIGINAL FLOW",
+    "genre": "other",
+    "confidence": "alta",
+    "source": "SoundCloud 'Hard Techno' (tags hardtechno/rawstyle)",
+    "at": "2026-12-15"
+  },
+  "ali james|body to the bass": {
+    "artist": "Ali James",
+    "title": "Body To The Bass",
+    "genre": "other",
+    "confidence": "alta",
+    "source": "Revive Records; remixes marcados Hard Techno/Schranz",
+    "at": "2026-12-15"
+  },
+  "kx chr|do you wanna dance": {
+    "artist": "KX CHR",
+    "title": "Do You Wanna Dance",
+    "genre": "other",
+    "confidence": "alta",
+    "source": "Revised Records: KX CHR = Hard Techno",
+    "at": "2026-12-15"
+  },
+  "mha iri|fury": {
+    "artist": "Mha Iri",
+    "title": "Fury",
+    "genre": "other",
+    "confidence": "alta",
+    "source": "Mha Iri: SoundCloud tags Techno/hard dance/hard techno",
+    "at": "2026-12-15"
+  },
+  "restrained mc diesel dark collective|the mental asylum dark collective remix": {
+    "artist": "Restrained, MC Diesel, Dark Collective",
+    "title": "The Mental Asylum - Dark Collective Remix",
+    "genre": "other",
+    "confidence": "alta",
+    "source": "Restrained = hardcore (Neophyte Records)",
+    "at": "2026-12-15"
+  },
+  "gpf|alors on fuck": {
+    "artist": "GPF",
+    "title": "ALORS ON FUCK",
+    "genre": "other",
+    "confidence": "alta",
+    "source": "SoundCloud genre 'Puzzycore', tags uptempo",
+    "at": "2026-12-15"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "_readme": "Base de artistas por genero. Match e por nome normalizado (sem acento/pontuacao). Alimente com o que for confirmado; o cache em classifications.json tem prioridade sobre esta lista.",
+  "dnb": [
+    "Waeys", "Alix Perez", "Noisia", "Bou", "Kanine", "A.M.C", "Sub Focus", "Dimension",
+    "Culture Shock", "Metrik", "Grafix", "Wilkinson", "Koven", "Document One", "Levela",
+    "Turno", "Original Sin", "Annix", "Macky Gee", "Pendulum", "Chase & Status", "Netsky",
+    "Camo & Crooked", "Mefjus", "Phace", "Black Sun Empire", "Current Value", "Technical Itch",
+    "Spor", "The Upbeats", "Rockwell", "Ivy Lab", "Halogenix", "Break", "Calibre", "Lenzman",
+    "SpectraSoul", "Total Science", "Dillinja", "S.P.Y", "Enei", "Kasra", "Molecular",
+    "Simula", "Visages", "Sustance", "QZB", "Unglued", "Particle", "Klinical",
+    "DLR", "Ill Truth", "Kyrist", "Amoss", "Fre4knc", "Buunshin", "Sleepnet", "Posij",
+    "Gino", "Kanobie", "Trex", "Myth", "Gray", "Serum", "Bladerunner", "Voltage", "Inja",
+    "Hedex", "Sasasas", "Killa P", "Phibes", "Burt Cope", "Tom Finster", "Mandidextrous"
+  ],
+  "dubstep": [
+    "Wooli", "Boogie T", "Izzy Vadim", "EKLYPSE", "Zouth", "Samplifire", "IVORY",
+    "SVDDEN DEATH", "Excision", "Virtual Riot", "Barely Alive", "Dubloadz", "Subtronics",
+    "MARAUDA", "Kai Wachi", "PhaseOne", "Kompany", "Zomboy", "Skrillex", "MUST DIE!",
+    "Space Laces", "G Jones", "Eprom", "Ternion Sound", "Truth", "Distance", "Bukez Finezt",
+    "Infekt", "MUERTE", "Nimda", "MAD DUBZ", "Chassi", "Automhate", "Hol!", "RZRKT",
+    "Vastive", "Perry Wayne", "LOUIEJACOBS", "Peekaboo", "Liquid Stranger", "LSDREAM",
+    "Zeds Dead", "Rusko", "Caspa", "Borgore", "Downlink", "12th Planet", "Doctor P",
+    "Flux Pavilion", "Kill The Noise", "Tvboo", "Champagne Drip", "G-Rex", "Tape B",
+    "Levity", "Stoned Level", "Nosphere", "Riot Ten", "Herobust", "Whipped Cream"
+  ]
+}

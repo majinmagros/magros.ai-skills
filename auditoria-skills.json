@@ -1,5 +1,45 @@
 [
   {
+    "name": "figma-designer",
+    "score": 39,
+    "lines": 415,
+    "reasons": [
+      "sem gatilho quando usar",
+      "desc longa",
+      "sem secao Quando Ativar",
+      "sem exemplos",
+      "350-500 linhas",
+      "sem disclosure"
+    ],
+    "fix": "Reescrever description com Use when + triggers concretos"
+  },
+  {
+    "name": "landing-page-design",
+    "score": 46,
+    "lines": 490,
+    "reasons": [
+      "sem gatilho quando usar",
+      "desc longa",
+      "sem secao Quando Ativar",
+      "350-500 linhas",
+      "sem disclosure"
+    ],
+    "fix": "Reescrever description com Use when + triggers concretos"
+  },
+  {
+    "name": "redesign-existing-projects",
+    "score": 54,
+    "lines": 271,
+    "reasons": [
+      "sem gatilho quando usar",
+      "desc longa",
+      "sem secao Quando Ativar",
+      ">200 linhas",
+      "sem disclosure"
+    ],
+    "fix": "Reescrever description com Use when + triggers concretos"
+  },
+  {
     "name": "chatgpt-work-dot-team",
     "score": 73,
     "lines": 53,
@@ -19,6 +59,50 @@
       "sem exemplos"
     ],
     "fix": "Reescrever description com Use when + triggers concretos"
+  },
+  {
+    "name": "devin-ecosystem",
+    "score": 73,
+    "lines": 499,
+    "reasons": [
+      "desc longa",
+      "350-500 linhas",
+      "sem disclosure"
+    ],
+    "fix": "Extrair exemplos para references/ e scripts/, manter SKILL.md <=200 linhas"
+  },
+  {
+    "name": "muse-colab-gpu-offload",
+    "score": 73,
+    "lines": 363,
+    "reasons": [
+      "desc longa",
+      "350-500 linhas",
+      "sem disclosure"
+    ],
+    "fix": "Extrair exemplos para references/ e scripts/, manter SKILL.md <=200 linhas"
+  },
+  {
+    "name": "n8n-mcp-server",
+    "score": 73,
+    "lines": 379,
+    "reasons": [
+      "desc longa",
+      "350-500 linhas",
+      "sem disclosure"
+    ],
+    "fix": "Extrair exemplos para references/ e scripts/, manter SKILL.md <=200 linhas"
+  },
+  {
+    "name": "opencode-agents",
+    "score": 73,
+    "lines": 394,
+    "reasons": [
+      "desc longa",
+      "350-500 linhas",
+      "sem disclosure"
+    ],
+    "fix": "Extrair exemplos para references/ e scripts/, manter SKILL.md <=200 linhas"
   },
   {
     "name": "proposta-comercial-auto",
@@ -63,6 +147,40 @@
       "sem exemplos"
     ],
     "fix": "Reescrever description com Use when + triggers concretos"
+  },
+  {
+    "name": "claude-code-plugin-builder",
+    "score": 74,
+    "lines": 294,
+    "reasons": [
+      "desc longa",
+      "sem exemplos",
+      ">200 linhas",
+      "sem disclosure"
+    ],
+    "fix": "Criar references/ para detalhes e reduzir SKILL.md"
+  },
+  {
+    "name": "mcp-server-python",
+    "score": 76,
+    "lines": 307,
+    "reasons": [
+      "desc longa",
+      ">200 linhas",
+      "sem disclosure"
+    ],
+    "fix": "Extrair exemplos para references/ e scripts/, manter SKILL.md <=200 linhas"
+  },
+  {
+    "name": "n8n-inbox-triage",
+    "score": 76,
+    "lines": 321,
+    "reasons": [
+      "desc longa",
+      ">200 linhas",
+      "sem disclosure"
+    ],
+    "fix": "Extrair exemplos para references/ e scripts/, manter SKILL.md <=200 linhas"
   },
   {
     "name": "context-ledger-sync",
@@ -130,9 +248,31 @@
     "fix": "Reescrever description com Use when + triggers concretos"
   },
   {
+    "name": "agent-guardrails",
+    "score": 81,
+    "lines": 222,
+    "reasons": [
+      "desc longa",
+      ">200 linhas",
+      "sem disclosure"
+    ],
+    "fix": "Criar references/ para detalhes e reduzir SKILL.md"
+  },
+  {
     "name": "hyperframes-codex-video",
     "score": 81,
     "lines": 218,
+    "reasons": [
+      "desc longa",
+      ">200 linhas",
+      "sem disclosure"
+    ],
+    "fix": "Criar references/ para detalhes e reduzir SKILL.md"
+  },
+  {
+    "name": "roteamento-modelos-gratuitos",
+    "score": 81,
+    "lines": 216,
     "reasons": [
       "desc longa",
       ">200 linhas",
@@ -150,6 +290,16 @@
       "sem exemplos"
     ],
     "fix": "Adicionar secao ## Quando Ativar com 4-5 gatilhos literais"
+  },
+  {
+    "name": "criar-skill",
+    "score": 88,
+    "lines": 222,
+    "reasons": [
+      "desc longa",
+      ">200 linhas"
+    ],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
     "name": "agent-misbehavior-controls",
@@ -400,6 +550,16 @@
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
+    "name": "landing-page-audit",
+    "score": 93,
+    "lines": 150,
+    "reasons": [
+      "desc longa",
+      "sem exemplos"
+    ],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
     "name": "linkedin-inbox-triage",
     "score": 93,
     "lines": 63,
@@ -464,6 +624,16 @@
     "score": 93,
     "lines": 39,
     "reasons": [
+      "sem exemplos"
+    ],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
+    "name": "sonoplasta",
+    "score": 93,
+    "lines": 186,
+    "reasons": [
+      "desc longa",
       "sem exemplos"
     ],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
@@ -542,7 +712,7 @@
   {
     "name": "ads-operator",
     "score": 100,
-    "lines": 73,
+    "lines": 107,
     "reasons": [
       "desc longa"
     ],
@@ -592,6 +762,15 @@
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
+    "name": "agent-config-audit",
+    "score": 100,
+    "lines": 199,
+    "reasons": [
+      "desc longa"
+    ],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
     "name": "agent-cost-optimization-batch",
     "score": 100,
     "lines": 74,
@@ -603,15 +782,6 @@
     "score": 100,
     "lines": 81,
     "reasons": [],
-    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
-  },
-  {
-    "name": "agent-guardrails",
-    "score": 100,
-    "lines": 139,
-    "reasons": [
-      "desc longa"
-    ],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
@@ -662,6 +832,15 @@
     "name": "agent-swarm-ops",
     "score": 100,
     "lines": 72,
+    "reasons": [
+      "desc longa"
+    ],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
+    "name": "agente-revisor-leve",
+    "score": 100,
+    "lines": 83,
     "reasons": [
       "desc longa"
     ],
@@ -739,7 +918,7 @@
   {
     "name": "analise-concorrentes",
     "score": 100,
-    "lines": 59,
+    "lines": 91,
     "reasons": [],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
@@ -1183,9 +1362,18 @@
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
+    "name": "clone-digital-claude-code",
+    "score": 100,
+    "lines": 144,
+    "reasons": [
+      "desc longa"
+    ],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
     "name": "closed-loop-verifier-pattern",
     "score": 100,
-    "lines": 101,
+    "lines": 100,
     "reasons": [
       "desc longa"
     ],
@@ -1208,7 +1396,7 @@
   {
     "name": "cloud-design",
     "score": 100,
-    "lines": 121,
+    "lines": 122,
     "reasons": [
       "desc longa"
     ],
@@ -1451,15 +1639,6 @@
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
-    "name": "criar-skill",
-    "score": 100,
-    "lines": 178,
-    "reasons": [
-      "desc longa"
-    ],
-    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
-  },
-  {
     "name": "criatividade",
     "score": 100,
     "lines": 55,
@@ -1483,7 +1662,7 @@
   {
     "name": "curriculo-ats-optimizer",
     "score": 100,
-    "lines": 80,
+    "lines": 122,
     "reasons": [
       "desc longa"
     ],
@@ -1631,7 +1810,7 @@
   {
     "name": "dm-keyword-automation",
     "score": 100,
-    "lines": 78,
+    "lines": 109,
     "reasons": [
       "desc longa"
     ],
@@ -1818,6 +1997,15 @@
     "score": 100,
     "lines": 50,
     "reasons": [],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
+    "name": "finops-tokens-ia",
+    "score": 100,
+    "lines": 133,
+    "reasons": [
+      "desc longa"
+    ],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
@@ -2063,6 +2251,15 @@
     "score": 100,
     "lines": 126,
     "reasons": [],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
+    "name": "hato-tracklist",
+    "score": 100,
+    "lines": 184,
+    "reasons": [
+      "desc longa"
+    ],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
@@ -2325,7 +2522,7 @@
   {
     "name": "jira-integration",
     "score": 100,
-    "lines": 65,
+    "lines": 76,
     "reasons": [],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
@@ -2603,7 +2800,7 @@
   {
     "name": "metahuman-to-unreal-pipeline",
     "score": 100,
-    "lines": 92,
+    "lines": 93,
     "reasons": [
       "desc longa"
     ],
@@ -2682,6 +2879,43 @@
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
+    "name": "muse-assistente-pessoal",
+    "score": 100,
+    "lines": 95,
+    "reasons": [
+      "desc longa"
+    ],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
+    "name": "muse-cofre-senhas",
+    "score": 100,
+    "lines": 77,
+    "reasons": [],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
+    "name": "muse-ligacoes-ia",
+    "score": 100,
+    "lines": 81,
+    "reasons": [],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
+    "name": "muse-orcamentos",
+    "score": 100,
+    "lines": 79,
+    "reasons": [],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
+    "name": "muse-spaces",
+    "score": 100,
+    "lines": 87,
+    "reasons": [],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
     "name": "mysql-patterns",
     "score": 100,
     "lines": 53,
@@ -2691,8 +2925,10 @@
   {
     "name": "n8n-agentic-flows",
     "score": 100,
-    "lines": 67,
-    "reasons": [],
+    "lines": 106,
+    "reasons": [
+      "desc longa"
+    ],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
@@ -2937,6 +3173,15 @@
     "score": 100,
     "lines": 65,
     "reasons": [],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
+    "name": "powerbi-claude-mcp",
+    "score": 100,
+    "lines": 134,
+    "reasons": [
+      "desc longa"
+    ],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
@@ -3215,15 +3460,6 @@
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
-    "name": "roteamento-modelos-gratuitos",
-    "score": 100,
-    "lines": 96,
-    "reasons": [
-      "desc longa"
-    ],
-    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
-  },
-  {
     "name": "roteiro-engenheiro-ia-2026",
     "score": 100,
     "lines": 92,
@@ -3426,6 +3662,13 @@
     "reasons": [
       "desc longa"
     ],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
+    "name": "site-preparado-para-agentes",
+    "score": 100,
+    "lines": 84,
+    "reasons": [],
     "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
   },
   {
@@ -3824,6 +4067,15 @@
     "name": "verification-loop",
     "score": 100,
     "lines": 93,
+    "reasons": [
+      "desc longa"
+    ],
+    "fix": "Revisar descricao e adicionar 1 exemplo copiavel"
+  },
+  {
+    "name": "vibe-coding-seguro",
+    "score": 100,
+    "lines": 151,
     "reasons": [
       "desc longa"
     ],

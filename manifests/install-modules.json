@@ -268,7 +268,12 @@
         "skills/design-iterate-in-place",
         "skills/mcp-local-bridge",
         "skills/design-in-repo",
-        "skills/design-code-drift-ci"
+        "skills/design-code-drift-ci",
+        "skills/figma-designer",
+        "skills/landing-page-design",
+        "skills/redesign-existing-projects",
+        "skills/powerbi-claude-mcp",
+        "skills/mcp-server-python"
       ],
       "targets": [
         "claude",
@@ -420,6 +425,7 @@
         "skills/triagem-ideias",
         "skills/multi-perspective-convergence",
         "skills/coletar-oportunidades-youtube",
+        "skills/hato-tracklist",
         "skills/avaliar-ferramenta-ia",
         "skills/plan",
         "skills/retomar-sessao",
@@ -427,6 +433,7 @@
         "skills/anti-hallucination",
         "skills/auditar-skills",
         "skills/doctor",
+        "skills/landing-page-audit",
         "skills/encontrar-skill",
         "skills/goal",
         "skills/grill-with-docs",
@@ -535,7 +542,10 @@
         "skills/agent-misbehavior-controls",
         "skills/claude-safety-monitoring-window",
         "skills/claude-zero-retention-frontier",
-        "skills/vibe-security-scanner"
+        "skills/vibe-security-scanner",
+        "skills/muse-cofre-senhas",
+        "skills/agent-config-audit",
+        "skills/vibe-coding-seguro"
       ],
       "targets": [
         "claude",
@@ -698,7 +708,12 @@
         "skills/meeting-task-listener",
         "skills/telegram-channel-operator",
         "skills/meeting-brief-pre-read",
-        "skills/health-coach-wearables"
+        "skills/health-coach-wearables",
+        "skills/muse-assistente-pessoal",
+        "skills/muse-spaces",
+        "skills/muse-ligacoes-ia",
+        "skills/n8n-mcp-server",
+        "skills/n8n-inbox-triage"
       ],
       "targets": [
         "claude",
@@ -832,6 +847,7 @@
         "skills/taste",
         "skills/pipeline-video-agente",
         "skills/baixar-musica",
+        "skills/sonoplasta",
         "skills/dnb-production",
         "skills/voice-cloning-local",
         "skills/blender-mcp-ops",
@@ -847,7 +863,10 @@
         "skills/post-production-pipeline",
         "skills/repurpose-shorts-dm-funnel",
         "skills/ugc-seedance-talking-head",
-        "skills/video-editor-claude-code"
+        "skills/video-editor-claude-code",
+        "skills/muse-orcamentos",
+        "skills/site-preparado-para-agentes",
+        "skills/muse-colab-gpu-offload"
       ],
       "targets": [
         "claude",
@@ -1022,7 +1041,13 @@
         "skills/google-adk-patterns",
         "skills/vercel-eve-filesystem",
         "skills/software-factory-orchestrator",
-        "skills/fable-5-prompt-workflow"
+        "skills/fable-5-prompt-workflow",
+        "skills/agente-revisor-leve",
+        "skills/clone-digital-claude-code",
+        "skills/finops-tokens-ia",
+        "skills/devin-ecosystem",
+        "skills/opencode-agents",
+        "skills/claude-code-plugin-builder"
       ],
       "targets": [
         "claude",

@@ -75,3 +75,34 @@ Link: ?utm_source=instagram&utm_medium=dm&utm_campaign=ebook (1 por keyword)
 ## Playbook Instagram (leva YouTube rodada 8)
 
 Para DM de Instagram (estilo ManyChat): 1 keyword por post/carrossel + CTA no criativo + mini-chat de entrega na DM. Teste com conta fria antes de escalar. Para o funil completo long→shorts→DM, orquestre com epurpose-shorts-dm-funnel.
+
+## Follow→DM, analytics nativo e expiração (leva YouTube 2026-12-03)
+
+Fonte: biragreffe, "How to use MUSE better than 99% of people"
+(`8ACiLH3M_A0`): automações nativas do Instagram via Muse — analytics
+e follow→DM, com limite de validade para economizar tokens.
+
+### Follow→DM (além do comment→DM)
+- **Gatilho**: usuário novo segue a conta → DM automática de boas-vindas
+  com o asset ou a oferta de entrada. Mesmo mapa 1 gatilho → 1 script →
+  1 link com UTM da seção 3.
+- **Regra**: follow→DM só dispara 1x por seguidor. Segundo follow (após
+  unfollow) não re-dispara — evita loop de spam e flag da conta.
+- **Não misture**: keyword de comentário e follow usam scripts diferentes;
+  quem veio por follow não recebe o script de comentário.
+
+### Analytics nativo (antes de automatizar, meça)
+- Acompanhe por post/conta: visualizações, comentários, seguidores
+  ganhos, taxa de resposta da DM. Sem baseline, não dá para saber se a
+  automação ajudou ou atrapalhou.
+- Revise 1x por semana: keyword com muito envio e pouca conclusão morre
+  (regra dos 200 envios da seção 5); keyword com alta conclusão escala.
+
+### Expiração da automação (~20 dias)
+- **Toda automação nasce com prazo**: ~20 dias de validade. Ao expirar,
+  ela para sozinha até você renovar.
+- **Por quê**: automação velha esquecida continua gastando tokens e
+  mandando DM fora de contexto (oferta expirada, asset trocado).
+- **Rotina de renovação**: ao expirar, revise o script e o asset antes
+  de renovar — nunca renove no automático sem olhar. Registre:
+  automação | criada em | expira em | renovada? | o que mudou.

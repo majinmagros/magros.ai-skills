@@ -21,19 +21,39 @@ Este repositório é uma **base do bundle ECC v2.2.0** ([Everything Claude Code]
 
 ## Catálogo
 
-Access to 68 agents, 517 skills, and 94 legacy command shims.
+Access to 69 agents, 542 skills, and 94 legacy command shims.
 
 | Feature | Claude Code | Cursor IDE | Codex CLI | OpenCode |
 |---------|------------|------------|-----------|----------|
-| Agents | PASS: 68 agents | Shared | Shared | 1 |
+| Agents | PASS: 69 agents | Shared | Shared | 1 |
 | Commands | PASS: 94 commands | Shared | Shared | 1 |
-| Skills | PASS: 517 skills | Shared | Shared | 1 |
+| Skills | PASS: 542 skills | Shared | Shared | 1 |
 
-## Conteúdo (atualizado em 2026-11-20)
+## Navegue por área
 
-- **517 `SKILL.md`** no total (contagem real de diretórios em `skills/`).
+As 546 skills estão organizadas por área no [SKILL STUDIO](https://majinmagros.github.io/magros.ai-skills/) — use os chips de categoria para filtrar o catálogo (cada skill tem 1 área principal e, quando faz sentido, 1 secundária):
+
+| Área | Skills |
+|------|-------:|
+| IA & Agentes | 116 |
+| Qualidade & Refinamento | 101 |
+| Automação & Produtividade | 57 |
+| Negócios & Conteúdo | 57 |
+| Back-end | 41 |
+| Mídia & Criação | 37 |
+| Front-end | 34 |
+| Segurança | 30 |
+| Dados & Pesquisa | 29 |
+| DevOps & Infra | 25 |
+| Design & UI | 18 |
+
+O site também tem **Pacotes curados** — combos de 5 skills para um objetivo só: Front-end Moderno, Back-end Sólido, Design & UI e Refinamento & Qualidade.
+
+## Conteúdo (atualizado em 2026-12-07)
+
+- **542 `SKILL.md`** no total (contagem real de diretórios em `skills/`).
 - **428** herdadas do upstream ECC v2.2.0.
-- **89 autorais** (em português ou originais; lista curada em [`manifests/skills-autorais.json`](manifests/skills-autorais.json)):
+- **114 autorais** (em português ou originais; lista curada em [`manifests/skills-autorais.json`](manifests/skills-autorais.json)):
 
 ### Autorais — núcleo
 
@@ -152,13 +172,13 @@ Enrichments da auditoria: `agent-harness-construction` (+guides-vs-sensors, diag
 - `voice-assistant-hub-generator` — Gera hub de assistente de voz funcional (demo Anthropic)
 - `security-overrefusal-tracker` — Monitora redução over-refusal (Cyber -60%, Bio -40%, geral -55%)
 
-*47 transcrições pendentes de download por rate limit YouTube 429 — reprocessar quando cota resetar ou cookies disponíveis.*
+*9 vídeos pendentes por rate limit YouTube 429 — reprocessar quando cota resetar.*
 
 ### Autorais — leva YouTube rodada 7 (2026-11-20, +11 vídeos analisados)
 
 | Skill | O que faz | Módulo no manifest |
 |-------|-----------|--------------------|
-| `agent-guardrails` (absorveu `agent-safety-guards`) | Camadas de defesa para agentes LLM: validação de intenção na entrada, allowlist de ferramentas com menor privilégio, filtro de saída, gates de aprovação humana, kill switch + read-only-first. | security |
+| `agent-safety-guards` | Camadas de defesa para agentes LLM: validação de intenção na entrada, allowlist de ferramentas com menor privilégio, filtro de saída, gates de aprovação humana, kill switch + read-only-first. | security |
 | `context-handoff-compact` | Preserva contexto crítico em sessões longas: compactação manual estratégica em fronteiras lógicas, artifact `handoff.md` (objetivo, feito, próximos, arquivos, decisões), awareness de cache 1h (retomar após expiração custa ~5x tokens). | workflow-quality |
 | `fable-5-prompt-workflow` | Prompting otimizado para Fable 5.2/Opus 5: goal-over-steps (foco em definition of done), calibração de effort caps, remoção de slop/rituais obsoletos (preâmbulo, markdown ritual, constraints redundantes). | agentic-patterns |
 | `video-editor-claude-code` | Automação fim-a-fim de edição de vídeo via Claude Code: transcrição local, corte/remoção de silêncio, revisão multimodal via OpenRouter (frames/áudio para glitches), packaging (thumbs, títulos, shorts). ~$3/vídeo. | media-generation |
@@ -178,8 +198,8 @@ em português/enriquecidas** — não são duplicatas cruas:
 ## Estrutura
 
 ```
-|-- agents/           # 68 specialized subagents for delegation
-skills/          # todas as skills (428 ECC + 89 autorais; lista autorais em manifests/skills-autorais.json)
+|-- agents/           # 69 specialized subagents for delegation
+skills/          # todas as skills (428 ECC + 114 autorais; lista autorais em manifests/skills-autorais.json)
   doctor/                  # autoral
   engenharia-de-grafos/    # autoral
   grills/                  # autoral
@@ -200,7 +220,7 @@ skills/          # todas as skills (428 ECC + 89 autorais; lista autorais em man
   convergencia/            # autoral (spec-driven)
   triagem-ideias/          # autoral (spec-driven)
   triagem-bug/             # autoral (spec-driven)
-  agent-guardrails/        # autoral (absorveu agent-safety-guards, rodada 7)
+  agent-safety-guards/     # autoral (rodada 7)
   context-handoff-compact/ # autoral (rodada 7)
   fable-5-prompt-workflow/ # autoral (rodada 7)
   video-editor-claude-code/# autoral (rodada 7)
@@ -282,6 +302,16 @@ SRE e Engenheiro de Software. Constrói bibliotecas de skills de IA, portfólios
 - Instagram: https://www.instagram.com/magroszapatero/
 
 Biografia completa em [`AUTHOR.md`](AUTHOR.md).
+
+## Apoie
+
+Este repositório é mantido de forma independente e voluntária. Se as skills te ajudam, considere apoiar o trabalho — **qualquer valor é bem-vindo** e ajuda a manter o projeto no ar.
+
+- **Pix (chave aleatória):** `64ca5fb5-edcb-4e86-a95f-502d12f53a9d` — transfira de qualquer banco, com o valor que quiser. Aponte a câmera do app do banco para o QR Code abaixo.
+- **Do exterior:** envie pela [Wise](https://wise.com) usando a chave Pix acima — o valor chega em reais na conta.
+- **GitHub Sponsors:** [github.com/sponsors/majinmagros](https://github.com/sponsors/majinmagros) — doação única ou mensal.
+
+<img src="assets/images/pix-qrcode.png" alt="QR Code Pix para doação" width="240">
 
 ## Licença
 
