@@ -63,3 +63,14 @@ If MCP is not available, use the Jira REST API v3 directly via `curl` or a helpe
 | `JIRA_URL` | Your Jira instance URL (e.g., `https://yourorg.atlassian.net`) |
 | `JIRA_EMAIL` | Your Atlassian account email |
 | `JIRA_API_TOKEN` | API token from id.atlassian.com |
+
+Store these in your shell environment, a secrets manager, or an untracked local env file. Do not commit them to the repository.
+
+For direct `curl` examples, pass Jira user config via standard input to keep credentials out of command-line arguments.
+
+```bash
+jira_curl() {
+  printf 'user = "%s:%s"\n' "$JIRA_EMAIL" "$JIRA_API_TOKEN" |
+    curl -s -K - "$@"
+}
+```
