@@ -314,7 +314,7 @@ Alternativa: adicionar `@willian.design` em `manifests/canais-vigilados.json` (t
 | `hADqyWY8Oqo` | gucampelo | skill que clona animação de site | `site-clone-migration` + motion |
 | `3dJ3AOjEv0E` | gucampelo | skills + libs contra design genérico | `taste`/`frontend-design-direction` |
 | `2cI77Vk3Ibg` | gabrieladamuchi | 3 melhores design skills | deduplicar com o de cima |
-| `k87Iqft91j8` | ColeMedin | agente "ajudador demais" é perigoso | `agent-guardrails`/`agent-safety-guards` |
+| `k87Iqft91j8` | ColeMedin | agente "ajudador demais" é perigoso | `agent-guardrails` |
 | `_N6daCW1FFk` | aicodeking | skill usada todo dia | skill concreta, alto sinal |
 | `8sV6rsGFCS8` | maestros | guia definitivo do Hermes | `autonomous-agent-harness` |
 | `JqPjDPlPfvs` | maestros | como o melhor engenheiro de IA usa Claude Code | workflow |
@@ -435,7 +435,7 @@ Lista de 20 ferramentas open-source que substituem SaaS pagos:
 | Design com IA / Claude Code | `Zuj6whVyjNE`, `ytkoL0i2_iY` | `taste`, `frontend-design-direction`, `frontend-slides` |
 | Second brain / Obsidian + IA | `AjD4JCS8kio`, `SDpSGlU_zLk` | `obsidian-cli`, `context-ledger`, `knowledge-ops` |
 | Custo / tokens / pricing | `L4-z6XFxMyY`, `k4YRl6RckhY`, `G3nbB61F__s`, `OPoEICRuiXI` | `cost-tracking`, `roteamento-modelos-baratos`, `subscription-tier-routing` |
-| Agentes / autonomia / segurança | `rAsjX94cYFs`, `ywmiH9KzcvY`, `Khrdg-aU6Nk` | `agent-safety-guards`, `agent-guardrails`, `autonomous-agent-harness` |
+| Agentes / autonomia / segurança | `rAsjX94cYFs`, `ywmiH9KzcvY`, `Khrdg-aU6Nk` | `agent-guardrails`, `autonomous-agent-harness` |
 | REA / engenharia reversa | `aXZQdXGGkjc` | `rea-reverse-engineering` |
 | Specs / prompt engineering | `xKWapKyg1U4` | `intent-driven-development`, `prompt-builder` |
 | Google AI Studio / Maps / Gemini | `zVPUvUo61NE`, `QsKnewpO4HM`, `SSsE2nybR8A` | `google-adk-patterns`, `gemini-cli-agent-skills` |

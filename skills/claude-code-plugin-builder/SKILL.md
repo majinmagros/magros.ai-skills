@@ -288,6 +288,6 @@ devem ser conferidos na documentação oficial.)
   (inclusive as que um plugin trouxe) antes de confiar nelas
 - `claude-managed-agents-patterns` — padrões de agentes gerenciados no
   Claude Code
-- `skill-creator-methodology` — metodologia de criação de skills
+- `criar-skill` — metodologia de criação de skills
 - `book-to-skill` — transformar um livro/fonte em skill (outra origem
   de know-how)

@@ -27,7 +27,7 @@ Retarget **ABP mannequin → MetaHuman**: blueprint copy, IK rigs, retargeter, v
 
 - MetaHuman Identity Solve → use `metahuman-identity-pipeline`
 - MetaHuman to Unreal → use `metahuman-to-unreal-pipeline`
-- MetaHuman Blueprint setup → use `metahuman-unreal-blueprint`
+- MetaHuman Blueprint setup → use `metahuman-to-unreal-pipeline`
 
 ## Pipeline (resumo)
 

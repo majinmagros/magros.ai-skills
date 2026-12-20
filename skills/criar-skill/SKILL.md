@@ -1,6 +1,16 @@
 ---
 name: criar-skill
-description: Use when creating, authoring, or refining Claude Code skills. Triggers on "cria uma skill", "skill nova", "gravar skill", "record a skill", "como criar skill", "melhora a skill", "degrees of freedom", "reference file over 100 lines", "head-100", "skill audit". Encodes the 4-step authoring process, Skill Creator / Record a Skill, the 3-layer structure, the DBS framework, the EADA filter, skill systems, and the Anthropic 9-rule update (Oct 2026: contents-list, degrees of freedom, per-model testing, 1-level refs, checklists, self-validation, portability).
+description: Use when creating, authoring, or refining Claude Code skills. Triggers on "cria uma skill", "skill nova", "gravar skill", "record a skill", "como criar skill", "melhora a skill", "como criar uma skill do zero", "metodologia para criar skills reutilizáveis", "processo de criação de skills", "skill development lifecycle", "degrees of freedom", "reference file over 100 lines", "head-100", "skill audit". Encodes the 4-step authoring process, skill lifecycle (detect → document → create → test → version → share), Skill Creator / Record a Skill, the 3-layer structure, the DBS framework, the EADA filter, skill systems, and the Anthropic 9-rule update (Oct 2026: contents-list, degrees of freedom, per-model testing, 1-level refs, checklists, self-validation, portability).
+metadata:
+  origin: AUTORAL
+  source_docs:
+    - https://www.youtube.com/watch?v=Bezlzmti6_U
+    - https://www.youtube.com/watch?v=HIRDzMtuWFk
+    - https://www.youtube.com/watch?v=e7TY56-yIvM
+    - https://docs.anthropic.com/en/docs/claude-code/skills
+    - https://www.anthropic.com/engineering/building-skills-for-claude
+  platforms: [claude-code, opencode, cursor, codex, gemini-cli, hermes, openclaw]
+  requires_adapters: [hooks, commands]
 ---
 
 # Skill: Criar-skill — autoragem de skills (do zero ou por refinamento)
@@ -15,6 +25,17 @@ e os fluxos oficiais (Skill Creator / Record a Skill).
 - "Essa rotina vira skill?"
 - "Melhora essa skill existente"
 - "Como estruturar uma skill nova?"
+- "Como criar uma skill do zero" / "Metodologia para criar skills reutilizáveis"
+- "Processo de criação de skills" / "Skill development lifecycle"
+
+## Quando NÃO usar
+
+- Usar skill existente → use `encontrar-skill` ou `skill-scout`
+- Instalar skill → use `encontrar-skill` ou `skill-scout`
+
+Metodologia completa: **detectar repetição → documentar → criar → testar →
+versionar → share**. Templates, specification sheet, creation checklist e PR
+checklist em `references/templates.md`.
 
 ## Exemplo
 
@@ -126,6 +147,26 @@ Fonte: SimonScrapes `e7TY56-yIvM` ("Everything You Know About Skills IS OUTDATED
 9. **Portabilidade (day-one)** — nunca assuma ferramenta instalada (a skill funciona na sua máquina porque você instalou a lib há 6 meses e esqueceu). Coloque a linha de install ao lado de cada script — se já instalado, o modelo pula.
 
 **Auditoria rápida:** percorra `.claude/skills`, ache refs >100 linhas sem índice, refs aninhadas, checklists ausentes em fluxo ordenado, scripts sem install line, frontmatter sem modelo-alvo — corrija antes de criar skill nova.
+
+## 7. Lifecycle versionável (absorvido de `skill-creator-methodology`)
+
+1. **Detectar repetição** — mesma tarefa/explicação 3+ vezes e ROI > tempo de criação. Teste dos 3 Ss: reutilizável? procedural não-obvio (modelo erra sem ajuda)? estável por dias/semanas? 3× sim → vira skill versionada no projeto.
+2. **Documentar** — especificação com contexto (problema/gatilho/não-gatilho), inputs, steps, outputs, referências. Use o template em `references/templates.md`.
+3. **Criar e testar** — `SKILL.md` + `references/` + `scripts/`; gatilhos + pipeline + refs oficiais. Teste happy path, edge case, erro e integração. Valide com `node scripts/build-catalog.js`, `node scripts/ci/validate-no-personal-paths.js`, `git status`.
+4. **Versionar e share** — `git add skills/<nome>/`, commit `feat: add <nome> skill - <descrição>`, push, `node scripts/build-catalog.js`. Checklist final de PR em `references/templates.md`.
+
+### 7.1 Quatro práticas Anthropic complementares
+
+1. **DRY em skills** — código provado vai para `scripts/`; runs futuras executam, nunca reescrevem a mesma solução técnica.
+2. **Progressive disclosure + 3 testes de description** — no boot só `name + description`; `SKILL.md` completa no match; refs/scripts lazy. Valide request óbvio (dispara), paráfrase (dispara), negativo (não dispara).
+3. **Correção → menor lugar durável + rerun** — diagnosticar causa (processo/contexto/regra fraca/código), editar o menor ponto durável, rerun e verificar. Portátil entre harnesses; performance entre modelos não é garantida.
+4. **Verificação com evidência externa** — acceptance criteria, 1º draft, inspeção (screenshot/teste/fonte/personas: iniciante confuso, comprador cético, audiência real), 2º pass; reporte o que ficou NÃO-verificado. Ver `santa-method` e `outcome-rubric-verification`.
+
+### 7.2 Referências oficiais
+
+- [Claude Code Skills Docs](https://docs.anthropic.com/en/docs/claude-code/skills)
+- [Anthropic: Building Skills for Claude](https://www.anthropic.com/engineering/building-skills-for-claude)
+
 ## Placement: global vs por projeto (leva YouTube 2026-11-11)
 
 Fonte `nt7PYzjL6P8`. Antes de escrever, decida o **lugar**: skill **global**

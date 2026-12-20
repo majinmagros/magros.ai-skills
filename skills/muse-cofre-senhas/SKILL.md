@@ -72,5 +72,5 @@ você confirma → pedido feito.
 ## Skills relacionadas
 
 - `muse-assistente-pessoal` — playbook geral do Muse B2C
-- `agent-safety-guards` — camadas de defesa para agentes (allowlist, approval-gate)
+- `agent-guardrails` — camadas de defesa para agentes (allowlist, approval-gate)
 - `context-ledger` — cofre 1Password dentro de ledger de segunda-cérebro

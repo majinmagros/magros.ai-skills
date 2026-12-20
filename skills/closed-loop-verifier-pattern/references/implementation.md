@@ -264,3 +264,52 @@ FORM_SUBMISSION_TEST = TestSpec(
   "onFail": { "captureScreenshot": true, "autoPatch": true, "maxRetries": 3 }
 }
 ```
+
+## Do `testsprite-cli-integration` (absorvido)
+
+Prompt de patch usado pelo `ClosedLoopAgent` original — anexa o que o usuário real viu:
+
+```python
+patch_prompt = f"""
+The deployed app failed verification. Here's what the real user sees:
+
+SCREENSHOT: {result.screenshot_path}
+ERROR: {result.error_details}
+TEST OUTPUT: {result.test_output}
+
+Analyze the screenshot and error. The issue is likely:
+- Dead button (click handler not attached)
+- Form not submitting (missing preventDefault, wrong endpoint)
+- Navigation broken (router mismatch)
+- Race condition (async not awaited)
+
+Create a minimal fix. Do not refactor - only fix the specific failure.
+"""
+```
+
+Padrão extra de extração de screenshot em output do TestSprite (além dos dois já usados em `TestSpriteVerifier`):
+
+```python
+r"failed.*screenshot[:\s]+([^\s]+)"
+```
+
+Spec TypeScript equivalente, quando o time prefere escrever o fluxo como teste em vez de `TestSpec` Python:
+
+```javascript
+// tests/e2e/checkout.spec.ts
+import { test, expect } from '@testsprite/testsprite';
+
+test('checkout flow works for real user', async ({ page }) => {
+  const errors = [];
+  page.on('console', msg => msg.type() === 'error' && errors.push(msg.text()));
+
+  await page.goto('/product/123');
+  await page.click('[data-testid="add-to-cart"]');   // real click, not mock
+  await page.click('[data-testid="cart-link"]');
+  await page.fill('[name="email"]', 'user@example.com');
+  await page.fill('[name="address"]', '123 Main St');
+  await page.click('[data-testid="submit-order"]');  // real form submit
+  await expect(page.locator('[data-testid="order-confirmation"]')).toBeVisible();
+  expect(errors).toHaveLength(0);
+});
+```

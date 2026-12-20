@@ -26,7 +26,7 @@
           "transcription_path": null,
           "dedup_path": null,
           "opportunities": [
-            { "concept": "Cloud Design /design command", "skill": "cloud-design-prototyping", "status": "covered" },
+            { "concept": "Cloud Design /design command", "skill": "cloud-design", "status": "covered" },
             { "concept": "Frontend design skill comparison", "skill": "frontend-design-direction", "status": "covered" }
           ],
           "notes": "Barra design + frontend design skill"

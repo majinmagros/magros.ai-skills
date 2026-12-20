@@ -32,4 +32,4 @@ description: Version design files inside the repo as source of truth. Use when s
 ## Related skills
 
 - `design-system` — pilares e contrato do design system.
-- `cloud-design-prototyping` — prototipação na nuvem antes de versionar.
+- `cloud-design` — prototipação na nuvem antes de versionar.

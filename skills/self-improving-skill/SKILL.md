@@ -1,6 +1,6 @@
 ---
 name: self-improving-skill
-description: "Use when designing a skill that improves itself from per-use feedback logs with wrap-up reviews and promotion of learnings to rules. Triggers on \"self-improving skill\", \"feedback log\", \"skill wrap-up\", \"promote learnings\". Non-triggers: one-shot skill authoring with no learning loop (use skill-creator-methodology). Outcome: feedback log template plus wrap-up checklist plus promotion rule plus convergence tracker."
+description: "Use when designing a skill that improves itself from per-use feedback logs with wrap-up reviews and promotion of learnings to rules. Triggers on \"self-improving skill\", \"feedback log\", \"skill wrap-up\", \"promote learnings\". Non-triggers: one-shot skill authoring with no learning loop (use criar-skill). Outcome: feedback log template plus wrap-up checklist plus promotion rule plus convergence tracker."
 metadata:
   origin: ECC
 ---

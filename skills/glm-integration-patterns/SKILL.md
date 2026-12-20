@@ -12,7 +12,6 @@ metadata:
     - roteamento-modelos-gratuitos
     - local-llm-efficiency
     - subscription-tier-routing
-    - testsprite-cli-integration
 ---
 
 # Skill: glm-integration-patterns — GLM/Z.ai como Budget Coding Agent

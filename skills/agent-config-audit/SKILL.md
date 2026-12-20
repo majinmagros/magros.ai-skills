@@ -1,6 +1,6 @@
 ---
 name: agent-config-audit
-description: "Auditoria de segurança da configuração do seu agente de codificação — hooks de inicialização, segredos em settings.local.json e no histórico JSONL, dependências comprometidas, limites de gasto por chave de API, extensões falsas e instruções ocultas em regras. Use quando quiser auditar a configuração do agente, suspeitar de hook ou MCP desconhecido, ou antes de expor o agente a um repo novo. Triggers on \"auditoria de segurança da configuração\", \"audita meu agente\", \"audita minha configuração\", \"segredos no histórico\", \"LLM jacking\", \"chave de API exposta\", \"hook suspeito\", \"settings.local.json vazado\". Non-trigger: limpeza genérica de config redundante (use config-gc) ou defesa de runtime contra prompt injection (use agent-guardrails / agent-safety-guards)."
+description: "Auditoria de segurança da configuração do seu agente de codificação — hooks de inicialização, segredos em settings.local.json e no histórico JSONL, dependências comprometidas, limites de gasto por chave de API, extensões falsas e instruções ocultas em regras. Use quando quiser auditar a configuração do agente, suspeitar de hook ou MCP desconhecido, ou antes de expor o agente a um repo novo. Triggers on \"auditoria de segurança da configuração\", \"audita meu agente\", \"audita minha configuração\", \"segredos no histórico\", \"LLM jacking\", \"chave de API exposta\", \"hook suspeito\", \"settings.local.json vazado\". Non-trigger: limpeza genérica de config redundante (use config-gc) ou defesa de runtime contra prompt injection (use agent-guardrails)."
 ---
 
 # Agent Config Audit — Auditoria de Segurança da Configuração do Agente
@@ -43,7 +43,7 @@ deve ir para controle de versão — deve estar no `.gitignore`. O nome
 
 Não use para: limpar configuração redundante/obsoleta (isso é `config-gc`,
 sem lente de segurança), defender o runtime contra prompt injection e
-jailbreak (isso é `agent-guardrails` / `agent-safety-guards`), nem auditar
+jailbreak (isso é `agent-guardrails` / `agent-guardrails`), nem auditar
 o conteúdo do `CLAUDE.md`/`AGENTS.md` (isso é `claude-md-auditor`).
 
 ## Workflow
@@ -192,8 +192,7 @@ Ação: limite vitalício de US$ 50 criado; hook de bloqueio
 ## Related skills
 
 - `config-gc` — varre a mesma superfície por redundância/obsolescência; referencie os canais dele, não duplique a tabela
-- `agent-guardrails` — defesa de runtime (input, output, allowlists, gates humanos)
-- `agent-safety-guards` — checklist de produção e controles de runtime
+- `agent-guardrails` — defesa de runtime (input, output, allowlists, gates humanos), checklist de produção e controles de runtime
 - `claude-md-auditor` — auditoria do conteúdo de CLAUDE.md / AGENTS.md
 - `vibe-security-scanner` — scanner de segredos para SaaS vibe-coded (outro alvo)
 - `security-scan` — varredura de segurança de código e dependências

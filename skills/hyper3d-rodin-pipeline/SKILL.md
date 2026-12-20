@@ -30,7 +30,7 @@ Pipeline **ChatAvatar/Rodin** (Hyper3D): **text-to-face**, **image-to-3D**, **we
 - MetaHuman to Unreal → use `metahuman-to-unreal-pipeline`
 - Animation retarget → use `metahuman-animation-retarget`
 - API access → use `hyper3d-rodin-api`
-- Unreal Blueprint → use `metahuman-unreal-blueprint`
+- Unreal Blueprint → use `metahuman-to-unreal-pipeline`
 
 ## Pipeline (resumo)
 

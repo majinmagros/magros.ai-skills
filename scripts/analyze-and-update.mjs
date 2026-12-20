@@ -84,7 +84,7 @@ function analyzeTranscript(text, channelName, videoId, videoTitle) {
     'threejs': 'img2threejs',
     'gsap': 'gsap-skills',
     'scrolltrigger': 'gsap-skills',
-    'cloud design': 'cloud-design-prototyping',
+    'cloud design': 'cloud-design',
     'frontend design': 'frontend-design-direction',
     'img2threejs': 'img2threejs',
     'shader': 'threejs-shader-effects',

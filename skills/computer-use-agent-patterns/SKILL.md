@@ -11,7 +11,6 @@ metadata:
     - agent-harness-construction
     - browser-qa
     - autonomous-agent-harness
-    - testsprite-cli-integration
     - closed-loop-verifier-pattern
 ---
 
@@ -30,10 +29,10 @@ Padrões **Computer Use API**: **OS World 72.6%** (vs 65.7%), screen reading, mo
 
 ## Quando NÃO usar
 
-- Browser-only → use `browser-qa`, `testsprite-cli-integration`
+- Browser-only → use `browser-qa`
 - Mobile → use Appium/XCUITest
 - Scripted simples → use `automacao-deterministica`
-- Verificação de deployed app → use `closed-loop-verifier-pattern`
+- Verificação de deployed app → use `closed-loop-verifier-pattern` (inclui TestSprite)
 
 ---
 
