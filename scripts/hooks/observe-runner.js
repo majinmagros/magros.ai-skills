@@ -157,7 +157,8 @@ function run(raw, options = {}) {
     env: {
       ...process.env,
       CLAUDE_PLUGIN_ROOT: pluginRoot,
-      ECC_PLUGIN_ROOT: pluginRoot
+      ECC_PLUGIN_ROOT: pluginRoot,
+      WSLENV: [process.env.WSLENV, 'CLAUDE_PLUGIN_ROOT/u', 'ECC_PLUGIN_ROOT/u'].filter(Boolean).join(':')
     },
     cwd: process.cwd(),
     timeout: getTimeoutMs(),
