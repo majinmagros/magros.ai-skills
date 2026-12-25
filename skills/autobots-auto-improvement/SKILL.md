@@ -56,10 +56,9 @@ metadata:
 while True:
     # 1. EXECUTOR executa tarefa
     output = executor.run(task, context)
-    
+
     # 2. AVALIADOR independente avalia
     score = evaluator.score(output, ground_truth_or_metric)
-    
+
     # 3. REGISTRA no ledger (versão, score, diff)
     ledger.log(version=executor.version, score=score, output=output)
-    

@@ -69,14 +69,14 @@ def create_project(template: str, project_name: str, target_dir: Path, dry_run: 
     """Cria projeto a partir de template."""
     if template not in TEMPLATES:
         return {"success": False, "error": f"Template não encontrado: {template}. Disponíveis: {list(TEMPLATES.keys())}"}
-    
+
     target = target_dir / project_name
     if target.exists():
         return {"success": False, "error": f"Diretório já existe: {target}"}
-    
+
     template_info = TEMPLATES[template]
     result = {"success": True, "created": [], "template": template, "project": project_name}
-    
+
     def create_structure(base: Path, structure: Dict, path_prefix: str = ""):
         for name, content in structure.items():
             path = base / path_prefix / name
@@ -99,13 +99,13 @@ def create_project(template: str, project_name: str, target_dir: Path, dry_run: 
                     path.parent.mkdir(parents=True, exist_ok=True)
                     path.write_text(content, encoding='utf-8')
                 result["created"].append(str(path.relative_to(target_dir)))
-    
+
     if not dry_run:
         target.mkdir(parents=True, exist_ok=True)
     result["created"].append(str(target.relative_to(target_dir)))
-    
+
     create_structure(target, template_info["structure"])
-    
+
     # Cria .claude/project-instructions.md básico se não existir
     instructions_file = target / ".claude" / "project-instructions.md"
     if not dry_run and not instructions_file.exists():
@@ -148,7 +148,7 @@ def create_project(template: str, project_name: str, target_dir: Path, dry_run: 
 
 """, encoding='utf-8')
         result["created"].append(str(instructions_file.relative_to(target_dir)))
-    
+
     return result
 
 def main():
@@ -160,27 +160,27 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="Simula sem criar arquivos")
     parser.add_argument("--list", action="store_true", help="Lista templates disponíveis")
     args = parser.parse_args()
-    
+
     if args.list:
         print("Templates Disponíveis:")
         for name, info in TEMPLATES.items():
             print(f"  {name}: {info['description']}")
         return
-    
+
     if not args.name:
         parser.error("Nome do projeto é obrigatório")
-    
+
     target_dir = Path(args.target).resolve()
     result = create_project(args.template, args.name, target_dir, args.dry_run)
-    
+
     if not result["success"]:
-        print(f"❌ {result['error']}", file=sys.stderr)
+        print(f"FAIL: {result['error']}", file=sys.stderr)
         sys.exit(1)
-    
+
     action = "Simulado" if args.dry_run else "Criado"
-    print(f"✅ Projeto {action}: {result['project']} ({result['template']})")
-    print(f"📁 Local: {Path(args.target).resolve() / result['project']}")
-    print(f"📄 Arquivos: {len(result['created'])}")
+    print(f"PASS: Projeto {action}: {result['project']} ({result['template']})")
+    print(f" Local: {Path(args.target).resolve() / result['project']}")
+    print(f" Arquivos: {len(result['created'])}")
     for f in result["created"][:20]:
         print(f"  {f}")
     if len(result["created"]) > 20:

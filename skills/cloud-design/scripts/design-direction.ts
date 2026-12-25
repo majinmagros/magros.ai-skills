@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * design-direction.ts — Lock visual direction (5 curated ou brand extract).
- * 
+ *
  * Uso: npx ts-node scripts/design-direction.ts <projectName>
  */
 
@@ -73,7 +73,7 @@ async function main() {
   const projectDir = join(homedir(), 'cloud-designs', projectName);
 
   if (!existsSync(join(projectDir, 'brief.json'))) {
-    console.error(`❌ Projeto "${projectName}" não encontrado. Rode design-brief primeiro.`);
+    console.error(`FAIL: Projeto "${projectName}" não encontrado. Rode design-brief primeiro.`);
     process.exit(1);
   }
 
@@ -90,14 +90,14 @@ async function main() {
   let designTokens: any = {};
 
   if (hasBrand) {
-    console.log('🎨 Brand assets detectados. Extrair direction da marca?');
+    console.log(' Brand assets detectados. Extrair direction da marca?');
     const useBrand = (await ask('Extrair direction da marca? (s/n)', 's')).toLowerCase() === 's';
-    
+
     if (useBrand) {
       direction = 'brand-extract';
-      console.log('\n🔄 Extraindo tokens da marca...');
+      console.log('\n Extraindo tokens da marca...');
       console.log('   (Em produção: chamaria API de brand extraction)');
-      
+
       // Simular extração
       designTokens = {
         source: 'brand-extract',
@@ -106,7 +106,7 @@ async function main() {
         style: 'brand'
       };
     } else {
-      direction = await askChoice('\nEscolha uma das 5 curated directions:', 
+      direction = await askChoice('\nEscolha uma das 5 curated directions:',
         CURATED_DIRECTIONS.map(d => `${d.id} — ${d.name}: ${d.description}`),
         'clean-minimal'
       );
@@ -114,7 +114,7 @@ async function main() {
       designTokens = { ...chosen.tokens, source: 'curated' };
     }
   } else {
-    direction = await askChoice('\nEscolha uma das 5 curated directions:', 
+    direction = await askChoice('\nEscolha uma das 5 curated directions:',
       CURATED_DIRECTIONS.map(d => `${d.id} — ${d.name}: ${d.description}`),
       'clean-minimal'
     );
@@ -134,10 +134,10 @@ async function main() {
   const directionPath = join(homedir(), 'cloud-designs', brief.projectName, 'direction.json');
   writeFileSync(directionPath, JSON.stringify(directionData, null, 2), 'utf8');
 
-  console.log('\n✅ Direction locked!');
-  console.log(`📁 ${direction}`);
-  console.log(`🎨 Tokens: ${JSON.stringify(designTokens, null, 2)}`);
-  console.log(`\n📄 Salvo em: ${directionPath}`);
+  console.log('\nPASS: Direction locked!');
+  console.log(` ${direction}`);
+  console.log(` Tokens: ${JSON.stringify(designTokens, null, 2)}`);
+  console.log(`\n Salvo em: ${directionPath}`);
   console.log('\nPróximo: npx ts-node scripts/generate-artifact.ts');
 }
 

@@ -21,18 +21,18 @@ program
   .option('--output <file>', 'Arquivo de saída')
   .action(async (file, options) => {
     const analysis = await auditor.audit(file);
-    
+
     if (options.json) {
       console.log(JSON.stringify(analysis, null, 2));
     } else {
       printReport(analysis);
     }
-    
+
     if (options.fix) {
       await auditor.autoFix(analysis);
-      console.log('✅ Fixes aplicados');
+      console.log('PASS: Fixes aplicados');
     }
-    
+
     if (options.output) {
       fs.writeFileSync(options.output, JSON.stringify(analysis, null, 2));
     }
@@ -94,16 +94,16 @@ export async function stopHook(input) {
   const claudeMdPath = '.claude/CLAUDE.md';
   if (fs.existsSync(claudeMdPath)) {
     const analysis = await auditor.audit(claudeMdPath);
-    
+
     if (analysis.issues.some(i => i.severity === 'HIGH')) {
-      console.log('⚠️ CLAUDE.md issues detected:');
+      console.log('WARNING: CLAUDE.md issues detected:');
       analysis.issues.forEach(i => console.log(`  ${i.severity}: ${i.message}`));
     }
-    
+
     // Generate next-session prompt
     if (!analysis.metrics.hasPromptNextSession) {
       const prompt = generateNextSessionPrompt(input);
-      console.log('\n📝 Next session prompt generated:');
+      console.log('\n Next session prompt generated:');
       console.log(prompt);
     }
   }

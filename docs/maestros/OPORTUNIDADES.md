@@ -16,10 +16,10 @@
 ### Oportunidades extraídas
 | Tipo | Descrição | Status |
 |------|-----------|--------|
-| **Motor Centralizado** | Caderno Gemini Notebook com 5 guias oficiais (Gemini/ChatGPT/Claude) + System Prompt customizado travando formato de saída | ✅ Implementado em `criar-skill` |
-| **Fast Research Contextual** | Busca nativa do NotebookLM importa docs do domínio antes de gerar skill | ✅ Documentado |
-| **Template 3 Pilares** | Inputs padronizados: Modelo Alvo + Objetivo + Input Data Runtime → Saída completa | ✅ Documentado |
-| **Export Multiplataforma** | Conteúdo direto para `skills/<nome>/SKILL.md` ou painel nativo | ✅ Documentado |
+| **Motor Centralizado** | Caderno Gemini Notebook com 5 guias oficiais (Gemini/ChatGPT/Claude) + System Prompt customizado travando formato de saída | PASS: Implementado em `criar-skill` |
+| **Fast Research Contextual** | Busca nativa do NotebookLM importa docs do domínio antes de gerar skill | PASS: Documentado |
+| **Template 3 Pilares** | Inputs padronizados: Modelo Alvo + Objetivo + Input Data Runtime → Saída completa | PASS: Documentado |
+| **Export Multiplataforma** | Conteúdo direto para `skills/<nome>/SKILL.md` ou painel nativo | PASS: Documentado |
 
 ### Próximas automações sugeridas
 - **Script `notebooklm-skill-factory.mjs`**: Automatizar criação de skills em lote via `notebooklm-py` SDK
@@ -69,15 +69,15 @@ Não foi possível baixar transcrições devido a HTTP 429. Reprocessar quando c
 
 | ID | Canal | Título | Filtro |
 |----|-------|--------|--------|
-| 0vNyVMDFdkg | @matthew_berman | Anthropic can't be stopped (Fable 5.2) | ✅ |
-| POZrGNzxroc | @airevolutionx_pt | Fable 5.2 atropela Opus 5.5 | ✅ |
-| QtXv6vOH1QQ | @airevolutionx_pt | Robôs biônicos China pele artificial | ✅ |
-| lfTtQGbh4uo | @inteligenciamilgrau | Gemini 4 Carbon vs Claude/ChatGPT | ✅ |
-| 4fpxRkB6jBI | @inteligenciamilgrau | Fable 5.2 + Mythos: Robotics, Physics, Math | ✅ |
-| vdYynH177h0 | @claude | Fable 5.2 voice-assistant hub | ✅ |
-| FMbXUxn_nBw | @claude | Mythos 5.2 therapy capsid | ✅ |
-| 6a1QSJlsYpU | @claude | Introducing Fable 5.2 | ✅ |
-| XbcmOrffjmA | @gabrieladamuchi | Fable 5.2 DESTROYED OpenAI | ✅ |
+| 0vNyVMDFdkg | @matthew_berman | Anthropic can't be stopped (Fable 5.2) | PASS: |
+| POZrGNzxroc | @airevolutionx_pt | Fable 5.2 atropela Opus 5.5 | PASS: |
+| QtXv6vOH1QQ | @airevolutionx_pt | Robôs biônicos China pele artificial | PASS: |
+| lfTtQGbh4uo | @inteligenciamilgrau | Gemini 4 Carbon vs Claude/ChatGPT | PASS: |
+| 4fpxRkB6jBI | @inteligenciamilgrau | Fable 5.2 + Mythos: Robotics, Physics, Math | PASS: |
+| vdYynH177h0 | @claude | Fable 5.2 voice-assistant hub | PASS: |
+| FMbXUxn_nBw | @claude | Mythos 5.2 therapy capsid | PASS: |
+| 6a1QSJlsYpU | @claude | Introducing Fable 5.2 | PASS: |
+| XbcmOrffjmA | @gabrieladamuchi | Fable 5.2 DESTROYED OpenAI | PASS: |
 
 ---
 
@@ -136,13 +136,13 @@ Não foi possível baixar transcrições devido a HTTP 429. Reprocessar quando c
 
 | IA | Requisito real | GTX 1650 4 GB + 8 GB RAM |
 |---|---|---|
-| MiniMax H3 | 33B (~66 GB BF16) + encoder Qwen3-VL-32B | ❌ não cabe nem em Q4 (~35 GB) |
-| Strata 125B | 12 GB VRAM + 32 GB RAM + ~80 GB SSD | ❌ |
-| Qwen-Image-Edit / Krea local | 12–24 GB VRAM | ❌ |
-| ComfyUI + SD 1.5 | 4 GB (lowvram) | ✅ lento |
-| Blender previs | qualquer | ✅ |
-| LLM 3–4B Q4 | 3–4 GB | ✅ |
-| Krea / Seedance / Hailuo (nuvem) | navegador | ✅ |
+| MiniMax H3 | 33B (~66 GB BF16) + encoder Qwen3-VL-32B | FAIL: não cabe nem em Q4 (~35 GB) |
+| Strata 125B | 12 GB VRAM + 32 GB RAM + ~80 GB SSD | FAIL: |
+| Qwen-Image-Edit / Krea local | 12–24 GB VRAM | FAIL: |
+| ComfyUI + SD 1.5 | 4 GB (lowvram) | PASS: lento |
+| Blender previs | qualquer | PASS: |
+| LLM 3–4B Q4 | 3–4 GB | PASS: |
+| Krea / Seedance / Hailuo (nuvem) | navegador | PASS: |
 
 Conclusão: dá para produzir **previs + prompts** localmente e renderizar na nuvem; testar as skills P0 exige máquina com **≥16 GB VRAM** (ou aluguel de GPU).
 
@@ -180,12 +180,12 @@ Alternativa: adicionar `@willian.design` em `manifests/canais-vigilados.json` (t
 
 | Canal | ID | Título | Tema real | Status |
 |---|---|---|---|---|
-| Willian IA | `SxQ6s02Nfs4` | Instalação ComfyUI + workflow H3 | pré-requisito do filme | ✅ lido |
-| Willian IA | `VefUJLzxQWg` | Strata + ComfyUI via MCP | pré-requisito do filme | ✅ lido |
-| ColeMedin | `a90pZ1DSyls` | Skill de edição de vídeo | skill open source | ✅ lido |
-| Maestros da IA | `iSGK7Tb4GPE` | Agentes escondem erros | skill Vagalume | ✅ lido |
-| aicodeking | `VpYEFW5Yn7k` | "100-File Skill Library" da Meta | **Astryx** (design system) | ✅ lido |
-| Gabriel Adamuchi | `-bPHYQemyHw` | Trailer GTA VI no Seedance 2.5 | — | ❌ sem legenda (auto ou manual) |
+| Willian IA | `SxQ6s02Nfs4` | Instalação ComfyUI + workflow H3 | pré-requisito do filme | PASS: lido |
+| Willian IA | `VefUJLzxQWg` | Strata + ComfyUI via MCP | pré-requisito do filme | PASS: lido |
+| ColeMedin | `a90pZ1DSyls` | Skill de edição de vídeo | skill open source | PASS: lido |
+| Maestros da IA | `iSGK7Tb4GPE` | Agentes escondem erros | skill Vagalume | PASS: lido |
+| aicodeking | `VpYEFW5Yn7k` | "100-File Skill Library" da Meta | **Astryx** (design system) | PASS: lido |
+| Gabriel Adamuchi | `-bPHYQemyHw` | Trailer GTA VI no Seedance 2.5 | — | FAIL: sem legenda (auto ou manual) |
 
 ## 1. Willian — ComfyUI + MiniMax H3 (`SxQ6s02Nfs4`)
 
@@ -383,7 +383,7 @@ Alternativa: adicionar `@willian.design` em `manifests/canais-vigilados.json` (t
 
 | ID | Título | Tema real | Status |
 |---|---|---|---|
-| `vjqJmMIsiR0` | 20 Free GitHub Apps That Replace Paid Subscriptions (Open Source) | alternativa open-source a assinaturas | ✅ lido |
+| `vjqJmMIsiR0` | 20 Free GitHub Apps That Replace Paid Subscriptions (Open Source) | alternativa open-source a assinaturas | PASS: lido |
 
 ## 1. Andre Lug — `vjqJmMIsiR0`
 

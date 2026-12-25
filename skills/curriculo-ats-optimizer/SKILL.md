@@ -75,8 +75,8 @@ Copie a descrição da vaga e extraia: cargo exato, hard skills (React, Node.js,
 - Análise: Analisei, Identifiquei, Mapeei, Diagnostiquei
 
 **Antes → Depois:**
-- ❌ "Responsável pelo desenvolvimento de aplicações web"
-- ✅ "Desenvolvi aplicação web em React/Next.js com API REST Node.js + PostgreSQL; deploy em AWS com CI/CD, reduzindo tempo de entrega em 30%"
+- FAIL: "Responsável pelo desenvolvimento de aplicações web"
+- PASS: "Desenvolvi aplicação web em React/Next.js com API REST Node.js + PostgreSQL; deploy em AWS com CI/CD, reduzindo tempo de entrega em 30%"
 
 ## 5. Pipeline de busca de emprego (leva YouTube 2026-12-03)
 

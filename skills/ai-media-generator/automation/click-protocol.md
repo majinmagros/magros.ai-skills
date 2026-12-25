@@ -44,18 +44,18 @@
 
 ### ref 使用 SOP
 
-**✅ 對：**
+**PASS: 對：**
 ```
 find "送出按鈕" → ref_42
 left_click ref_42        # 立刻點
 ```
 
-**❌ 錯：**
+**FAIL: 錯：**
 ```
 find "送出按鈕" → ref_42
 screenshot               # ← 這一步可能讓頁面 re-render，ref_42 失效
 zoom ...                 # ← 這一步也會
-left_click ref_42        # 💥 "Element may have been removed"
+left_click ref_42        #  "Element may have been removed"
 ```
 
 ### 原則
@@ -73,12 +73,12 @@ left_click ref_42        # 💥 "Element may have been removed"
 
 ### 定位精度提升
 
-**❌ 粗暴取中心：**
+**FAIL: 粗暴取中心：**
 ```
 看起來按鈕在 (190, 205) → click (190, 205)  # 可能打到邊緣或 padding
 ```
 
-**✅ 先 zoom 看清 hit area：**
+**PASS: 先 zoom 看清 hit area：**
 ```
 zoom region=[x0, y0, x1, y1]  # 把按鈕放大
 # zoomed image 顯示：按鈕視覺範圍 y 175-230，中心 y=203
@@ -156,8 +156,8 @@ click 後 **必做**：
 BAD:
   screenshot -> see button at y=428
   scroll down 10 ticks
-  click (290, 428)   # ❌ y 已經變了，打到別處
-  
+  click (290, 428)   # FAIL: y 已經變了，打到別處
+
 GOOD:
   scroll down 10 ticks
   screenshot           # 必須重照
@@ -354,7 +354,7 @@ screenshot      # 一次看結果
 
 ---
 
-## ⚡ Token + 時間最佳化 (2026-04-20 慘痛教訓)
+## Token + 時間最佳化 (2026-04-20 慘痛教訓)
 
 ### Meta 優先序（2026-04-21 補充：**比操作手速更重要**）
 
@@ -364,17 +364,17 @@ User 試了 4 次 Seedance 戰鬥生成才出來，抱怨「2:50 花 500 token�
 
 | 優先序 | 優化點 | 省多少時間 |
 |---|---|---|
-| 🥇 **1. Prompt 寫對一次** | 查 [../references/community-prompt-patterns.md](../references/community-prompt-patterns.md) 目標模型簽名 | 避開 1 次重做 = **10 分鐘** |
-| 🥈 **2. 單次提交極速化** | site-profile 座標 + 中間 0 screenshot | 5 min → 25 秒 = **4.5 分鐘** |
-| 🥉 **3. 等待不 polling** | `Bash run_in_background:true + sleep 400` | 省 poll 開銷 = **幾百 token** |
+|  **1. Prompt 寫對一次** | 查 [../references/community-prompt-patterns.md](../references/community-prompt-patterns.md) 目標模型簽名 | 避開 1 次重做 = **10 分鐘** |
+|  **2. 單次提交極速化** | site-profile 座標 + 中間 0 screenshot | 5 min → 25 秒 = **4.5 分鐘** |
+|  **3. 等待不 polling** | `Bash run_in_background:true + sleep 400` | 省 poll 開銷 = **幾百 token** |
 
 **順序反了的代價：** 這次 session 跑 4-5 次 Seedance 才成功 = 浪費 40+ 分鐘 + 數千 token。**寫對 prompt 一次能省 1 小時**。
 
 **下次操作前自檢：**
-1. ✅ 查過 community-prompt-patterns.md 對應模型章節？
-2. ✅ 避開該模型禁忌（導演名？多動詞？fast？chaotic wide？）
-3. ✅ 長度在甜蜜點？
-4. ✅ 只 3 個答 yes 都不夠，回去改。
+1. PASS: 查過 community-prompt-patterns.md 對應模型章節？
+2. PASS: 避開該模型禁忌（導演名？多動詞？fast？chaotic wide？）
+3. PASS: 長度在甜蜜點？
+4. PASS: 只 3 個答 yes 都不夠，回去改。
 
 ---
 
@@ -394,21 +394,21 @@ User 試了 4 次 Seedance 戰鬥生成才出來，抱怨「2:50 花 500 token�
 > **Chain workflow ≠ 連續單任務**。連續單任務每個都 verify；chain 第一個 verify 完，後面相同 UI 就 trust + go。
 
 **驗證頻率：**
-- ✅ Chain 第一個 task 後 1 張 screenshot (確認座標 / credits / 提交成功)
-- ✅ Paywall 出現時 screenshot (decision point)
-- ✅ Chain 全部跑完 1 張 screenshot (final verify)
-- ❌ 中間每 task 都 screenshot (浪費)
+- PASS: Chain 第一個 task 後 1 張 screenshot (確認座標 / credits / 提交成功)
+- PASS: Paywall 出現時 screenshot (decision point)
+- PASS: Chain 全部跑完 1 張 screenshot (final verify)
+- FAIL: 中間每 task 都 screenshot (浪費)
 
 **clear 欄位優先順序：**
 1. **垃圾桶 / Reset / Clear icon** (1 click) — 最快
 2. **form_input ref ""** (1 call) — 次快
 3. triple_click → type 新內容 (replace) — 中等
-4. ❌ triple_click → Ctrl+A → Delete → type — 最慢，**禁用**
+4. FAIL: triple_click → Ctrl+A → Delete → type — 最慢，**禁用**
 
 **TodoWrite 使用：**
-- ✅ 多階段非線性 (research → plan → impl → test) — 用
-- ✅ User 給 5+ 不同任務清單 — 用
-- ❌ 同一個 chain 跑 N 次 (做 5 首歌、5 張圖) — **不用**，跑完一次更新
+- PASS: 多階段非線性 (research → plan → impl → test) — 用
+- PASS: User 給 5+ 不同任務清單 — 用
+- FAIL: 同一個 chain 跑 N 次 (做 5 首歌、5 張圖) — **不用**，跑完一次更新
 
 ---
 

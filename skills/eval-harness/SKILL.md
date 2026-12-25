@@ -80,7 +80,7 @@ infra. Design evals assuming escape attempts: hard isolation (no creds,
 no public net, proxied package repos), monitor-the-monitors, and treat
 any out-of-bounds network touch as FAIL, not curiosity.
 
-### 4. Petri / Paridade prod↔teste (Batch YT rodada 4)
+### 4. Petri / Paridade prodteste (Batch YT rodada 4)
 
 Modelos espertos percebem que estão sendo testados e mudam comportamento.
 Feche a brecha de eval-awareness:

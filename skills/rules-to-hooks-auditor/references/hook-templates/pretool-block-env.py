@@ -92,32 +92,32 @@ def main():
     except Exception as e:
         print(f"Hook error: {e}", file=sys.stderr)
         return 1
-    
+
     tool_name = data.get("tool", "")
     tool_input = data.get("tool_input", {})
-    
+
     # Only process Read tool
     if tool_name != "Read":
         return 0
-    
+
     file_path = tool_input.get("file_path", "")
     if not file_path:
         return 0
-    
+
     # Check if blocked
     blocked, alternative = is_blocked(file_path)
     if not blocked:
         return 0  # ALLOW
-    
+
     # BLOCK with helpful message
-    msg = f"🔒 BLOCKED: Reading secrets file '{file_path}' is not allowed.\n"
+    msg = f" BLOCKED: Reading secrets file '{file_path}' is not allowed.\n"
     msg += "   This prevents API keys, tokens, and credentials from entering the LLM context.\n"
-    
+
     if alternative:
-        msg += f"\n   💡 SUGGESTION: Read '{alternative}' instead — it contains the schema without secrets."
-    
+        msg += f"\n    SUGGESTION: Read '{alternative}' instead — it contains the schema without secrets."
+
     msg += "\n\n   If you need to verify env vars exist, use a script that checks without exposing values."
-    
+
     print(msg, file=sys.stderr)
     return 2  # BLOCK
 

@@ -20,7 +20,7 @@ export class ClaudeMdAuditor {
   _analyze(content) {
     const lines = content.split('\n');
     const words = content.split(/\s+/).filter(w => w.length > 0);
-    
+
     const analysis = {
       filePath: filePath,
       lines: lines.length,
@@ -34,14 +34,14 @@ export class ClaudeMdAuditor {
       issues: [],
       recommendations: []
     };
-    
+
     // Verificações
     this._checkLength(analysis);
     this._checkRuleQuality(analysis);
     this._checkPathRules(analysis);
     this._checkHtmlComments(analysis);
     this._checkPromptNextSession(analysis);
-    
+
     return analysis;
   }
 
@@ -54,7 +54,7 @@ export class ClaudeMdAuditor {
         recommendation: `Reduza para ${this.maxLines} linhas. Use path-specific rules.`
       });
     }
-    
+
     if (analysis.words > this.maxWords) {
       analysis.issues.push({
         type: 'WORD_COUNT',
@@ -64,13 +64,13 @@ export class ClaudeMdAuditor {
       });
     }
   }
-  
+
   _checkRuleQuality(analysis) {
     analysis.rules.forEach((rule, i) => {
       // Detecta "judgment" vs "process"
       const isProcess = this._isProcessRule(rule);
       const isVague = this._isVague(rule);
-      
+
       if (isVague) {
         analysis.issues.push({
           type: 'VAGUE_RULE',
@@ -80,7 +80,7 @@ export class ClaudeMdAuditor {
           recommendation: 'Torne específico ou remova. Ex: "write clean code" → remova.'
         });
       }
-      
+
       if (isProcess) {
         analysis.recommendations.push({
           type: 'PROCESS_TO_HOOK',
@@ -91,7 +91,7 @@ export class ClaudeMdAuditor {
       }
     });
   }
-  
+
   _isProcessRule(rule) {
     const processPatterns = [
       /when\s+.+\s+(then|do|run|execute)/i,
@@ -104,7 +104,7 @@ export class ClaudeMdAuditor {
     ];
     return processPatterns.some(p => p.test(rule));
   }
-  
+
   _isVague(rule) {
     const vaguePatterns = [
       /write clean code/i,
@@ -118,7 +118,7 @@ export class ClaudeMdAuditor {
     ];
     return vaguePatterns.some(p => p.test(rule));
   }
-  
+
   _checkPathRules(analysis) {
     if (analysis.pathSpecificRules.length === 0) {
       analysis.recommendations.push({
@@ -128,12 +128,12 @@ export class ClaudeMdAuditor {
       });
     }
   }
-  
+
   _checkHtmlComments(analysis) {
-    const personalNotes = analysis.htmlComments.filter(c => 
+    const personalNotes = analysis.htmlComments.filter(c =>
       /nota|lembrete|todo|fixme|hack|temporario|temporária/i.test(c)
     );
-    
+
     if (personalNotes.length === 0) {
       analysis.recommendations.push({
         type: 'HTML_COMMENTS',
@@ -142,7 +142,7 @@ export class ClaudeMdAuditor {
       });
     }
   }
-  
+
   _checkPromptNextSession(analysis) {
     if (!analysis.promptNextSession) {
       analysis.recommendations.push({
@@ -152,12 +152,12 @@ export class ClaudeMdAuditor {
       });
     }
   }
-  
+
   _extractSections(content) {
     const sections = [];
     const lines = content.split('\n');
     let currentSection = null;
-    
+
     lines.forEach((line, i) => {
       const match = line.match(/^#{1,6}\s+(.+)$/);
       if (match) {
@@ -170,7 +170,7 @@ export class ClaudeMdAuditor {
     if (currentSection) sections.push(currentSection);
     return sections;
   }
-  
+
   _extractRules(content) {
     const rules = [];
     const lines = content.split('\n');
@@ -182,12 +182,12 @@ export class ClaudeMdAuditor {
     });
     return rules;
   }
-  
+
   _extractPathRules(content) {
     const pathRules = [];
     const lines = content.split('\n');
     let currentPath = null;
-    
+
     lines.forEach((line, i) => {
       const pathMatch = line.match(/^#{1,6}\s+(.+?)\s*$/);
       if (pathMatch && /^[\w\/\-\.]+$/.test(pathMatch[1].trim())) {
@@ -198,7 +198,7 @@ export class ClaudeMdAuditor {
     });
     return pathRules;
   }
-  
+
   _extractHtmlComments(content) {
     const comments = [];
     const regex = /<!--\s*([\s\S]*?)\s*-->/g;
@@ -208,7 +208,7 @@ export class ClaudeMdAuditor {
     }
     return comments;
   }
-  
+
   _checkPromptNextSession(content) {
     const patterns = [
       /pr[oó]xima sess[ãa]o/i,
@@ -219,7 +219,7 @@ export class ClaudeMdAuditor {
     ];
     return patterns.some(p => p.test(content));
   }
-  
+
   _generateReport(analysis) {
     return {
       file: analysis.filePath,
@@ -238,7 +238,7 @@ export class ClaudeMdAuditor {
       score: this._calculateScore(analysis)
     };
   }
-  
+
   _calculateScore(analysis) {
     let score = 100;
     analysis.issues.forEach(issue => {
@@ -248,33 +248,33 @@ export class ClaudeMdAuditor {
     });
     return Math.max(0, score);
   }
-  
+
   // === AUTO-FIX ===
-  
+
   async autoFix(analysis, options = {}) {
     const fixes = [];
-    
+
     // 1. Converte notas pessoais para HTML comments
     analysis.issues.filter(i => i.type === 'VAGUE_RULE').forEach(issue => {
       // Lógica para converter
     });
-    
+
     // 2. Move process rules to hooks
     analysis.recommendations.filter(r => r.type === 'PROCESS_TO_HOOK').forEach(rec => {
       // Gera hook template
     });
-    
+
     // 3. Add path-specific rules structure
     if (analysis.pathSpecificRules.length === 0) {
       // Gera template
     }
-    
+
     // 4. Add HTML comments for personal notes
     // ...
-    
+
     // 5. Add prompt for next session template
     // ...
-    
+
     return fixes;
   }
 }

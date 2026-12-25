@@ -140,7 +140,7 @@ open-design brand --input https://figma.com/file/... --output ./DESIGN.md
 
 ### Responsive Breakpoints
 - Mobile: < 640px
-- Tablet: 640px - 1024px  
+- Tablet: 640px - 1024px
 - Desktop: > 1024px
 ```
 

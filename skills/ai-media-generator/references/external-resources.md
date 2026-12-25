@@ -6,9 +6,9 @@
 
 ---
 
-## 🎬 影片模型 prompt repositories
+## 影片模型 prompt repositories
 
-### ⭐ Seedance 2.0 / 2.5
+### Seedance 2.0 / 2.5
 - **Repo：** [`YouMind-OpenLab/awesome-seedance-2-prompts`](https://github.com/YouMind-OpenLab/awesome-seedance-2-prompts)
 - **Stars：** 高（active）  **License：** CC BY 4.0
 - **內容：** 截至 2026-05-31 repository 顯示 3,552 prompts；數量代表覆蓋量，不等於獨立成功驗證
@@ -17,23 +17,23 @@
 - **強項 2：** prompt provenance、預覽、reference binding、one-take、hard cuts、video delta edit、UGC／對話／教學分類
 - **已整合：** [seedance.md](seedance.md) + [seedance-2-5-community-playbook.md](seedance-2-5-community-playbook.md) + [preset-packs.md S1-S10](../templates/preset-packs.md)
 
-### ⭐ Veo 3.1
+### Veo 3.1
 - **Repo：** [`liu-kaining/Awesome-Veo3-Prompts`](https://github.com/liu-kaining/Awesome-Veo3-Prompts)
-- **Stars：** 68⭐  **License：** MIT
+- **Stars：** 68  **License：** MIT
 - **內容：** 31 JSON-structured prompts（雙語 EN+中文 JSON）
 - **強項：** **JSON-structured prompt format**（8 keys：shot_name / camera / setting / subject / visual_style / composition / implied_elements / sound）
 - **已整合：** [community-prompt-patterns.md §Veo 3.1](community-prompt-patterns.md)
 
-### ⭐ Sora 2（導演 style library）
+### Sora 2（導演 style library）
 - **Repo：** [`xjpp22/awesome--sora-prompts`](https://github.com/xjpp22/awesome--sora-prompts)
-- **Stars：** 102⭐（最高 stars）  **License：** check
+- **Stars：** 102（最高 stars）  **License：** check
 - **內容：** 31 位世界級導演的 Visual + Editing Style Prompts + 12 strategy categories
 - **強項：** 導演風格速查（Wong Kar-wai / Villeneuve / Nolan / Miyazaki / Wes Anderson 等）
 - **已整合：** [director-style-library.md](director-style-library.md)（全部 31 位導演 + 中文索引 + 用法範例）
 
-### 🌐 跨平台（Veo / Sora / Runway / Pika / Kling）
+### 跨平台（Veo / Sora / Runway / Pika / Kling）
 - **Repo：** [`geekjourneyx/awesome-ai-video-prompts`](https://github.com/geekjourneyx/awesome-ai-video-prompts)
-- **Stars：** 53⭐  **License：** MIT
+- **Stars：** 53  **License：** MIT
 - **內容：** 跨平台 prompt engineering guide（含 cinematic glossary stub）
 - **狀態：** 大部分 docs/ 仍是 stub（待補），但 README 結構清晰，作為「全景圖」用
 - **未整合：** 因 stub 內容多，待 upstream 充實後再 pull
@@ -45,9 +45,9 @@
 
 ---
 
-## 🖼 圖片模型 prompt repositories
+## 圖片模型 prompt repositories
 
-### ⭐ Midjourney V7
+### Midjourney V7
 - **Repo：** [`Pixmind-io/awesome-midjourney-v7-example-prompts`](https://github.com/Pixmind-io/awesome-midjourney-v7-example-prompts)
 - **Stars：** 新（active）  **License：** CC0
 - **內容：** 63+ tested V7 prompts、雙語 EN+中文、10 大類（photography / cinematic / architecture / anime / 3D / concept art / nature / etc.）
@@ -56,33 +56,33 @@
 
 ### Midjourney V5（中文）
 - **Repo：** [`HebeDich/awesome-midjourney-prompts`](https://github.com/HebeDich/awesome-midjourney-prompts)
-- **Stars：** 32⭐  **License：** check
+- **Stars：** 32  **License：** check
 - **內容：** V5 中文提示詞助手（含視覺化 UI）
 - **狀態：** **V7 已是當前主力**，V5 留作 legacy reference
 
-### ⭐ Nano Banana Pro
+### Nano Banana Pro
 - **Repo 1：** [`Banana-Prompts/awesome-nano-banana-prompts`](https://github.com/Banana-Prompts/awesome-nano-banana-prompts)
-  - **Stars：** 51⭐  **內容：** 14 大類分類（Portrait / Landscape / Architecture / Sci-Fi / Cyberpunk / Fantasy / Animals / Still Life / Food / Fashion / Character / Abstract / Nature / Cityscape）
+  - **Stars：** 51  **內容：** 14 大類分類（Portrait / Landscape / Architecture / Sci-Fi / Cyberpunk / Fantasy / Animals / Still Life / Food / Fashion / Character / Abstract / Nature / Cityscape）
   - **強項：** 短句也能 work + style anchor 列表完整
 - **Repo 2：** [`GarvitOfficial/nanoBananaPrompts`](https://github.com/GarvitOfficial/nanoBananaPrompts)
-  - **Stars：** 45⭐  **內容：** Seed image + Generated image + Reference image triple comparison（57+ 條目）
+  - **Stars：** 45  **內容：** Seed image + Generated image + Reference image triple comparison（57+ 條目）
   - **強項：** **每 prompt 有對應 reference + seed + 生成結果**（visual debugging）
 - **已整合：** [community-prompt-patterns.md §Nano Banana Pro](community-prompt-patterns.md)
 
 ---
 
-## 🎵 音樂模型 prompt repositories
+## 音樂模型 prompt repositories
 
-### ⭐ Suno v5
+### Suno v5
 - **Repo：** [`naqashmunir21/awesome-suno-prompts`](https://github.com/naqashmunir21/awesome-suno-prompts)
-- **Stars：** 37⭐（active，1000+ entries）  **License：** CC0
+- **Stars：** 37（active，1000+ entries）  **License：** CC0
 - **內容：** 1000+ professional Suno prompts，按 genre 分類（Pop 200+ / Rock 150+ / Hip-Hop 120+ / Country 100+ / EDM 130+ / R&B 80+ / Indie 90+ / Jazz 60+）
 - **強項：** **BPM + Key 標準格式** + per-genre vocabulary
 - **已整合：** [community-prompt-patterns.md §Suno v5](community-prompt-patterns.md)
 
 ---
 
-## 📊 抓 prompts 的 SOP（每月例行）
+## 抓 prompts 的 SOP（每月例行）
 
 ```bash
 # 1. Clone / pull 主要 repos
@@ -113,7 +113,7 @@ git log --since="1 month ago" --oneline
 
 ---
 
-## 🔍 怎麼找新 repo
+## 怎麼找新 repo
 
 ```bash
 # 用 gh search 找新 awesome-*-prompts repo
@@ -130,7 +130,7 @@ gh search repos "awesome <model> prompts" --limit 5 \
 
 ---
 
-## 📋 待 explore 的 repos（下次蒐集）
+## 待 explore 的 repos（下次蒐集）
 
 - Kling 專屬 prompt repo（目前無高星，需 fork + grow）
 - Wan 2.6 prompt repo（中文社群可能有）
@@ -143,7 +143,7 @@ gh search repos "awesome <model> prompts" --limit 5 \
 
 ---
 
-## 🤝 致謝
+## 致謝
 
 本 skill v1.1.0+ 的內容大量受惠於上述 open-source 創作者。我們從這些 repo 萃取的內容遵循各 repo 的 license（CC0 / CC BY 4.0 / MIT），並在 inline 註明來源 + 作者 X handle。
 
@@ -168,11 +168,11 @@ gh search repos "awesome <model> prompts" --limit 5 \
 | 2026-05-10 | Seedance 2.0 Pro | 字節跳動 | **多鏡敘事 + 有機運動（髮/布/水）+ OiiOii 預設首選** | Seedance 1.5 / Veo 2 | 大多數影片任務、時尚美妝、生活敘事 |
 | 2026-07/08 | Seedance 2.5（provider-gated） | 字節跳動 / BytePlus | 官方 launch 頁已出現；社群展示長敘事、多參考與局部編輯，但公開 API 細節仍依入口 | Seedance 2.0 | UI 顯示實際 model ID、duration、references、resolution、edit controls 後才選；否則沿用 2.0 路由 |
 | 2026-05-18 | Oii Image 2 | OiiOii（代理 / 聚合層） | i2v 首幀鎖定 + 產品形狀 100% 保留 | GPT-Image2 / Nano Banana | **產品廣告必選路徑**：先生 hero → i2v 鎖形狀 |
-| 2026-06-01 | Oii X Imagine 🆕 | OiiOii | **概念圖轉完整短片** + 多模態參考整合 | Oii 多步 workflow | 一圖一鏡、概念藝術到影片 |
+| 2026-06-01 | Oii X Imagine  | OiiOii | **概念圖轉完整短片** + 多模態參考整合 | Oii 多步 workflow | 一圖一鏡、概念藝術到影片 |
 | 2026-06-08 | OiiOii 平台大改版 | OiiOii | UI 重設計 + Gemini Omni 原生集成 + Sora 2 清除 | 舊 OiiOii 工作區 | **登上 OiiOii 必更新**，見 oiioii.md 新介面 |
-| ❌ 2026-04-30 | Sora 2（停運） | OpenAI | 本曾為通用視頻旗艦（已下架） | **改用 Veo 3.1** | 勿選，已停運 |
-| ⚠️ 2026-Q3 | Vidu Q3 Voice Native | 生數 ShengShu | 原生多語對白（待驗證時點） | Vidu Q3 Mix | ⚠️ 未實測確認發布時間 |
-| ⚠️ 2026-Q3 | Seedance 3.0 Beta | 字節跳動 | 物理再升級（傳聞中） | Seedance 2.0 | ⚠️ 未實測確認發布時間 |
+| FAIL: 2026-04-30 | Sora 2（停運） | OpenAI | 本曾為通用視頻旗艦（已下架） | **改用 Veo 3.1** | 勿選，已停運 |
+| WARNING: 2026-Q3 | Vidu Q3 Voice Native | 生數 ShengShu | 原生多語對白（待驗證時點） | Vidu Q3 Mix | WARNING: 未實測確認發布時間 |
+| WARNING: 2026-Q3 | Seedance 3.0 Beta | 字節跳動 | 物理再升級（傳聞中） | Seedance 2.0 | WARNING: 未實測確認發布時間 |
 
 ---
 
@@ -181,16 +181,16 @@ gh search repos "awesome <model> prompts" --limit 5 \
 1. **何時選它** —— 快速決策：對照你的任務需求，找符合的行列。
 2. **替代對象** —— 手上是舊模型？用此欄找可升級的新版或競品。
 3. **定位/最強情境** —— 這個模型「最厲害的那一招」，別用它去做它的弱項。
-4. **⚠️ 未實測** —— 標記代表該數字來自官方聲明但尚未在 OiiOii 內驗證；落地實測後移除標籤。
-5. **❌ 停運標記** —— Sora 2 已於 2026-04 下架，不建議納入新流程。
+4. **WARNING: 未實測** —— 標記代表該數字來自官方聲明但尚未在 OiiOii 內驗證；落地實測後移除標籤。
+5. **FAIL: 停運標記** —— Sora 2 已於 2026-04 下架，不建議納入新流程。
 
 ---
 
 ## 版本分級速查
 
-- **🟢 穩定生產** ：OiiOii 已整合、OiiOii.md 有文檔、proven-prompts.md 有案例
+- ** 穩定生產** ：OiiOii 已整合、OiiOii.md 有文檔、proven-prompts.md 有案例
   - Seedance 2.0 Pro / Kling 3.0 / Wan 2.7 / Veo 3.1 / Vidu Q3 Mix / Hailuo 2.3 Pro
-- **🟡 新發布試用** ：OiiOii 已上線，實測中（multimodel-video-cheatsheet.md 有驗收記錄）
+- ** 新發布試用** ：OiiOii 已上線，實測中（multimodel-video-cheatsheet.md 有驗收記錄）
   - Oii X Imagine / Gemini Omni Flash / Seedream 5.0 / Ideogram 3
-- **🔴 停運 / 勿用**
+- ** 停運 / 勿用**
   - Sora 2（2026-04 停運）

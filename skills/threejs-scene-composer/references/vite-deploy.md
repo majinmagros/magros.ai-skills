@@ -195,11 +195,11 @@ jobs:
           clean: true
           # Exclude large dev files
           exclude: |
-            **/.git/**
-            **/.github/**
-            **/node_modules/**
-            **/*.map
-            **/README.md
+**/.git/**
+**/.github/**
+**/node_modules/**
+**/*.map
+**/README.md
 
       - name: Deploy to Hostinger via API (alternative)
         if: false

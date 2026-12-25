@@ -43,7 +43,7 @@ class TypeSafeClientMock {
 const client = new TypeSafeClientMock();
 
 async function exemploComFoto(caminhoFoto) {
-  console.log(`\n📷 Lendo foto: ${caminhoFoto}`);
+  console.log(`\n Lendo foto: ${caminhoFoto}`);
   console.log("   (no mundo real, aqui abrimos o arquivo com openAsBlob)");
 
   const foto = image(caminhoFoto); // vira referência "foto"
@@ -62,10 +62,10 @@ async function exemploComFoto(caminhoFoto) {
     }
   );
 
-  console.log("\n✅ Resposta recebida:");
+  console.log("\nPASS: Resposta recebida:");
   console.log("   Adequado para publicar?", answers.adequado.resposta);
   console.log("   Parece assustador?", answers.assustador.resposta);
-  console.log("\n   🔍 Meta (mock):", meta.observacao);
+  console.log("\n    Meta (mock):", meta.observacao);
 }
 
 // Rode isso para testar:

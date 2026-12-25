@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * export-artifact.ts — Export artifact to HTML/PPTX/PDF/MP4.
- * 
+ *
  * Uso: npx ts-node scripts/export-artifact.ts <projectName> [format]
  * Formatos: html, pptx, pdf, mp4, all
  */
@@ -23,7 +23,7 @@ async function main() {
   const projectDir = join(homedir(), 'cloud-designs', projectName);
 
   if (!existsSync(join(projectDir, 'artifact'))) {
-    console.error(`❌ Artifact não encontrado. Rode generate-artifact primeiro.`);
+    console.error(`FAIL: Artifact não encontrado. Rode generate-artifact primeiro.`);
     process.exit(1);
   }
 
@@ -40,7 +40,7 @@ async function main() {
     await exportFormat(fmt, artifactDir, exportsDir, projectName);
   }
 
-  console.log(`\n✅ Export concluído em: ${exportsDir}`);
+  console.log(`\nPASS: Export concluído em: ${exportsDir}`);
 }
 
 async function exportFormat(fmt: string, artifactDir: string, exportsDir: string, projectName: string) {
@@ -61,16 +61,16 @@ async function exportFormat(fmt: string, artifactDir: string, exportsDir: string
       await exportMp4(artifactDir, outDir, projectName);
       break;
     default:
-      console.log(`  ⚠ Formato desconhecido: ${fmt}`);
+      console.log(`  WARNING: Formato desconhecido: ${fmt}`);
   }
 }
 
 async function exportHtml(artifactDir: string, outDir: string) {
   mkdirSync(outDir, { recursive: true });
-  
+
   // Copiar artifact para export
   cpSync(artifactDir, outDir, { recursive: true });
-  
+
   // Criar package.json para dev server
   const packageJson = {
     name: "cloud-design-export",
@@ -84,9 +84,9 @@ async function exportHtml(artifactDir: string, outDir: string) {
       serve: "^14.2.0"
     }
   };
-  
+
   writeFileSync(join(outDir, 'package.json'), JSON.stringify(packageJson, null, 2), 'utf8');
-  
+
   // README
   const readme = `# ${outDir.split('/').pop()}
 
@@ -112,18 +112,18 @@ npx serve .
 - Vercel: \`vercel --prod\`
 - GitHub Pages: Push to \`gh-pages\` branch
 `;
-  
+
   writeFileSync(join(outDir, 'README.md'), readme, 'utf8');
-  console.log(`  ✅ HTML: ${outDir}`);
+  console.log(`  PASS: HTML: ${outDir}`);
 }
 
 async function exportPptx(artifactDir: string, outDir: string, projectName: string) {
   mkdirSync(outDir, { recursive: true });
-  
+
   // Check for pitch-deck.md
   const pitchDeckPath = join(artifactDir, '..', 'pitch-deck.md');
   let content = '';
-  
+
   if (existsSync(pitchDeckPath)) {
     content = readFileSync(pitchDeckPath, 'utf8');
   } else {
@@ -170,10 +170,10 @@ async function exportPptx(artifactDir: string, outDir: string, projectName: stri
 ## Slide 10: Contact
 `;
   }
-  
+
   const pptxPath = join(outDir, `${projectName}-pitch-deck.md`);
   writeFileSync(join(outDir, `${projectName}-pitch-deck.md`), content, 'utf8');
-  
+
   // Instructions for PPTX generation
   const instructions = `# PPTX Generation Instructions
 
@@ -198,14 +198,14 @@ pandoc ${projectName}-pitch-deck.md -o ${projectName}-pitch-deck.pptx
 - Fontes: Inter (heading), Inter (body)
 - Espaçamento: base 8px, scale 1.25
 `;
-  
+
   writeFileSync(join(outDir, 'PPTX_INSTRUCTIONS.md'), instructions, 'utf8');
-  console.log(`  ✅ PPTX: ${outDir} (source + instructions)`);
+  console.log(`  PASS: PPTX: ${outDir} (source + instructions)`);
 }
 
 async function exportPdf(artifactDir: string, outDir: string, projectName: string) {
   mkdirSync(outDir, { recursive: true });
-  
+
   const specMd = `# ${projectName} — Design Spec (PDF Export)
 
 ## Design System
@@ -213,7 +213,7 @@ Ver DESIGN.md completo no artifact.
 
 ## Tokens Summary
 - **Primary:** #0066CC
-- **Secondary:** #00D4AA  
+- **Secondary:** #00D4AA
 - **Surface:** #FFFFFF
 - **Text:** #1A1A2E
 - **Font:** Inter
@@ -242,11 +242,11 @@ Ver DESIGN.md completo no artifact.
 - Desktop: > 1024px
 
 ## Accessibility (WCAG 2.2 AA)
-- ✅ Color contrast 4.5:1
-- ✅ Focus indicators
-- ✅ Semantic HTML
-- ✅ Alt texts
-- ✅ Keyboard navigation
+- PASS: Color contrast 4.5:1
+- PASS: Focus indicators
+- PASS: Semantic HTML
+- PASS: Alt texts
+- PASS: Keyboard navigation
 
 ## Assets
 - Fonts: Inter (subset: latin)
@@ -265,7 +265,7 @@ Ver DESIGN.md completo no artifact.
 `;
 
   writeFileSync(join(outDir, `${projectName}-spec.md`), specMd, 'utf8');
-  
+
   const instructions = `# PDF Generation Instructions
 
 ## Option 1: Pandoc (Markdown → PDF)
@@ -303,12 +303,12 @@ const { chromium } = require('playwright');
 `;
 
   writeFileSync(join(outDir, 'PDF_INSTRUCTIONS.md'), instructions, 'utf8');
-  console.log(`  ✅ PDF: ${outDir} (source + instructions)`);
+  console.log(`  PASS: PDF: ${outDir} (source + instructions)`);
 }
 
 async function exportMp4(artifactDir: string, outDir: string, projectName: string) {
   mkdirSync(outDir, { recursive: true });
-  
+
   const script = `# ${projectName} — Walkthrough Script (MP4)
 
 ## Settings
@@ -323,7 +323,7 @@ async function exportMp4(artifactDir: string, outDir: string, projectName: strin
 | 0:00-0:05 | Title | Fade in: ${projectName} | Logo + tagline |
 | 0:05-0:15 | Hero | Scroll reveal | Headline + CTA |
 | 0:15-0:30 | Features | Hover/tap demo | 3 cards |
-| 0:30-0:45 | Mobile | Responsive toggle | Mobile ↔ Desktop |
+| 0:30-0:45 | Mobile | Responsive toggle | Mobile  Desktop |
 | 0:45-0:55 | Components | Button states | Hover, focus, disabled |
 | 0:55-1:00 | Design Tokens | Palette + typography | Visual |
 | 1:00-1:05 | Closing | CTA + contact | Fade out |
@@ -340,18 +340,18 @@ const { chromium } = require('playwright');
   const browser = await chromium.launch();
   const page = await browser.newPage();
   await page.setViewportSize({ width: 1920, height: 1080 });
-  
+
   // Record video
   const context = await browser.newContext({
     recordVideo: { dir: './videos', size: { width: 1920, height: 1080 } }
   });
   const page = await context.newPage();
-  
+
   // Navigate and interact per script
   await page.goto('file://${process.cwd()}/../artifact/index.html');
-  
+
   // ... implement script actions
-  
+
   await context.close();
   await browser.close();
 })();
@@ -376,7 +376,7 @@ npm run build
 `;
 
   writeFileSync(join(outDir, 'WALKTHROUGH_SCRIPT.md'), script, 'utf8');
-  console.log(`  ✅ MP4: ${outDir} (script + instructions)`);
+  console.log(`  PASS: MP4: ${outDir} (script + instructions)`);
 }
 
 main().catch(err => {

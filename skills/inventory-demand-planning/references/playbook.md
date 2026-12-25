@@ -112,7 +112,7 @@ WOS > 26 at current rate; last-13wk velocity < 50% of first-13wk; no promo in 8w
 5. **Regime change:** Tracking signal ±4 two periods → re-select model (reformulation, packaging, competitor moves fail old models silently).
 6. **Phantom inventory:** Service drops despite "adequate" on-hand → cycle count anything with impossible stockouts.
 7. **MOQ conflicts:** EOQ 150 vs MOQ 500 → consolidate vendor dollars, negotiate MOQ, or accept overage if cheaper than alternative.
-8. **Holiday shifts:** Easter Mar↔Apr breaks WoW comps → align to "weeks relative to holiday".
+8. **Holiday shifts:** Easter MarApr breaks WoW comps → align to "weeks relative to holiday".
 
 ## Communication Patterns
 

@@ -8,9 +8,9 @@ description: Detect design-to-code drift in CI on every PR with headless engine 
 ## Quando usar
 
 - Cada PR pode mudar UI sem atualizar `design/`.
-- Precisa detectar divergência design ↔ código antes do merge.
+- Precisa detectar divergência design  código antes do merge.
 - Quer AI review do que mudou visualmente vs. prod, não só diff de código.
-- Distinto de `sast-gate-pr` (segurança/código) e `funil-cro-watch` (runtime/conversão). Este é drift ESTÁTICO design↔código em CI.
+- Distinto de `sast-gate-pr` (segurança/código) e `funil-cro-watch` (runtime/conversão). Este é drift ESTÁTICO designcódigo em CI.
 
 ## Passos
 

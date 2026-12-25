@@ -115,7 +115,7 @@ O site também tem **Pacotes curados** — combos de 5 skills para um objetivo s
 | `attention-architecture` | Supervisão N→1 durante-run: envelope de evidência, inbox de exceções, batching, escalation path, métrica N:1. | agentic-patterns |
 | `mcp-local-bridge` | Ponte MCP local via STDIO: checklist de conexão, matriz de paths Win/WSL/Mac, extensão sem selo, read-skill-first. | framework-language |
 | `design-in-repo` | Design versionado no repo (`.pen` JSON em `design/`, gitattributes binário, split lib/pages, nunca editar na mão). | framework-language |
-| `design-code-drift-ci` | CI de drift design↔código por PR: motor headless, relatório com evidência, AI review, gate vs warn. | framework-language |
+| `design-code-drift-ci` | CI de drift designcódigo por PR: motor headless, relatório com evidência, AI review, gate vs warn. | framework-language |
 | `meeting-brief-pre-read` | Brief before/during/after escaneável em 60s (who→why→action), choose-not-to-show, rubrica UX. | operator-workflows |
 | `proposta-comercial-auto` | Transcrição→proposta via tabela de preços (conformidade, gate humano obrigatório) + follow-up D+3/D+7/D+14. | business-content |
 | `repurpose-shorts-dm-funnel` | Long→shorts com funil keyword-DM: 1 keyword/corte, CTA em voz, gate de revisor, multi-conta. | media-generation |
@@ -141,7 +141,7 @@ O site também tem **Pacotes curados** — combos de 5 skills para um objetivo s
 |-------|-----------|--------------------|
 | `self-improvement-ladder` | Governança da escada B0–L5: banco de experiências, repair-procedures, gate estrutural≠efetivo, anti-benchmark-gaming. | agentic-patterns |
 
-Enrichments cirúrgicos da rodada: `agent-misbehavior-controls` (+legibilidade emergente, +bateria RL-stress, +janela CoT), `eval-harness` (+Petri/paridade prod↔teste), `fusion-harness` (+coordenador evoluído).
+Enrichments cirúrgicos da rodada: `agent-misbehavior-controls` (+legibilidade emergente, +bateria RL-stress, +janela CoT), `eval-harness` (+Petri/paridade prodteste), `fusion-harness` (+coordenador evoluído).
 
 ### Autorais — leva YouTube rodada 5 (2026-09-18, +3 vídeos + 5 enriches)
 
@@ -288,7 +288,7 @@ remover peso morto acumulado.
 
 **William Batista Gomes** — aka **magros Zapatero**
 
-SRE e Engenheiro de Software. Constrói bibliotecas de skills de IA, portfólios 3D interativos e produz DJ sets sob o alias **Björk von Hohenheim**. 
+SRE e Engenheiro de Software. Constrói bibliotecas de skills de IA, portfólios 3D interativos e produz DJ sets sob o alias **Björk von Hohenheim**.
 
 **Experiência:**
 - **Class Runner** na ESL (English as Second Language).

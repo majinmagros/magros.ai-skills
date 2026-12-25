@@ -320,13 +320,13 @@ documentary run-and-gun
 
 **案例：「雨夜、一個偵探在便利商店外抽菸等人」**
 
-### ❌ 弱 Prompt
+### FAIL: 弱 Prompt
 ```
 a detective smoking outside a convenience store at night, cinematic, 8k
 ```
 → AI 感重、一般。
 
-### ⚠️ 中等 Prompt
+### WARNING: 中等 Prompt
 ```
 A detective in a trench coat smoking a cigarette outside a convenience
 store at night, rain, neon signs, cinematic lighting, shallow depth of
@@ -334,7 +334,7 @@ field, moody atmosphere
 ```
 → OK 但沒特色。
 
-### ✅ 頂級 Prompt (用本檔的語彙庫)
+### PASS: 頂級 Prompt (用本檔的語彙庫)
 ```
 Medium close-up on a weary male detective in a damp trench coat smoking a
 cigarette outside a 24-hour convenience store at 3 AM. Shot by Roger Deakins,

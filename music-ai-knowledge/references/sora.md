@@ -4,7 +4,7 @@
 
 ---
 
-## ⚠️ 平台狀態警告（2026-06，最高優先）
+## WARNING: 平台狀態警告（2026-06，最高優先）
 
 **OpenAI 已宣布全面停運 Sora。先看這段再決定要不要用。**
 
@@ -16,10 +16,10 @@
 | 資料刪除 | 上述日期後 | 帳號與生成影片**永久刪除，無保證救援窗** |
 
 **對本 skill 的意涵：**
-- ❌ **官方 `sora.com` Web / App 自 2026-04-26 起無法操作** → site-profile 自動化流程已失效，不要嘗試導航/登入。
-- ⚠️ **唯一殘存路徑**：第三方代理（fal.ai / Replicate / Azure AI Foundry / 各家 reseller API）在 **API sunset (2026-09-24) 前**仍可能跑 `sora-2` / `sora-2-pro`。要用 Sora **只剩這條**，且時效有限。
-- ✅ **本檔的 prompt 工程仍有價值**：Sora 的「分鏡卡」思維、shot list、物理擬真語彙是**通用技能**，可平移到 Veo / Kling / Seedance，也適用上述代理 API。
-- 👉 **新專案的預設建議**：改用本 skill 其他現役模型（Veo 3.1 / Kling 2.6 / Seedance）。把 Sora 當「歷史最佳實踐參考」+「代理 API 限時可用」看待。
+- FAIL: **官方 `sora.com` Web / App 自 2026-04-26 起無法操作** → site-profile 自動化流程已失效，不要嘗試導航/登入。
+- WARNING: **唯一殘存路徑**：第三方代理（fal.ai / Replicate / Azure AI Foundry / 各家 reseller API）在 **API sunset (2026-09-24) 前**仍可能跑 `sora-2` / `sora-2-pro`。要用 Sora **只剩這條**，且時效有限。
+- PASS: **本檔的 prompt 工程仍有價值**：Sora 的「分鏡卡」思維、shot list、物理擬真語彙是**通用技能**，可平移到 Veo / Kling / Seedance，也適用上述代理 API。
+- **新專案的預設建議**：改用本 skill 其他現役模型（Veo 3.1 / Kling 2.6 / Seedance）。把 Sora 當「歷史最佳實踐參考」+「代理 API 限時可用」看待。
 
 > 後續章節保留完整 Sora 2 能力與技巧，供 (a) 代理 API 限時使用 (b) prompt craft 平移其他模型。涉及官方 App 專屬功能（feed / leaderboard / cameo 建立 UI）已隨 App 關閉失效，會標註。
 
@@ -33,10 +33,10 @@
 | 解析度 | 720p (1280×720 / 720×1280) | 720p / 1024p / **1080p (1920×1080)** |
 | 時長（Web/App） | 4 / 8 / 12s | 4 / 8 / 12s（UI 端） |
 | 時長（API） | 4 / 8 / 12s | 10 / 15 / **25s**（25s **不支援** 1080p，會降階）(待驗證 UI 是否同步到 25s) |
-| 原生音訊 | ✅ 對白 + SFX + ambient + 配樂 | ✅ 同左，品質更穩 |
-| T2V / I2V | ✅ 文生 + 圖生（首幀鎖定） | ✅ 同左 |
+| 原生音訊 | PASS: 對白 + SFX + ambient + 配樂 | PASS: 同左，品質更穩 |
+| T2V / I2V | PASS: 文生 + 圖生（首幀鎖定） | PASS: 同左 |
 | 物理擬真 | 強（Sora 2 主打賣點） | 最強，動作/材質更穩 |
-| Cameo / Remix / Storyboard | ✅ | ✅ |
+| Cameo / Remix / Storyboard | PASS: | PASS: |
 | 浮水印 | 強制可見浮水印 + C2PA metadata | **可移除可見浮水印**（Pro 專屬，C2PA 仍保留） |
 | 月配額 | 有限（**日 rolling cap ~30 credits** 後限速）| 高/近無限，但仍有日節流 |
 
@@ -110,10 +110,10 @@ film grain. SFX: light rain on wood, distant seagulls.
 
 Sora 2 賣點是 world-physics（重量、慣性、流體、布料、彈跳）。**要讓它發揮，動作要寫成有物理後果的**，而不是抽象形容。
 
-- ✅ `the basketball hits the rim, bounces twice, and rolls off the backboard`（有碰撞、衰減）
-- ✅ `she sets the glass down too hard; coffee sloshes over the rim`（液體慣性）
-- ✅ `the cape catches the wind and snaps taut behind him`（布料受力）
-- ❌ `cool dynamic action`（無物理可模擬 → 模型亂猜）
+- PASS: `the basketball hits the rim, bounces twice, and rolls off the backboard`（有碰撞、衰減）
+- PASS: `she sets the glass down too hard; coffee sloshes over the rim`（液體慣性）
+- PASS: `the cape catches the wind and snaps taut behind him`（布料受力）
+- FAIL: `cool dynamic action`（無物理可模擬 → 模型亂猜）
 
 **但避開已知脆弱物理**（見失敗章）：精細手指互動（拉拉鍊、扣鈕扣）、咬痕等「因果型」細節、鏡面反射、極快 whip-pan。
 
@@ -178,9 +178,9 @@ Remix = 對滿意結果**微調一個變數**，其餘不動。官方原則「�
 
 ## 進階功能地圖（用途 + 何時用 + 現狀）
 
-> ⚠️ 標 🔴 = 官方 App/Web 專屬，2026-04-26 後已隨平台關閉失效；標 🟡 = 在代理 API/SDK 上可能仍可用至 2026-09-24。
+> WARNING: 標  = 官方 App/Web 專屬，2026-04-26 後已隨平台關閉失效；標  = 在代理 API/SDK 上可能仍可用至 2026-09-24。
 
-### 1. Cameo — 客串（殺手級功能）🟡🔴
+### 1. Cameo — 客串（殺手級功能）
 
 把「特定身分」鎖進任何場景，跨鏡保持一致。**Sora 最大差異化**。分兩種：
 
@@ -191,22 +191,22 @@ Remix = 對滿意結果**微調一個變數**，其餘不動。官方原則「�
 
 - **何時用**：同一角色/吉祥物/寵物要出現在多支影片、做品牌人物、系列短劇。建一次永久重用 → 省掉每支重描長相。
 - **真人 ≠ Character Cameo**：描繪真人只能走 Personal Cameo 同意流程，不能用 Character Cameo 繞過。
-- 🔴 **建立 UI 已隨 App 關閉**；既有 cameo 能否在代理 API 引用 **待驗證**。
+- **建立 UI 已隨 App 關閉**；既有 cameo 能否在代理 API 引用 **待驗證**。
 
-### 2. Remix — 改寫變奏 🟡
+### 2. Remix — 改寫變奏
 
 已有滿意結果，改**一個**變數，其餘不變。用途見上節 F。**最常用、最安全的迭代工具**。
 
-### 3. Storyboard — 分鏡編排 🟡🔴
+### 3. Storyboard — 分鏡編排
 
 逐格（scene card）精確指定每段的輸入：可從一句概念自動生草稿，再逐格編輯運鏡/角色/光線。
 - **每格寫法 = 短**：只描述**那一格的變化**，不要每格寫完整 prompt（會互相打架）。
 - 每格可帶自己的 audio（dialogue / SFX / ambient / music）。
 - **何時用**：多鏡敘事、要精準控制節奏與連續性、要跨鏡沿用 cameo 角色。
 - 實測回報：跨 3 鏡能保住同一髮型/服裝/可辨識的同一張臉。
-- 🔴 互動式 storyboard 介面屬 App 功能。
+- 互動式 storyboard 介面屬 App 功能。
 
-### 4. Blend — 融合兩影片 🟡
+### 4. Blend — 融合兩影片
 
 把兩段素材合成，prompt 講清楚兩邊各提供什麼：
 ```
@@ -214,25 +214,25 @@ Blend A with B. A is the location and lighting. B is the subject and motion.
 ```
 - **何時用**：A 場景/氛圍 + B 主體/表演，要合成一鏡。
 
-### 5. Stitch / Re-cut — 拼接 / 重剪 🟡🔴
+### 5. Stitch / Re-cut — 拼接 / 重剪
 
 - **Stitch**：把多段 clip 串接成更長連續影片。
 - **Re-cut**：重排既有片段順序，或切出特定段落 loop。
 - **何時用**：超過單次時長上限、要組長片、要調剪輯節奏。
 
-### 6. Loop — 無縫循環 🟡🔴
+### 6. Loop — 無縫循環
 
 自動把片段變首尾無縫的 loopable。**何時用**：背景動畫、社群貼文循環、ambient 視覺。
 
-### 7. Style Presets 🟡🔴
+### 7. Style Presets
 
 官方風格預設（animation / realistic / cinematic / retro / anime…），Pro 有更多。快速定調，不必每次手寫風格 token。
 
-### 8. Social / Feed / Leaderboard（Sora App）🔴
+### 8. Social / Feed / Leaderboard（Sora App）
 
 類 TikTok 演算法 feed、follow 好友、remix 別人作品（需授權）、**leaderboard**（最多 remix 的 clip、最多人用的 cameo）。**已隨 App 關閉，純歷史記錄。**
 
-### 9. Image-to-Video（首幀鎖定）🟡
+### 9. Image-to-Video（首幀鎖定）
 
 上傳參考圖（jpeg/png/webp），鎖定角色設計/服裝/場景陳設/美學當**首幀錨點**，文字 prompt 定義「接下來發生什麼」。**圖的解析度需對齊目標影片解析度**。
 

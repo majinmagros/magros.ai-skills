@@ -2,7 +2,7 @@
 
 **用途：** 任何生成任務先來這裡「選對模型」。每個模型一張卡：**廠商 / 最強情境 / 招牌 prompt 技巧 / 何時選**。2026-06 WebSearch 多源研究，平台特定數字標 (待驗證)，落 SOP 前須在站內實測。
 
-> ⚠️ **OiiOii 是第三方聚合器**：站內 STAR/盒飯 消耗、時長上限可能 ≠ 各家原生 API 數字。下面的「最強情境/技巧」可直接用，但「價格/時長」以 OiiOii UI 實測為準（呼應 `feedback_verify_before_documenting`）。
+> WARNING: **OiiOii 是第三方聚合器**：站內 STAR/盒飯 消耗、時長上限可能 ≠ 各家原生 API 數字。下面的「最強情境/技巧」可直接用，但「價格/時長」以 OiiOii UI 實測為準（呼應 `feedback_verify_before_documenting`）。
 
 ---
 
@@ -11,7 +11,7 @@
 ```
 影片？
 ├─ 產品/品牌廣告，要鎖形狀 → 先生 hero 圖 → i2v（Seedance 2.0 pro / Kling Start Frame）
-├─ 多鏡頭敘事 + 有機運動（髮/布/水）+ 性價比 → ⭐ Seedance 2.0 pro（OiiOii 預設首選）
+├─ 多鏡頭敘事 + 有機運動（髮/布/水）+ 性價比 →  Seedance 2.0 pro（OiiOii 預設首選）
 ├─ 角色情緒戲 / 微表情 / 動作打鬥 → Hailuo 2.3 Pro
 ├─ 動漫 / 二次元 / 多角色一致 → Vidu Q3（@tag 多參）
 ├─ 複雜多主體場景 / 要畫面內文字招牌 / 首尾幀精控 → Wan 2.7
@@ -19,7 +19,7 @@
 ├─ 要對話式反覆改 + 餵語音/圖/影生影片 → Gemini Omni（Flow PRO）
 ├─ 要最高 4K 畫質 + 原生對白 + 長片 → Veo 3.1（Flow）
 └─ 最強局部運動控制（產品不動只動水花）→ Kling Motion Brush
-　 ❌ Sora 2 已停運（2026-04），勿選
+　 FAIL: Sora 2 已停運（2026-04），勿選
 
 圖片？
 ├─ 要圖內精準文字（海報/包裝/logo）→ Ideogram 3 / Nano Banana Pro / GPT-4o
@@ -32,9 +32,9 @@
 
 ---
 
-## 🎬 影片模型卡
+## 影片模型卡
 
-### ⭐ Seedance 2.0（字節跳動）— OiiOii 影片旗艦，預設首選
+### Seedance 2.0（字節跳動）— OiiOii 影片旗艦，預設首選
 - **最強：** 多鏡頭敘事 + 有機運動（髮絲/布料/水波最自然）+ 時尚美妝/生活氛圍 + 性價比。Artificial Analysis Elo ~1269 居首（勝 Veo 3/Sora 2/Runway Gen-4.5，2026-06）。
 - **招牌技巧：** `@AssetName` 資產標記 —— `@Image1` 鎖角色臉/產品形狀、`@Video1` 控運鏡走位、`@Audio1` 定配樂節拍。**明確分派每個 reference 的職責**，別只丟檔。
 - **心法：** 少即是多 —— 1 張強主體圖 + 1 段乾淨運鏡 clip + 1 條聚焦 prompt > 一堆鬆散資產。
@@ -65,11 +65,11 @@
 - **最強：** 多鏡頭敘事 + 原生 1080p + 對白/環境音/Foley 同生（單流 transformer，文圖影音 token 同序列）。曾居 Artificial Analysis Video Arena #1。支援 7 語言對白（含中/粵/日/韓）。
 - **何時選：** 要一次出好「敘事短片 + 完整音軌」。
 
-### Gemini Omni（Google）🆕 I/O 2026（2026-05-19）
+### Gemini Omni（Google） I/O 2026（2026-05-19）
 - **本質：** any-to-any 多模態影片模型，「**影片版 Nano Banana**」。單一架構融合 圖/音/影 生成，吃任意組合輸入。**Gemini Omni Flash 已上線**（Flow PRO / Gemini app / YouTube Shorts，發布期 10s 上限）。
 - **殺手鐧：** **對話式編輯** —— 每個編輯指令都在「之前所有步驟的脈絡」下理解（第 3 步改機位，模型記得第 1-2 步的角色/光線/場景）。物理感知。
 - **何時選：** 要**多輪迭代改**、餵語音/圖/影生影片、聊天式換背景/換物件/改鏡位。**直接解 OiiOii「加入對話≠i2v」的痛點 —— Omni 的 reference 鎖造型 + 對話改場景是原生功能。**
-- **⚠️ 同名地雷：** Gemini Omni（Google）≠ Kling 3.0 Omni（快手）。兩個不同公司同名。
+- **WARNING: 同名地雷：** Gemini Omni（Google）≠ Kling 3.0 Omni（快手）。兩個不同公司同名。
 
 ### Veo 3.1（Google）— 4K 畫質 + 原生音訊
 - **最強：** 最高 4K 電影級畫質、48kHz 同步對白、原生 9:16 直式、Scene Extension 串長片。
@@ -91,9 +91,9 @@
   - 過濾雷區：身體裸露詞/特定接觸詞 → 改「描述穿什麼」取代「描述沒穿什麼」
 - **最強：** 人物動作/對嘴/皮膚質感天花板、CP 值+迭代速度、角色一致性、**局部運動控制（產品不動只動背景/水花 = Motion Brush 不刷產品）**。
 - **弱項：** 複雜物理互動不及 Sora 2 真實感。
-- **⚠️ Kling i2v prompt 偏好 15-40 字（比 OiiOii 80-150 字短）—— 不同平台不互抄。**
+- **WARNING: Kling i2v prompt 偏好 15-40 字（比 OiiOii 80-150 字短）—— 不同平台不互抄。**
 
-### 🔴 Sora 2（OpenAI）— 已停運
+### Sora 2（OpenAI）— 已停運
 - app/web 2026-04-26 已關、API 2026-09-24 關。**勿選**。OiiOii dropdown 可能仍列（API 代理），但別用。要 bodycam 寫實 → Runway Gen-4.5；要敘事 → Veo/Seedance。
 
 ### Runway Gen-4.5
@@ -102,13 +102,13 @@
 
 ---
 
-## 🖼 圖片模型卡
+## 圖片模型卡
 
 ### Nano Banana Pro（Google，= OiiOii「Oii Nano Pro」）— 圖像旗艦
 - **最強：** 4K + **文字渲染冠軍** + 世界知識（grounding Google Search）+ 圖編輯。
 - **招牌技巧：** 拒絕「tag 湯」，用完整句像創意總監下指令（Subject/Composition/Action/Location/Style）；目標文字用**引號**包 + 指定字型（`"URBAN EXPLORER" in bold white sans-serif`）；可當升頻器（小圖 + `Upscale to 4K`）；80% 對了用對話改別重生。
 - **何時選：** 海報/廣告 KV、含正確文字的設計、產品渲染、要真實地理/光線。
-- **⚠️** OiiOii「Oii Nano Pro」≈ Nano Banana Pro 為平台內品牌名，底層實際版本須站內實測（待驗證）。
+- **WARNING:** OiiOii「Oii Nano Pro」≈ Nano Banana Pro 為平台內品牌名，底層實際版本須站內實測（待驗證）。
 
 ### Seedream 5.0（字節跳動）
 - **最強：** 亞洲人美學 + 中文理解 + CoT 視覺推理 + 內建 web search + ≤14 張多圖參考 + 4K。
@@ -119,7 +119,7 @@
 - **何時選：** logo/海報/包裝要精準文字。
 
 ### Midjourney V8.1 / niji 7
-- **最強：** 美學天花板、moodboards、`--sref`（畫風）。⚠️ `--oref` Omni Reference 是 **V7-only**，V8 改用 `--sref`。
+- **最強：** 美學天花板、moodboards、`--sref`（畫風）。WARNING: `--oref` Omni Reference 是 **V7-only**，V8 改用 `--sref`。
 - **niji 7：** 動漫美學最佳。
 - **何時選：** 要最美的藝術感成圖、風格化。
 
@@ -139,7 +139,7 @@
 
 ---
 
-## 🧩 命名混淆對照（背起來免出糗）
+## 命名混淆對照（背起來免出糗）
 
 | 名字 | 真身 | 廠商 |
 |---|---|---|

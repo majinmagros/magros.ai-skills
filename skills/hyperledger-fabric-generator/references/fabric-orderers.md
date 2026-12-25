@@ -26,7 +26,7 @@ services:
       - ORDERER_GENERAL_GENESISFILE=/etc/hyperledger/fabric/channel-artifacts/genesis.block
       - ORDERER_GENERAL_LOCALMSPID=OrdererMSP
       - ORDERER_GENERAL_LOCALMSPDIR=/etc/hyperledger/fabric/msp
-      
+
       # TLS
       - ORDERER_GENERAL_TLS_ENABLED=true
       - ORDERER_GENERAL_TLS_PRIVATEKEY=/etc/hyperledger/fabric/tls/server.key
@@ -36,23 +36,23 @@ services:
       - ORDERER_GENERAL_TLS_CLIENTCERTIFICATE=/etc/hyperledger/fabric/tls/server.crt
       - ORDERER_GENERAL_TLS_CLIENTKEY_FILE=/etc/hyperledger/fabric/tls/server.key
       - ORDERER_GENERAL_TLS_CLIENTROOTCAS_FILES=[/etc/hyperledger/fabric/tls/ca.crt]
-      
+
       # Cluster (Raft)
       - ORDERER_GENERAL_CLUSTER_CLIENTCERTIFICATE=/etc/hyperledger/fabric/tls/server.crt
       - ORDERER_GENERAL_CLUSTER_CLIENTPRIVATEKEY=/etc/hyperledger/fabric/tls/server.key
       - ORDERER_GENERAL_CLUSTER_LISTENADDRESS=0.0.0.0
       - ORDERER_GENERAL_CLUSTER_LISTENPORT=7050
-      
+
       # Consensus
       - ORDERER_CONSENSUS_TYPE=etcdraft
-      
+
       # File Ledger
       - ORDERER_FILELEDGER_LOCATION=/var/hyperledger/production/orderer
-      
+
       # Logging
       - ORDERER_LOGGING_LEVEL=INFO
       - ORDERER_LOGGING_FORMAT=json
-      
+
     volumes:
       - ./crypto-config/ordererOrganizations/example.com/orderers/orderer.example.com:/etc/hyperledger/fabric
       - ./channel-artifacts:/etc/hyperledger/configtx

@@ -41,12 +41,12 @@ Padrões para **GLM (Z.ai)** como coding orçamentário: **browser automation**,
 
 | Claim | Status | Fonte |
 |---|---|---|
-| Coding plan $18/mo ($80/$168 tiers maiores) | ✅ | https://z.ai/pricing |
-| Trial quota para novos usuários | ✅ | Z.ai website |
-| Browser automation: interact + check work | ✅ | Video + Z.ai features |
-| C coding strength | ✅ | Video + benchmarks |
-| Longer task persistence | ✅ | Video |
-| ~10 idiomas | ✅ | Z.ai docs |
+| Coding plan $18/mo ($80/$168 tiers maiores) | PASS: | https://z.ai/pricing |
+| Trial quota para novos usuários | PASS: | Z.ai website |
+| Browser automation: interact + check work | PASS: | Video + Z.ai features |
+| C coding strength | PASS: | Video + benchmarks |
+| Longer task persistence | PASS: | Video |
+| ~10 idiomas | PASS: | Z.ai docs |
 
 ---
 

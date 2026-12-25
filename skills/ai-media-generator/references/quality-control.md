@@ -40,15 +40,15 @@
 
 ### 修法（prompt 側）
 1. **主體描述放最前 + 給足細節錨點**：材質、輪廓、剛性。
-   - ❌ `a perfume bottle rotating`
-   - ✅ `a rigid glass perfume bottle with a fixed metallic cap, solid unchanging form, the bottle maintains exact shape and proportions throughout`
+   - FAIL: `a perfume bottle rotating`
+   - PASS: `a rigid glass perfume bottle with a fixed metallic cap, solid unchanging form, the bottle maintains exact shape and proportions throughout`
 2. **明寫「形狀不變」指令**（多數新模型吃）：
    - `the product maintains consistent shape, label, and proportions across all frames`
    - `rigid object, no deformation, no morphing, structural integrity preserved`
 3. **限制運鏡幅度**：產品鏡頭用 `slow`、`subtle`、`gentle`，避免 `fast orbit 360`。一次最多 180° 環繞。
 4. **i2v 優於 t2v 做產品**：先用 Seedream 5.0 / Nano Pro / MJ 定死產品 hero 圖 → i2v 只動畫化。**這是產品廣告最可靠路徑**，但要校準期待 ↓。
 
-> **⚠️ 實測校準（2026-06-05 OiiOii Seedance i2v）：i2v 鎖形狀 ≠ 完美凍結。**
+> **WARNING: 實測校準（2026-06-05 OiiOii Seedance i2v）：i2v 鎖形狀 ≠ 完美凍結。**
 > 用 Seedream 5.0 hero（精華液瓶）→ Seedance 2.0 pro i2v 實測：**構圖 / 材質 / 打光 / 配色 / 主體類型忠實沿用**，但**瓶身比例仍中度漂移**（影片版較寬、液位變、自己長出水珠）。
 > 結論：i2v 把「這是什麼 + 什麼質感」鎖得很好，但「精確輪廓比例」在 Seedance 仍有重繪空間。
 > **要更嚴格的形狀凍結：** (a) hero 圖背景極簡乾淨（少干擾）；(b) i2v prompt 明寫 `產品 rigid 形狀不變`；(c) 改用 **Kling 3.0 Start Frame**（首幀鎖定比 Seedance i2v 更硬）+ Motion Brush 只刷背景/光，產品本體不刷 = 幾乎不動；(d) 運鏡越小（subtle dolly > 大 orbit）漂移越少。
@@ -127,7 +127,7 @@ Runway Gen-4.5、Veo 3.1 物理理解最強。複雜流體/碰撞優先用這兩
 
 ### 鐵律
 - **影片模型幾乎都不會渲染清晰文字**。Seedance/Kling/Runway 的文字 = 鬼畫符。
-- **⚠️ 例外（2026-06-08 實測）：Google Gemini Omni Flash（Flow）能渲染短英數品牌名**。引號標注 + 指定載體（招牌/燈籠）成功出「Hao0321」清楚可讀。適用 ~7 字內短店名；長句仍不可靠。Veo 3.1 同級亦較強。其他影片模型仍守鐵律。
+- **WARNING: 例外（2026-06-08 實測）：Google Gemini Omni Flash（Flow）能渲染短英數品牌名**。引號標注 + 指定載體（招牌/燈籠）成功出「Hao0321」清楚可讀。適用 ~7 字內短店名；長句仍不可靠。Veo 3.1 同級亦較強。其他影片模型仍守鐵律。
 - **要精準文字 → 圖像階段先做好**：Ideogram 3.0（文字王）/ Seedream（中英）/ MJ V8.1（改善但仍弱）。
 - **影片 prompt 明寫 `no text, no logo, no captions`** 反而乾淨 —— 讓後製加字。
 
@@ -222,11 +222,11 @@ distorted product shape
 
 | 平台 | 物理 | 時間穩定 | 主體一致 | 產品廣告適性 |
 |---|---|---|---|---|
-| Runway Gen-4.5 | ⭐ 頂級 | ⭐ | References 系統強 | ⭐ 首選複雜物理 |
-| Veo 3.1 | ⭐ | ⭐ | 中 | 強（+ 原生音訊） |
+| Runway Gen-4.5 |  頂級 |  | References 系統強 |  首選複雜物理 |
+| Veo 3.1 |  |  | 中 | 強（+ 原生音訊） |
 | Seedance 2.0 pro | 強 | 強 | 中（i2v 補） | 強（OiiOii 易操作） |
-| Kling 3.0 | 強 | 強 | Start Frame + Motion Brush 強 | ⭐ 局部運動控制最佳 |
-| Sora 2 | 強 | 強 | Cameo | 🔴 平台已停運，勿用 |
+| Kling 3.0 | 強 | 強 | Start Frame + Motion Brush 強 |  局部運動控制最佳 |
+| Sora 2 | 強 | 強 | Cameo |  平台已停運，勿用 |
 | Vidu Q3 | 中 | 中 | Multi-ref 強 | 中（動漫強） |
 
 **結論：複雜物理/流體 → Runway Gen-4.5 或 Veo 3.1；要精準局部運動（產品不動只動水花）→ Kling Motion Brush；要快速好操作 → OiiOii Seedance 2.0 pro + i2v 鎖形狀。**
@@ -250,23 +250,23 @@ distorted product shape
 ---
 
 ### (1) Gemini Omni 跨輪 reference 遺忘 — 每輪重新標錨
-**症狀：** 「Turn 1 設好產品形狀，Turn 2 改背景，結果產品走樣了」。  
-**根因：** Omni 對話記憶強（場景/光線/角色跨輪持續），但 **reference image 不含強約束的明文標籤** —— 模型只靠前文脈絡記住「那張圖是什麼」，第二輪改其他要素時「參考」權重下降。  
+**症狀：** 「Turn 1 設好產品形狀，Turn 2 改背景，結果產品走樣了」。
+**根因：** Omni 對話記憶強（場景/光線/角色跨輪持續），但 **reference image 不含強約束的明文標籤** —— 模型只靠前文脈絡記住「那張圖是什麼」，第二輪改其他要素時「參考」權重下降。
 **對症修法：** 每個編輯指令中都**重新點名 reference 的身份**。
-- ❌ `Turn 2: Make the background sunset instead. Keep everything else.`（遺忘產品鎖點）
-- ✅ `Turn 2: Keep the product reference in the exact same position and shape. Now change background to sunset. Same product, new environment.`
+- FAIL: `Turn 2: Make the background sunset instead. Keep everything else.`（遺忘產品鎖點）
+- PASS: `Turn 2: Keep the product reference in the exact same position and shape. Now change background to sunset. Same product, new environment.`
 
 **優化技巧：** 用 Omni 「上傳參考圖」時，UI 端先標注 `[Product Reference] [Scene Reference] [Lighting Reference]`（若支援），降低第 N 輪漂移。
 
 ---
 
 ### (2) Kling O1 / 3.0 首尾幀框架崩潰 — 鎖死關鍵特徵在兩端
-**症狀：** Start Frame 和 End Frame 乍看一致，實際生成中間幀時產品/角色「吃掉」首幀特徵或提前變成尾幀。  
-**根因：** O1 的首尾幀是「邊界條件」不是「絕對凍結」—— 模型學到「從 A 變到 B」的**變化趨勢**，但中間自由重詮釋主體特徵。特別是產品的輪廓、光反射、配色在幀間會有插值漂移。  
+**症狀：** Start Frame 和 End Frame 乍看一致，實際生成中間幀時產品/角色「吃掉」首幀特徵或提前變成尾幀。
+**根因：** O1 的首尾幀是「邊界條件」不是「絕對凍結」—— 模型學到「從 A 變到 B」的**變化趨勢**，但中間自由重詮釋主體特徵。特別是產品的輪廓、光反射、配色在幀間會有插值漂移。
 **對症修法：** 在 **prompt 中明寫「鎖死」的特徵**，且 Start / End 各驗一次獨立生成。
-- ❌ `Start Frame: [hero 圖], End Frame: [hero 圖], generate middle frame`（假設邊界會自動保持）
-- ✅ (A) 先分別生成 `Start Frame only → preview`、`End Frame only → preview`，驗證首尾幀特徵是否獨立穩定  
-  (B) 再寫 prompt：`A rigid bottle with fixed #C8A2FF [HEX color], unchanging logo on front. Transition from Start to End preserves: (1) bottle geometry, (2) logo legibility, (3) color tone. No morphing, no texture shift.`  
+- FAIL: `Start Frame: [hero 圖], End Frame: [hero 圖], generate middle frame`（假設邊界會自動保持）
+- PASS: (A) 先分別生成 `Start Frame only → preview`、`End Frame only → preview`，驗證首尾幀特徵是否獨立穩定
+  (B) 再寫 prompt：`A rigid bottle with fixed #C8A2FF [HEX color], unchanging logo on front. Transition from Start to End preserves: (1) bottle geometry, (2) logo legibility, (3) color tone. No morphing, no texture shift.`
   (C) 此時再跑完整 Start→End 生成。
 
 **Kling 獨招：** Motion Brush 「不刷產品」保形狀最硬 —— 即便有 Start/End Frame，Motion Brush 對靜止區域的約束力 > prompt 文字。
@@ -274,12 +274,12 @@ distorted product shape
 ---
 
 ### (3) Wan 2.7 Thinking Mode 長提示詞崩潰 —— 砍到要點或關閉 Thinking
-**症狀：** 啟用 Thinking Mode 想「理解透徹再生成」，但當 prompt >200 字時模型**卡在思考 → 最後生成品質反而下降**或超時。  
-**根因：** Thinking Mode 是 token-for-token 執行思考鏈（CoT），輸入越長、思考耗時越多。Wan 2.7 的推理預算有限，長 prompt 會導致**思考佔了大部分 budget，實際生成 budget 縮水**。  
+**症狀：** 啟用 Thinking Mode 想「理解透徹再生成」，但當 prompt >200 字時模型**卡在思考 → 最後生成品質反而下降**或超時。
+**根因：** Thinking Mode 是 token-for-token 執行思考鏈（CoT），輸入越長、思考耗時越多。Wan 2.7 的推理預算有限，長 prompt 會導致**思考佔了大部分 budget，實際生成 budget 縮水**。
 **對症修法：** 兩條路選一：
-- **(A) 砍 prompt 到「概念 + 視覺要點」格式** —— 改短句+bullet 列，不要長敘述。  
-  - ❌ `An intricately detailed luxury perfume bottle rotating slowly in a studio setup with soft side-lighting, background is pure black, the bottle has a gold filigree label catching rim light, water droplets suspend around it as if in mid-air freeze-frame…[長解釋]`  
-  - ✅ `Luxury perfume bottle. Rotation: slow 360°. Lighting: rim light, soft side. Background: pure black. Details: gold filigree label, suspended water droplets catching light.`
+- **(A) 砍 prompt 到「概念 + 視覺要點」格式** —— 改短句+bullet 列，不要長敘述。
+  - FAIL: `An intricately detailed luxury perfume bottle rotating slowly in a studio setup with soft side-lighting, background is pure black, the bottle has a gold filigree label catching rim light, water droplets suspend around it as if in mid-air freeze-frame…[長解釋]`
+  - PASS: `Luxury perfume bottle. Rotation: slow 360°. Lighting: rim light, soft side. Background: pure black. Details: gold filigree label, suspended water droplets catching light.`
 - **(B) 關閉 Thinking Mode**，改用**多次短迭代** —— 1 輪簡短 prompt → 檢視結果 → 2 輪細化（補光、特效等），累計效果 ≥ 一輪 Thinking。
 
 **實測校準（2026）：** Wan 2.7 Thinking 最優區間 = **50–150 字**（含結構化標記）；超 200 字建議關 Thinking 或拆兩次。
@@ -287,14 +287,14 @@ distorted product shape
 ---
 
 ### (4) 模型 duration-cap 衝突（多模型迭代時）— 切換前檢查時長上限
-**症狀：** 「Hailuo 5s 片做好了，改想用 Gemini Omni 4s 再調整，結果 prompt 複製過去卡著『超過時長上限』」或「Seedance 一路 10s，突然換 Kling 預設 5s 造成鏡頭半途截斷」。  
+**症狀：** 「Hailuo 5s 片做好了，改想用 Gemini Omni 4s 再調整，結果 prompt 複製過去卡著『超過時長上限』」或「Seedance 一路 10s，突然換 Kling 預設 5s 造成鏡頭半途截斷」。
 **根因：** 各模型有**硬性 duration 上限**（非 credit 多就能突破）：
 - Hailuo 2.3：Pro 限 **5s**、Std 可 **6–10s**（OiiOii 實測）
 - Gemini Omni（Flow PRO）：**4s**（測試期上限，未來可能鬆）
 - Kling 3.0：**3–15s**（但動作複雜度 vs 時長權衡）
 - Seedance 2.0：**10s 預設**，拉 slider 可 **12–15s**（超出自動調整品質）
 
-切換模型時，舊 prompt 裡的時長參數（如 `"duration": 10`）**不會自動降檔**。  
+切換模型時，舊 prompt 裡的時長參數（如 `"duration": 10`）**不會自動降檔**。
 **對症修法：** 模型切換 = 檢查清單：
 ```
 □ 讀新模型的 duration 上限（3–15s 區間差很大）
@@ -303,7 +303,7 @@ distorted product shape
 □ 運鏡說詞有「10 秒內完成 360° 旋轉」？改成「慢速旋轉」（別鎖秒數）
 ```
 
-**快速查表（2026 duration cap）：**  
+**快速查表（2026 duration cap）：**
 | 模型 | 上限 | OiiOii 預設 |
 |---|---|---|
 | Hailuo Pro | 5s | 5s |
@@ -316,13 +316,13 @@ distorted product shape
 ---
 
 ### (5) OiiOii Skill-庫 agent chain 燒 credit（1500cr / 一條廣告）— 改用手動 i2v 迭代
-**症狀：** 「用 OiiOii 的『完整廣告 Skill-庫 Agent』，跑一次產品廣告鏈要 ~1500 credits…為什麼這麼貴？改怎麼省？」  
-**根因：** Skill-庫 agent 是**自動 chain**（圖→影→調整→重生成），內部多輪呼叫各模型，每一輪都扣 credit。一支 15s 完整廣告鏈 = 圖生成 + 基礎 i2v + 多輪優化，累積 1200–1500 cr。  
+**症狀：** 「用 OiiOii 的『完整廣告 Skill-庫 Agent』，跑一次產品廣告鏈要 ~1500 credits…為什麼這麼貴？改怎麼省？」
+**根因：** Skill-庫 agent 是**自動 chain**（圖→影→調整→重生成），內部多輪呼叫各模型，每一輪都扣 credit。一支 15s 完整廣告鏈 = 圖生成 + 基礎 i2v + 多輪優化，累積 1200–1500 cr。
 **對症修法：** 改用**手動精簡流程** —— 只在需要時才迭代。
-- ❌ 什麼都丟給 agent 自動鏈，信賴系統會「調好」（實則在重複生成浪費）
-- ✅ **SOP：** (a) 自己生 hero 圖（Oii Image 2 或外部 tool，7 cr）  
-      (b) 一次 i2v 生成基礎版（24 cr，總 31 cr）  
-      (c) 看結果判斷「要改光 / 改運鏡 / 改產品形狀」，針對改一次（再 24 cr）  
+- FAIL: 什麼都丟給 agent 自動鏈，信賴系統會「調好」（實則在重複生成浪費）
+- PASS: **SOP：** (a) 自己生 hero 圖（Oii Image 2 或外部 tool，7 cr）
+      (b) 一次 i2v 生成基礎版（24 cr，總 31 cr）
+      (c) 看結果判斷「要改光 / 改運鏡 / 改產品形狀」，針對改一次（再 24 cr）
       (d) 最多 2–3 輪迭代 = 31 + 24×2 = **79 cr**（vs agent 1500 cr 便宜 19 倍）
 
 **進階省法：** 先用 Seedance **fast 檔**（便宜 30%）跑 3 輪草稿，定稿才用 **pro 檔**。
@@ -332,7 +332,7 @@ distorted product shape
 ## 連動修正（對症查閱）
 - **多輪記憶 & 對話式編輯** → `reference-locked-prompting.md`（待寫，暫列；目前沒有獨立 reference）
 - **首尾幀精控 & Motion Brush** → [camera-language.md](camera-language.md)
-- **OiiOii Skill-庫使用指南** → [oiioii.md](oiioii.md) § Skill-庫 Agent  
+- **OiiOii Skill-庫使用指南** → [oiioii.md](oiioii.md) § Skill-庫 Agent
 - **產品 i2v 鎖形狀完整流程** → [image-to-video-workflow.md](image-to-video-workflow.md)
 ```
 
@@ -340,13 +340,13 @@ distorted product shape
 
 ## ✓ 成品特點檢驗
 
-✅ **格式遵循：** 5 個 defect，各配「症狀 + 根因 + 對症修法」，符合 §1–7 結構  
-✅ **長度：** ~30–50 行（含表格/code block，計約 900 字）  
-✅ **技術深度：** 不是「換個詞就好」，是「系統性理解坑點 + 操作路徑」  
-✅ **避免未驗證：** 僅標 「⚠️ 2026 實測」涼引號特定數字（duration cap / credit cost），其餘為邏輯導出  
-✅ **無版權 IP：** 無品牌名、無示範性 IP  
-✅ **Traditional Chinese + 混英文：** 符合文檔風格（Thinking Mode / Motion Brush / Start Frame / Thinking 保原文）  
-✅ **§編號：** 作為新 §8，現有 §9–10 自動順延為 §9–11（調整者來做）  
+PASS: **格式遵循：** 5 個 defect，各配「症狀 + 根因 + 對症修法」，符合 §1–7 結構
+PASS: **長度：** ~30–50 行（含表格/code block，計約 900 字）
+PASS: **技術深度：** 不是「換個詞就好」，是「系統性理解坑點 + 操作路徑」
+PASS: **避免未驗證：** 僅標 「WARNING: 2026 實測」涼引號特定數字（duration cap / credit cost），其餘為邏輯導出
+PASS: **無版權 IP：** 無品牌名、無示範性 IP
+PASS: **Traditional Chinese + 混英文：** 符合文檔風格（Thinking Mode / Motion Brush / Start Frame / Thinking 保原文）
+PASS: **§編號：** 作為新 §8，現有 §9–10 自動順延為 §9–11（調整者來做）
 
 **Return value:** 下方 markdown 即為成品，可直接貼進 quality-control.md 現有 §8 位置（覆蓋原通用 negative 那節，後者改為 §9）。
 
@@ -359,38 +359,38 @@ distorted product shape
 ---
 
 ### (1) Gemini Omni 跨輪 reference 遺忘 — 每輪重新標錨
-**症狀：** 「Turn 1 設好產品形狀，Turn 2 改背景，結果產品走樣了」。  
-**根因：** Omni 對話記憶強（場景/光線/角色跨輪持續），但 **reference image 不含強約束的明文標籤** —— 模型只靠前文脈絡記住「那張圖是什麼」，第二輪改其他要素時「參考」權重下降。  
+**症狀：** 「Turn 1 設好產品形狀，Turn 2 改背景，結果產品走樣了」。
+**根因：** Omni 對話記憶強（場景/光線/角色跨輪持續），但 **reference image 不含強約束的明文標籤** —— 模型只靠前文脈絡記住「那張圖是什麼」，第二輪改其他要素時「參考」權重下降。
 **對症修法：** 每個編輯指令中都**重新點名 reference 的身份**。
-- ❌ `Turn 2: Make the background sunset instead. Keep everything else.`（遺忘產品鎖點）
-- ✅ `Turn 2: Keep the product reference in the exact same position and shape. Now change background to sunset. Same product, new environment.`
+- FAIL: `Turn 2: Make the background sunset instead. Keep everything else.`（遺忘產品鎖點）
+- PASS: `Turn 2: Keep the product reference in the exact same position and shape. Now change background to sunset. Same product, new environment.`
 
 ---
 
 ### (2) Kling O1/3.0 首尾幀框架崩潰 — 鎖死關鍵特徵在兩端
-**症狀：** Start Frame 和 End Frame 乍看一致，實際生成中間幀時產品/角色「吃掉」首幀特徵或提前變成尾幀。  
-**根因：** O1 的首尾幀是「邊界條件」不是「絕對凍結」—— 模型學到「從 A 變到 B」的變化趨勢，中間自由重詮釋主體特徵。產品的輪廓、光反射、配色會有幀間插值漂移。  
+**症狀：** Start Frame 和 End Frame 乍看一致，實際生成中間幀時產品/角色「吃掉」首幀特徵或提前變成尾幀。
+**根因：** O1 的首尾幀是「邊界條件」不是「絕對凍結」—— 模型學到「從 A 變到 B」的變化趨勢，中間自由重詮釋主體特徵。產品的輪廓、光反射、配色會有幀間插值漂移。
 **對症修法：** Start / End 各獨立驗證一次，prompt 明寫鎖點。(A) 先分別生成 `Start Frame only` / `End Frame only`，檢驗首尾特徵獨立穩定；(B) prompt 加 `rigid geometry, unchanging logo, preserved color tone, no morphing across frames`；(C) Kling Motion Brush 「不刷產品」保形狀最硬。
 
 ---
 
 ### (3) Wan 2.7 Thinking Mode 長提示詞崩潰 — 砍到要點或關閉
-**症狀：** 啟用 Thinking Mode 想理解透徹再生成，但 prompt >200 字時反而品質下降或超時。  
-**根因：** Thinking Mode 執行完整推理鏈（CoT），長 prompt 導致思考耗盡預算，實際生成 budget 縮水。  
-**對症修法：** (A) 砍 prompt 到「概念+視覺子彈點」，改短句結構化列表；(B) 或關 Thinking Mode，改多次短迭代 1 輪簡短→檢視→2 輪細化。⚠️ 實測最優區間 50–150 字，超 200 字建議關 Thinking。
+**症狀：** 啟用 Thinking Mode 想理解透徹再生成，但 prompt >200 字時反而品質下降或超時。
+**根因：** Thinking Mode 執行完整推理鏈（CoT），長 prompt 導致思考耗盡預算，實際生成 budget 縮水。
+**對症修法：** (A) 砍 prompt 到「概念+視覺子彈點」，改短句結構化列表；(B) 或關 Thinking Mode，改多次短迭代 1 輪簡短→檢視→2 輪細化。WARNING: 實測最優區間 50–150 字，超 200 字建議關 Thinking。
 
 ---
 
 ### (4) 模型 duration-cap 衝突（多模型迭代）— 切換前檢查時長上限
-**症狀：** Hailuo 5s 片改用 Gemini Omni 4s 再調整，結果卡在「超過時長上限」；或 Seedance 10s 改 Kling 自動降 5s 截斷鏡頭。  
-**根因：** 各模型硬性 duration 上限（非 credit 多就能突破）：Hailuo Pro 限 5s、Gemini Omni Flash 4s、Kling 3–15s、Seedance 預設 10s。切換時舊 prompt 時長參數不自動降檔。  
+**症狀：** Hailuo 5s 片改用 Gemini Omni 4s 再調整，結果卡在「超過時長上限」；或 Seedance 10s 改 Kling 自動降 5s 截斷鏡頭。
+**根因：** 各模型硬性 duration 上限（非 credit 多就能突破）：Hailuo Pro 限 5s、Gemini Omni Flash 4s、Kling 3–15s、Seedance 預設 10s。切換時舊 prompt 時長參數不自動降檔。
 **對症修法：** 模型切換 = 檢查清單：(1) 讀新模型 duration 上限；(2) prompt 內時長註記改到新上限內；(3) OiiOii slider 歸位；(4) 運鏡詞避免鎖秒數。快查：Hailuo 5s / Omni 4s / Seedance 預設 10s / Kling 預設 5s（手動拉到上限）。
 
 ---
 
 ### (5) OiiOii Skill-庫 agent chain 燒 credit（~1500cr）— 改用手動 i2v 迭代
-**症狀：** 「完整廣告 Skill-庫 Agent 跑一次 1500 credits，怎麼這麼貴」。  
-**根因：** Agent chain 自動多輪呼叫各模型，單支 15s 廣告 = 圖+i2v+多輪優化累積 1200–1500 cr。  
+**症狀：** 「完整廣告 Skill-庫 Agent 跑一次 1500 credits，怎麼這麼貴」。
+**根因：** Agent chain 自動多輪呼叫各模型，單支 15s 廣告 = 圖+i2v+多輪優化累積 1200–1500 cr。
 **對症修法：** 改手動流程只在需要時迭代：(A) 自己生 hero 圖（7 cr image）；(B) 一次 i2v 基礎版（24 cr，共 31 cr）；(C) 針對改 1–2 次（再 24 cr 每輪）= 最多 79 cr（vs agent 1500 cr 便宜 19 倍）。進階：先用 Seedance fast 跑 3 輪草稿，定稿再 pro 檔。
 
 ---

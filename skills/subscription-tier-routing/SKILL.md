@@ -41,11 +41,11 @@ Roteamento que considera **weekly allowances por tier**, **cache hit rates**, **
 
 | Claim | Status | Fonte |
 |---|---|---|
-| Codex Pro 20X ~$4900 / Claude Max 20X ~$2013 API equiv/mês | ⚠️ Projetado (small sample) | Video + pricings oficiais |
-| Cache: 94% Astra, 79% Sonnet input cached | ✅ | Video measurement |
-| GLM $18: browser automation, C coding, trial quota | ✅ | Z.ai pricing |
-| Banked resets: promocional, refresh 5h+weekly | ✅ | OpenAI usage settings |
-| Fast mode: ~2x créditos, respostas mais rápidas | ✅ | OpenAI/Anthropic docs |
+| Codex Pro 20X ~$4900 / Claude Max 20X ~$2013 API equiv/mês | WARNING: Projetado (small sample) | Video + pricings oficiais |
+| Cache: 94% Astra, 79% Sonnet input cached | PASS: | Video measurement |
+| GLM $18: browser automation, C coding, trial quota | PASS: | Z.ai pricing |
+| Banked resets: promocional, refresh 5h+weekly | PASS: | OpenAI usage settings |
+| Fast mode: ~2x créditos, respostas mais rápidas | PASS: | OpenAI/Anthropic docs |
 | Ultrafast: 8x standard / 4x fast, ~300 tok/s, só plano $500 | Medicao do autor (validar) | Nate Herk `pY5_Ux_YJjo` (out/2026) |
 | Fable 5.1 esforço máximo = multi-agente caro; claim 2x rápido/metade tokens | Medicao do autor (validar) | Campelo `5tSGf1DYKe0` (Batch 16, #49) |
 
@@ -79,7 +79,7 @@ Banked reset promocional: usa antes do refresh; alerta se feature passa de 50% d
 
 - Opus 5.5 no mesmo allowance rende mais: ~40% economia real vs Opus 5
   (tabela + tokens + cache $0.20). Limites 5h Pro/Team/Enterprise subiram +
-  **limit reset sob demanda** (não espera a janela) — para pico à tarde vale
+**limit reset sob demanda** (não espera a janela) — para pico à tarde vale
   mais que benchmark. Fast mode (preview, extra usage on, +$/token) só quando
   cada reply trava entrega. Regra: medium-first no allowance; high/xhigh só
   com prova. Fontes: Maestros `XsRt-kwqtVA`, claude.dev 22/09.

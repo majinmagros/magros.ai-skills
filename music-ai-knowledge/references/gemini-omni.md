@@ -36,27 +36,27 @@
 ### 第一輪：基礎場景（完整單句敘事）
 
 ```
-Create a 6-second premium product video. Use the uploaded image as the main 
-product reference. Keep the product shape, material, color, label, and logo 
-placement consistent. Place the product in a clean studio environment with soft 
-lighting and subtle reflections. Use a slow camera push-in from the front. 
+Create a 6-second premium product video. Use the uploaded image as the main
+product reference. Keep the product shape, material, color, label, and logo
+placement consistent. Place the product in a clean studio environment with soft
+lighting and subtle reflections. Use a slow camera push-in from the front.
 Elegant, minimal, high-end.
 ```
 
 **拆解：**
-- 開頭明確要求（`Create...6 seconds`） ✅
-- 參考圖角色（`uploaded image as product reference`）✅
-- 約束條件（鎖 5 項不變：shape/material/color/label/logo）✅
-- 環境+光（棚拍+柔光）✅
-- 運鏡（單一：slow push-in from front）✅
-- 風格（elegant, minimal, high-end）✅
+- 開頭明確要求（`Create...6 seconds`） PASS:
+- 參考圖角色（`uploaded image as product reference`）PASS:
+- 約束條件（鎖 5 項不變：shape/material/color/label/logo）PASS:
+- 環境+光（棚拍+柔光）PASS:
+- 運鏡（單一：slow push-in from front）PASS:
+- 風格（elegant, minimal, high-end）PASS:
 
 **心法：** 一輪一次給完整現狀畫面，運鏡 / 光線 / 情緒都寫。別留下「模型猜」的空間。
 
 ### 第二輪：改光（上一輪全留，只改一變數）
 
 ```
-Now use warm golden hour lighting instead of studio. Keep everything else 
+Now use warm golden hour lighting instead of studio. Keep everything else
 identical — the product shape, angle, and camera push-in stay exactly the same.
 ```
 
@@ -69,15 +69,15 @@ identical — the product shape, angle, and camera push-in stay exactly the same
 ### 第三輪：背景替換（同上）
 
 ```
-Replace the studio background with a minimalist marble countertop with subtle 
+Replace the studio background with a minimalist marble countertop with subtle
 warm shadows. Keep the product untouched, the lighting, and the camera move.
 ```
 
 **實戰觀察（2026-06-05 Flow 實測）：**
-- ✅ 3 輪迭代後，產品形狀/配色/角度 100% 一致
-- ✅ 光線升級從「棚光→金色時光→逆光」無撕裂
-- ✅ 背景換了三次（棚拍→大理石→淡色牆面），產品沒漂移
-- ⚠️ 若超過 5 輪，模型開始遺忘最早的設定（上下文有限）
+- PASS: 3 輪迭代後，產品形狀/配色/角度 100% 一致
+- PASS: 光線升級從「棚光→金色時光→逆光」無撕裂
+- PASS: 背景換了三次（棚拍→大理石→淡色牆面），產品沒漂移
+- WARNING: 若超過 5 輪，模型開始遺忘最早的設定（上下文有限）
 
 ---
 
@@ -87,24 +87,24 @@ warm shadows. Keep the product untouched, the lighting, and the camera move.
 
 **Turn 1：基礎場景**
 ```
-Create a 5-second luxury skincare product video. Use the uploaded serum bottle 
-image as reference. Keep the bottle's shape, label, color consistent throughout. 
-Place the bottle on a wet marble surface under soft studio lighting with 
-specular highlights. Slow dolly push-in from the label to the bottle cap. 
+Create a 5-second luxury skincare product video. Use the uploaded serum bottle
+image as reference. Keep the bottle's shape, label, color consistent throughout.
+Place the bottle on a wet marble surface under soft studio lighting with
+specular highlights. Slow dolly push-in from the label to the bottle cap.
 Premium beauty commercial aesthetic. Do not add text. Do not change the product.
 ```
 
 **Turn 2：加水珠**
 ```
-Add three water droplets on the marble surface near the bottle base. They should 
-catch the light and refract. Keep the bottle, lighting, camera move, and 
+Add three water droplets on the marble surface near the bottle base. They should
+catch the light and refract. Keep the bottle, lighting, camera move, and
 background exactly the same. Make the water droplets subtle and photorealistic.
 ```
 
 **Turn 3：改光向**
 ```
-Shift the key light to come from the right side instead of left, creating rim 
-lighting on the bottle edge. Keep the water droplets, bottle position, and 
+Shift the key light to come from the right side instead of left, creating rim
+lighting on the bottle edge. Keep the water droplets, bottle position, and
 camera push-in identical. The bottle should glow slightly.
 ```
 
@@ -121,26 +121,26 @@ camera push-in identical. The bottle should glow slightly.
 
 **Turn 1：主鏡頭**
 ```
-Create a 6-second video of a bartender serving a drink at a cozy Tokyo izakaya. 
-Upload the bartender reference image. Keep the bartender's face, uniform, and 
-hands consistent. The bar counter is wooden with warm ambient light. The 
-bartender slides a whiskey glass across the counter smoothly. Cinematic, 
-Japanese izakaya aesthetic, intimate close-up on the glass hand-off. Natural 
+Create a 6-second video of a bartender serving a drink at a cozy Tokyo izakaya.
+Upload the bartender reference image. Keep the bartender's face, uniform, and
+hands consistent. The bar counter is wooden with warm ambient light. The
+bartender slides a whiskey glass across the counter smoothly. Cinematic,
+Japanese izakaya aesthetic, intimate close-up on the glass hand-off. Natural
 ambient sound of ice clinking.
 ```
 
 **Turn 2：加對白**
 ```
-Now the bartender says in Japanese: "いらっしゃいませ" (irasshaimase) as he 
-serves. Keep the glass hand-off motion, the lighting, and the camera angle. 
-Sync the mouth movement naturally with the greeting. Keep the ambient ice 
+Now the bartender says in Japanese: "いらっしゃいませ" (irasshaimase) as he
+serves. Keep the glass hand-off motion, the lighting, and the camera angle.
+Sync the mouth movement naturally with the greeting. Keep the ambient ice
 sound and add soft background chatter from other customers.
 ```
 
 **Turn 3：背景深化**
 ```
-Make the background izakaya slightly more visible with neon signage out of 
-focus. Keep the bartender, the dialogue, the glass motion, and all audio 
+Make the background izakaya slightly more visible with neon signage out of
+focus. Keep the bartender, the dialogue, the glass motion, and all audio
 exactly the same. Just soften the background bokeh to show the location more.
 ```
 
@@ -155,29 +155,29 @@ exactly the same. Just soften the background bokeh to show the location more.
 
 **Turn 1：開啟盒子**
 ```
-Create a 4-second video. A luxury black product box slowly opens, revealing a 
-white bottle inside. Camera angle: slightly above, looking down into the box. 
-Soft golden lighting, shallow depth of field. Minimalist, premium unboxing 
+Create a 4-second video. A luxury black product box slowly opens, revealing a
+white bottle inside. Camera angle: slightly above, looking down into the box.
+Soft golden lighting, shallow depth of field. Minimalist, premium unboxing
 aesthetic. No text or labels visible.
 ```
 
 **Turn 2：改盒色**
 ```
-Change the box from black to white (matte finish). Keep the interior white 
+Change the box from black to white (matte finish). Keep the interior white
 bottle, the opening motion, the camera angle, and the lighting exactly the same.
 ```
 
 **Turn 3：加光反**
 ```
-Add subtle gold reflections on the white bottle from the lighting. The box and 
-motion stay identical. Make the bottle glow slightly like it's catching luxury 
+Add subtle gold reflections on the white bottle from the lighting. The box and
+motion stay identical. Make the bottle glow slightly like it's catching luxury
 studio key light.
 ```
 
 **Turn 4：換光源方向**
 ```
-Shift the light to come from the left side, creating edge-lighting on the bottle. 
-Keep the white box, opening motion, and bottle shape. The scene should feel more 
+Shift the light to come from the left side, creating edge-lighting on the bottle.
+Keep the white box, opening motion, and bottle shape. The scene should feel more
 dramatic but still premium.
 ```
 
@@ -191,16 +191,16 @@ dramatic but still premium.
 
 **上傳 1 張清晰圖：**
 ```
-Using the uploaded image as the character reference, create a 6-second video 
-of a woman walking through a rainy city street. Keep her face, clothing, and 
-posture consistent. Use the same lighting as the reference image (cool blue 
+Using the uploaded image as the character reference, create a 6-second video
+of a woman walking through a rainy city street. Keep her face, clothing, and
+posture consistent. Use the same lighting as the reference image (cool blue
 tones from streetlights).
 ```
 
 **上傳多張角度圖（正面+側面+背面）：**
 ```
-Using the uploaded character reference images (front, side, back views), create 
-a 360-degree rotating shot of the character. Keep all anatomical proportions 
+Using the uploaded character reference images (front, side, back views), create
+a 360-degree rotating shot of the character. Keep all anatomical proportions
 and clothing details consistent across the rotation.
 ```
 
@@ -213,16 +213,16 @@ and clothing details consistent across the rotation.
 
 **上傳現成音檔（旁白 / Voiceover）：**
 ```
-Using the uploaded audio (voiceover in English), create a 10-second video where 
-a speaker presents a new tech product on stage. Sync the mouth movements to the 
-audio naturally. Use the uploaded lighting reference image for the stage setup. 
+Using the uploaded audio (voiceover in English), create a 10-second video where
+a speaker presents a new tech product on stage. Sync the mouth movements to the
+audio naturally. Use the uploaded lighting reference image for the stage setup.
 Maintain the speaker's appearance from the reference image.
 ```
 
 **自動對白（Omni 生聲）：**
 ```
-Create a 6-second video where the character says: "Thank you for coming." in a 
-calm, gentle tone. Use the uploaded image as the reference. Sync the mouth 
+Create a 6-second video where the character says: "Thank you for coming." in a
+calm, gentle tone. Use the uploaded image as the reference. Sync the mouth
 naturally. Add subtle ambient background noise (office ambience).
 ```
 
@@ -234,13 +234,13 @@ naturally. Add subtle ambient background noise (office ambience).
 
 **上傳參考片（運鏡意圖）：**
 ```
-Using the uploaded video as the camera movement reference, create a new video 
-with the uploaded character image. Replicate the same dolly-in and rotation 
-pattern, but with the character in a different setting (outdoor garden instead 
+Using the uploaded video as the camera movement reference, create a new video
+with the uploaded character image. Replicate the same dolly-in and rotation
+pattern, but with the character in a different setting (outdoor garden instead
 of office).
 ```
 
-**實測（實驗性）：** ⚠️ 動作轉移目前在 Kling 3.0 Motion Control 更穩；Omni 的影片輸入主要用於「動作意圖」讀取（運鏡模式），精準度 ~70%。完整 mocap 轉移改用 Kling Motion Control。
+**實測（實驗性）：** WARNING: 動作轉移目前在 Kling 3.0 Motion Control 更穩；Omni 的影片輸入主要用於「動作意圖」讀取（運鏡模式），精準度 ~70%。完整 mocap 轉移改用 Kling Motion Control。
 
 ---
 
@@ -254,9 +254,9 @@ of office).
 | **解析度** | 1080p（Flow 預設），4K（Gemini Pro 版可選）|
 | **Aspect ratio** | 16:9 / 9:16 / 1:1 |
 | **幀率** | 24 fps |
-| **原生音訊** | ✅ 支援（對白/環境音/配樂同軌出）|
-| **多模態輸入** | ✅ 圖+音+影+文 |
-| **對話回合** | ⚠️ ~5-7 輪後遺忘上文；用 frame chaining 重啟 |
+| **原生音訊** | PASS: 支援（對白/環境音/配樂同軌出）|
+| **多模態輸入** | PASS: 圖+音+影+文 |
+| **對話回合** | WARNING: ~5-7 輪後遺忘上文；用 frame chaining 重啟 |
 | **多語言對白** | 英/中（普/粵）/日/韓/法/德/西班牙 |
 | **平台** | Flow (Google Labs) / Gemini App / YouTube Shorts/Create |
 
@@ -271,12 +271,12 @@ of office).
 | 誤區 | 正解 |
 |---|---|
 | **「Gemini Omni = Kling Omni」** | 不同公司同名，完全不同模型。Omni = Google 對話式；Kling = 快手參考驅動 |
-| **「對話改 = i2v reference」** | ❌ 截然不同。Omni 對話是「改既有生成」；i2v 是「圖→動」。Omni 無「根據圖片中…」前綴 |
-| **「一次改 N 個變數就是 prompt 牛逼」** | ❌ 反面。Omni 的強項恰好是「一輪一個改」，模型才記得脈絡。一次改光+背景+運鏡 = 崩潰 |
-| **「可以無限迴圈改」** | ⚠️ ~5-7 輪後梯度消失。超過就新建對話或用 frame chaining（匯出好幀當下一個 Turn 1） |
-| **「產品廣告一定要餵英文」** | ❌ 可用中文，Omni 多語理解強。中文對白精確度更好 |
-| **「上傳 10 張參考圖會更準」** | ❌ 5 張以上會過載。最佳數 = 1-3（主要角色）+ 1-2（環境/風格參考） |
-| **「Omni 的畫面內文字比 Veo 好」** | ⚠️ 2026-06-05 實測：Omni 短英數品牌名（≤7 字）可讀，長句仍不可靠。Ideogram / Nano Pro 仍是文字王 |
+| **「對話改 = i2v reference」** | FAIL: 截然不同。Omni 對話是「改既有生成」；i2v 是「圖→動」。Omni 無「根據圖片中…」前綴 |
+| **「一次改 N 個變數就是 prompt 牛逼」** | FAIL: 反面。Omni 的強項恰好是「一輪一個改」，模型才記得脈絡。一次改光+背景+運鏡 = 崩潰 |
+| **「可以無限迴圈改」** | WARNING: ~5-7 輪後梯度消失。超過就新建對話或用 frame chaining（匯出好幀當下一個 Turn 1） |
+| **「產品廣告一定要餵英文」** | FAIL: 可用中文，Omni 多語理解強。中文對白精確度更好 |
+| **「上傳 10 張參考圖會更準」** | FAIL: 5 張以上會過載。最佳數 = 1-3（主要角色）+ 1-2（環境/風格參考） |
+| **「Omni 的畫面內文字比 Veo 好」** | WARNING: 2026-06-05 實測：Omni 短英數品牌名（≤7 字）可讀，長句仍不可靠。Ideogram / Nano Pro 仍是文字王 |
 
 ---
 

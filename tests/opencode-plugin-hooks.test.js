@@ -288,17 +288,17 @@ async function main() {
           const hooks = await ECCHooksPlugin({ client, $, directory: projectDir })
 
           // Test formatter tools - note: args should be the command string, not object
-          const prettierResult = await hooks["permission.ask"]({ 
-            tool: "bash", 
-            args: "npx prettier --write src/index.ts" 
+          const prettierResult = await hooks["permission.ask"]({
+            tool: "bash",
+            args: "npx prettier --write src/index.ts"
           })
           console.log("prettierResult:", JSON.stringify(prettierResult))
           assert.strictEqual(prettierResult.approved, true)
           assert.strictEqual(prettierResult.reason, "Formatter execution")
 
-          const biomeResult = await hooks["permission.ask"]({ 
-            tool: "bash", 
-            args: "npx @biomejs/biome format --write src/index.ts" 
+          const biomeResult = await hooks["permission.ask"]({
+            tool: "bash",
+            args: "npx @biomejs/biome format --write src/index.ts"
           })
           console.log("biomeResult:", JSON.stringify(biomeResult))
           assert.strictEqual(biomeResult.approved, true)
@@ -316,16 +316,16 @@ async function main() {
           const hooks = await ECCHooksPlugin({ client, $, directory: projectDir })
 
           // Test test execution tools
-          const npmTestResult = await hooks["permission.ask"]({ 
-            tool: "bash", 
-            args: { command: "npm test" } 
+          const npmTestResult = await hooks["permission.ask"]({
+            tool: "bash",
+            args: { command: "npm test" }
           })
           assert.strictEqual(npmTestResult.approved, true)
           assert.strictEqual(npmTestResult.reason, "Test execution")
 
-          const vitestResult = await hooks["permission.ask"]({ 
-            tool: "bash", 
-            args: { command: "npx vitest run" } 
+          const vitestResult = await hooks["permission.ask"]({
+            tool: "bash",
+            args: { command: "npx vitest run" }
           })
           assert.strictEqual(vitestResult.approved, true)
           assert.strictEqual(vitestResult.reason, "Test execution")

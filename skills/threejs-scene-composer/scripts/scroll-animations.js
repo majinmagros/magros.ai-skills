@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * scroll-animations.js — GSAP ScrollTrigger integration for Three.js scenes.
- * 
+ *
  * Uso: import { setupScrollAnimations, ScrollTrigger } from './scripts/scroll-animations.js';
  */
 
@@ -29,10 +29,10 @@ export function setupScrollAnimations(composer, options = {}) {
     scrub: options.scrub !== false ? 1 : false,
     ...options
   };
-  
+
   const animations = {};
   const scrollTriggers = [];
-  
+
   // 1. Camera orbit on scroll
   if (config.cameraOrbit && camera) {
     const orbitTrigger = ScrollTrigger.create({
@@ -43,18 +43,18 @@ export function setupScrollAnimations(composer, options = {}) {
         const progress = self.progress;
         const radius = config.cameraOrbitRadius;
         const angle = progress * Math.PI * 2 * config.cameraOrbitCycles;
-        
+
         camera.position.x = Math.sin(angle) * radius;
         camera.position.z = Math.cos(angle) * radius;
         camera.position.y = 15 + Math.sin(progress * Math.PI * 2) * 5;
-        
+
         camera.lookAt(0, 0, 0);
       }
     });
     animations.cameraOrbit = orbitTrigger;
     scrollTriggers.push(orbitTrigger);
   }
-  
+
   // 2. Camera position animation (linear)
   if (camera && !config.cameraOrbit) {
     const posTrigger = gsap.to(camera.position, {
@@ -74,7 +74,7 @@ export function setupScrollAnimations(composer, options = {}) {
     animations.cameraPosition = posTrigger;
     scrollTriggers.push(posTrigger.scrollTrigger);
   }
-  
+
   // 3. Pin canvas section
   if (config.pinCanvas) {
     const pinTrigger = ScrollTrigger.create({
@@ -89,7 +89,7 @@ export function setupScrollAnimations(composer, options = {}) {
     animations.pinCanvas = pinTrigger;
     scrollTriggers.push(pinTrigger);
   }
-  
+
   // 4. Portal rotation (continuous)
   if (composer.portal) {
     gsap.to(composer.portal.rotation, {
@@ -99,14 +99,14 @@ export function setupScrollAnimations(composer, options = {}) {
       duration: 20
     });
   }
-  
+
   // 5. Block animations on scroll
   if (composer.blocks && composer.blocks.size > 0) {
     composer.blocks.forEach((block, id) => {
       // Scale in on scroll
-      gsap.fromTo(block.scale, 
+      gsap.fromTo(block.scale,
         { x: 0, y: 0, z: 0 },
-        { 
+        {
           x: 1, y: 1, z: 1,
           duration: 1,
           ease: 'back.out(1.7)',
@@ -118,7 +118,7 @@ export function setupScrollAnimations(composer, options = {}) {
           }
         }
       );
-      
+
       // Float animation
       gsap.to(block.position, {
         y: '+=0.5',
@@ -130,7 +130,7 @@ export function setupScrollAnimations(composer, options = {}) {
       });
     });
   }
-  
+
   // 6. Portal material uniform animation
   if (composer.portal && composer.portal.material.uniforms) {
     gsap.to(composer.portal.material.uniforms.time, {
@@ -144,7 +144,7 @@ export function setupScrollAnimations(composer, options = {}) {
       }
     });
   }
-  
+
   // 7. Camera path animation (advanced)
   if (options.cameraPath && camera) {
     const pathTimeline = gsap.timeline({
@@ -155,7 +155,7 @@ export function setupScrollAnimations(composer, options = {}) {
         scrub: config.scrub
       }
     });
-    
+
     options.cameraPath.forEach((point, i) => {
       pathTimeline.to(camera.position, {
         x: point.position[0],
@@ -164,13 +164,13 @@ export function setupScrollAnimations(composer, options = {}) {
         duration: 1,
         ease: 'power2.inOut'
       }, i === 0 ? 0 : '>-0.5');
-      
+
       pathTimeline.to(camera, {
         fov: point.fov || 60,
         duration: 1,
         ease: 'power2.inOut'
       }, i === 0 ? 0 : '>-0.5');
-      
+
       pathTimeline.to({}, {
         duration: 1,
         ease: 'power2.inOut',
@@ -180,7 +180,7 @@ export function setupScrollAnimations(composer, options = {}) {
       }, i === 0 ? 0 : '>-0.5');
     });
   }
-  
+
   // 8. Color transition on scroll
   if (composer.portal && composer.portal.material.uniforms) {
     gsap.to(composer.portal.material.uniforms.colorA.value, {
@@ -194,7 +194,7 @@ export function setupScrollAnimations(composer, options = {}) {
       }
     });
   }
-  
+
   // 9. Morph target animation
   composer.animatedObjects.forEach(obj => {
     if (obj.morphTargetInfluences) {
@@ -210,7 +210,7 @@ export function setupScrollAnimations(composer, options = {}) {
       });
     }
   });
-  
+
   // 10. Color transition on scroll (sections)
   const colorSections = options.colorSections || [];
   colorSections.forEach(section => {
@@ -229,7 +229,7 @@ export function setupScrollAnimations(composer, options = {}) {
       });
     });
   });
-  
+
   // Return control object
   return {
     animations,
@@ -268,7 +268,7 @@ export function createCameraPathAnimation(camera, path, options = {}) {
     duration = 1,
     ease = 'power2.inOut'
   } = options;
-  
+
   const timeline = gsap.timeline({
     scrollTrigger: {
       trigger,
@@ -277,7 +277,7 @@ export function createCameraPathAnimation(camera, path, options = {}) {
       scrub
     }
   });
-  
+
   path.forEach((point, i) => {
     timeline.to(camera.position, {
       x: point.position[0],
@@ -286,13 +286,13 @@ export function createCameraPathAnimation(camera, path, options = {}) {
       duration,
       ease
     }, i === 0 ? 0 : '>-0.5');
-    
+
     timeline.to(camera, {
       fov: point.fov || 60,
       duration,
       ease
     }, i === 0 ? 0 : '>-0.5');
-    
+
     timeline.to({}, {
       duration,
       ease,
@@ -301,7 +301,7 @@ export function createCameraPathAnimation(camera, path, options = {}) {
       }
     }, i === 0 ? 0 : '>-0.5');
   });
-  
+
   return timeline;
 }
 

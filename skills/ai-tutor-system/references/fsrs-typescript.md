@@ -12,7 +12,7 @@ pnpm add ts-fsrs
 ### Core API
 
 ```typescript
-import { 
+import {
   fsrs,           // cria scheduler com parâmetros padrão
   fsrsDefault,    // parâmetros padrão (w: [0.4, 0.6, 2.4, 5.8, 4.93, 0.94, 0.86, 0.01, 1.49, 0.14, 0.94, 2.18, 0.05, 0.34, 1.26, 0.29, 2.61])
   createEmptyCard,
@@ -52,7 +52,7 @@ const result = scheduler.next(card, new Date(), Rating.Good);
 enum Rating {
   Again = 1,   // Errou completamente
   Hard = 2,    // Acertou com dificuldade
-  Good = 3,    // Acertou normalmente  
+  Good = 3,    // Acertou normalmente
   Easy = 4     // Acertou facilmente
 }
 ```
@@ -80,7 +80,7 @@ class FlashcardManager {
     const result = this.scheduler.next(card, new Date(), rating);
     this.cards.set(conceptId, result.card);
     await this.saveCard(conceptId, result.card);
-    
+
     // Atualizar Anki (opcional: sync due date)
     return {
       nextReview: result.card.due,
@@ -115,7 +115,7 @@ const card = JSON.parse(cardJson, (key, value) => {
 ```typescript
 // Parâmetros otimizados para domínio específico
 const customParams = [
-  0.4, 0.6, 2.4, 5.8, 4.93, 0.94, 0.86, 0.01, 
+  0.4, 0.6, 2.4, 5.8, 4.93, 0.94, 0.86, 0.01,
   1.49, 0.14, 0.94, 2.18, 0.05, 0.34, 1.26, 0.29, 2.61
 ];
 

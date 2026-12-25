@@ -18,7 +18,7 @@
 
 任何 media、任何模型，一句強 prompt 都由這 6 層組成。**弱 prompt 的每一層都是形容詞；強 prompt 的每一層都是可驗證的具體事實。** Subject 儘量放最前 10-15 token——多數模型（尤其 CLIP/diffusion 系）早段權重高；純自然語言的影片模型（Veo/Omni/Sora）位置沒那麼硬，但「主體先講清楚」永遠不吃虧。
 
-| 層 | ❌ 弱（形容詞/空話） | ✅ 強（具體事實） | 一句訣 |
+| 層 | FAIL: 弱（形容詞/空話） | PASS: 強（具體事實） | 一句訣 |
 |---|---|---|---|
 | **① 主體 Subject** | `a product` / `a woman` | `霧面墨黑陶瓷精華液瓶，圓肩窄頸，霧金屬壓頭` | **材質 + 形狀 + 一個辨識細節**；路人 3 秒認得出 |
 | **② 動作 Action** | `moving dynamically` / `fast` | `一滴水珠墜落擊中瓶肩 → 向外漣漪` | **ONE 可視動詞**；寫「發生什麼事件」不寫狀態/情緒 |
@@ -86,7 +86,7 @@ Negative: [flicker / warp / extra limbs]。
 
 **逐項給 1 分，滿分 10。≥8 才送出；<8 回去補對應的 layer/骨架欄。** 每出現一個「跨平台垃圾詞」（beautiful / masterpiece / detailed / high quality）額外 **-1**（它們觸發 generic beauty，稀釋你的真 token）。
 
-> ⚠️ **例外不是鐵律：** 少數模型實測會吃某些「看似垃圾」的詞（如 **Seedance 2.0** 對 `cinematic` / `8K` 有反應）。任何模型特例一律以 [community-prompt-patterns.md](community-prompt-patterns.md) 為準，別把本表當跨模型硬規則。
+> WARNING: **例外不是鐵律：** 少數模型實測會吃某些「看似垃圾」的詞（如 **Seedance 2.0** 對 `cinematic` / `8K` 有反應）。任何模型特例一律以 [community-prompt-patterns.md](community-prompt-patterns.md) 為準，別把本表當跨模型硬規則。
 
 | # | 檢查項 | 通過標準 | 對症失敗 |
 |---|---|---|---|
@@ -107,13 +107,13 @@ Negative: [flicker / warp / extra limbs]。
 
 ## 4. Before → After 實例（套引擎全流程）
 
-**❌ Before（generic，評分約 1/10）**
+**FAIL: Before（generic，評分約 1/10）**
 ```
 a luxury perfume bottle, beautiful, cinematic, high quality, 8k, dynamic lighting
 ```
 逐項掛：①`a bottle` 無材質形狀（0）②`dynamic` 非可視動詞（0）③無場景（0）④`dynamic lighting` 空話（0）⑤無焦段（0）⑥`beautiful/high quality` 垃圾詞（-2）… 幾乎全紅。
 
-**✅ After — 產品靜圖 hero（骨架 A，6 層全實）**
+**PASS: After — 產品靜圖 hero（骨架 A，6 層全實）**
 ```
 霧面墨黑玻璃香水瓶，方肩細長頸，霧金屬噴頭，正面刻印虛構標籤「AVENOIR」——
 立於濕潤深色板岩檯面，後方薄霧、單側窗光從左斜入；
@@ -123,14 +123,14 @@ anamorphic 橫向耀光 + 橢圓散景、teal 陰影 + amber 高光、霧黑棚�
 ```
 > 標籤用**自創虛構名**示範文字渲染——**送出前務必確認它不是真實品牌**（連神似真品牌都會被平台版權攔截）；一律換描述詞或確認過的虛構名。
 
-**✅ After — 接力做影片（骨架 B，i2v 鎖形狀）**
+**PASS: After — 接力做影片（骨架 B，i2v 鎖形狀）**
 ```
 根據圖片中的物體、畫面、風格來生成影片。
 一滴水珠自上墜落、擊中瓶肩後向外漣漪，微噴霧升起再靜止；
 鏡頭單一緩 push-in 推進至標籤高度，焦點隨推進落定於標籤。
 Negative: 瓶身變形、標籤扭曲或模糊、繞圈漂移、flicker、多餘倒影。
 ```
-逐項對照 rubric：① 材質+形狀+細節（沿用圖片鎖形狀）✅ ② 單一可視事件「水珠墜落擊瓶肩」✅ ③ 沿用圖片場景（板岩+薄霧+窗光）✅ ④ 光延續 key light、不重述靜態視覺 ✅ ⑤ 單一 push-in、焦點落定標籤=ONE 運鏡 ✅ ⑥ 延續 anamorphic + teal-amber 單錨 ✅ ⑦ 無衝突指令 ✅ ⑧ i2v 前綴=平台對法（鎖形狀）✅ ⑨ negative 列瑕疵本身、對症瓶身/標籤/漂移 ✅ ⑩ 水珠事件是唯一敘事主軸，抽掉就沒戲 ✅ → **10 項全過（10/10），送出。**
+逐項對照 rubric：① 材質+形狀+細節（沿用圖片鎖形狀）PASS: ② 單一可視事件「水珠墜落擊瓶肩」PASS: ③ 沿用圖片場景（板岩+薄霧+窗光）PASS: ④ 光延續 key light、不重述靜態視覺 PASS: ⑤ 單一 push-in、焦點落定標籤=ONE 運鏡 PASS: ⑥ 延續 anamorphic + teal-amber 單錨 PASS: ⑦ 無衝突指令 PASS: ⑧ i2v 前綴=平台對法（鎖形狀）PASS: ⑨ negative 列瑕疵本身、對症瓶身/標籤/漂移 PASS: ⑩ 水珠事件是唯一敘事主軸，抽掉就沒戲 PASS: → **10 項全過（10/10），送出。**
 
 > **心法：先 concept，再用本引擎把 concept 逐層具體化，最後過評分閘。慢在組裝時省，快在不用重生。**
 

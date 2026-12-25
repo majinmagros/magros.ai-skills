@@ -5,8 +5,8 @@
 # elas não existem no upstream, então o merge as deixa intactas.
 #
 # Uso:
-#   ./scripts/sync-upstream.sh          # sync normal (fetch + merge)
-#   ./scripts/sync-upstream.sh --dry-run  # mostra o que seria feito, sem aplicar
+# ./scripts/sync-upstream.sh          # sync normal (fetch + merge)
+# ./scripts/sync-upstream.sh --dry-run  # mostra o que seria feito, sem aplicar
 set -euo pipefail
 
 UPSTREAM_URL="https://github.com/affaan-m/ECC.git"

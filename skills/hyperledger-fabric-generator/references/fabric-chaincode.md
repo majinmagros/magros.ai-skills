@@ -259,10 +259,10 @@ func (s *SmartContract) EndorsementPolicy() string {
 func (s *SmartContract) CreateAsset(ctx contractapi.TransactionContextInterface, id string, color string, size int, owner string, appraisedValue int) error {
     asset := Asset{ID: id, Color: color, Size: size, Owner: owner, AppraisedValue: appraisedValue}
     assetJSON, _ := json.Marshal(asset)
-    
+
     // Emit event
     ctx.GetStub().SetEvent("AssetCreated", assetJSON)
-    
+
     return ctx.GetStub().PutState(id, assetJSON)
 }
 ```
@@ -272,11 +272,11 @@ func (s *SmartContract) CreateAsset(ctx contractapi.TransactionContextInterface,
 const listener = async () => {
     const network = await gateway.getNetwork('mychannel');
     const contract = network.getContract('assettransfer');
-    
+
     const listener = async (event) => {
         console.log('Event:', event.eventName, event.payload.toString());
     };
-    
+
     await contract.addContractEventListener(listener, 'AssetCreated');
 };
 ```

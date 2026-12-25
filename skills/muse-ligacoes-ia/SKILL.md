@@ -14,7 +14,7 @@ devolve **transcrição + resumo + entrada na agenda** (se for o caso).
 Fonte: biragreffe, "How to use MUSE better than 99% of people"
 (`8ACiLH3M_A0`, 2026-12-03).
 
-## ⚠️ Disponibilidade
+## WARNING: Disponibilidade
 
 **Esta função NÃO estava disponível no Brasil na gravação do vídeo
 (2026-12-03), por regulação.** Não prometa ligações por IA a ninguém

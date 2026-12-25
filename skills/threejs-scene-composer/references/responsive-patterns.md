@@ -11,24 +11,24 @@ export class ResponsiveRenderer {
     this.canvas = canvas;
     this.options = {
       qualityPresets: {
-        low: { 
-          pixelRatio: 1, 
-          shadowMap: false, 
-          antialias: false, 
+        low: {
+          pixelRatio: 1,
+          shadowMap: false,
+          antialias: false,
           toneMapping: THREE.NoToneMapping,
           maxPixelRatio: 1
         },
-        medium: { 
-          pixelRatio: Math.min(window.devicePixelRatio, 1.5), 
-          shadowMap: true, 
+        medium: {
+          pixelRatio: Math.min(window.devicePixelRatio, 1.5),
+          shadowMap: true,
           antialias: true,
           toneMapping: THREE.ACESFilmicToneMapping,
           maxPixelRatio: 2
         },
-        high: { 
-          pixelRatio: window.devicePixelRatio, 
-          shadowMap: true, 
-          antialias: true, 
+        high: {
+          pixelRatio: window.devicePixelRatio,
+          shadowMap: true,
+          antialias: true,
           toneMapping: THREE.ACESFilmicToneMapping,
           maxPixelRatio: 3
         }
@@ -37,13 +37,13 @@ export class ResponsiveRenderer {
       autoDetect: true,
       ...options
     };
-    
+
     this.renderer = this._createRenderer();
     this._setupResizeObserver();
     this._setupDevicePixelRatio();
     this._setupQualityDetection();
   }
-  
+
   _createRenderer() {
     const preset = this.options.qualityPresets[this.options.currentPreset];
     const renderer = new THREE.WebGLRenderer({
@@ -54,7 +54,7 @@ export class ResponsiveRenderer {
       preserveDrawingBuffer: false,
       failIfMajorPerformanceCaveat: false
     });
-    
+
     renderer.setPixelRatio(preset.pixelRatio);
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.shadowMap.enabled = preset.shadowMap;
@@ -62,18 +62,18 @@ export class ResponsiveRenderer {
     renderer.toneMapping = preset.toneMapping;
     renderer.toneMappingExposure = 1;
     renderer.physicallyCorrectLights = true;
-    
+
     return renderer;
   }
-  
+
   _setupResizeObserver() {
     const resizeObserver = new ResizeObserver(() => this.resize());
     resizeObserver.observe(this.canvas);
-    
+
     // Fallback
     window.addEventListener('resize', () => this.resize());
   }
-  
+
   _setupDevicePixelRatio() {
     // Detect device pixel ratio changes
     const mediaQuery = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
@@ -83,102 +83,102 @@ export class ResponsiveRenderer {
       }
     });
   }
-  
+
   _setupQualityDetection() {
     // Auto-detect quality based on FPS
     let frameCount = 0;
     let lastTime = performance.now();
     let lowFpsCount = 0;
-    
+
     const checkPerformance = (now) => {
       frameCount++;
       if (now - lastTime >= 1000) {
         const fps = frameCount;
         frameCount = 0;
         lastTime = now;
-        
+
         if (fps < 30) {
           lowFpsCount++;
           if (lowFpsCount >= 3 && this.options.currentPreset !== 'low') {
             this.setQuality('low');
-            console.warn('⚠️ Low FPS detected, switching to low quality');
+            console.warn('WARNING: Low FPS detected, switching to low quality');
           }
         } else if (fps > 55 && this.options.currentPreset === 'low') {
           lowFpsCount = 0;
           this.setQuality('medium');
-          console.log('✅ FPS recovered, switching to medium quality');
+          console.log('PASS: FPS recovered, switching to medium quality');
         }
       };
-      
+
       // Add to animation loop externally
       this._performanceCheck = checkPerformance;
     }
-    
+
     // Expose for animation loop
     if (typeof window !== 'undefined') {
       window.__threejs_perf_check = checkPerformance;
     }
   }
-  
+
   _updateQualityPreset() {
     const dpr = window.devicePixelRatio;
     if (dpr <= 1) this.setQuality('low');
     else if (dpr <= 1.5) this.setQuality('medium');
     else this.setQuality('high');
   }
-  
+
   setQuality(preset) {
     if (!this.options.qualityPresets[preset]) return false;
-    
+
     this.options.currentPreset = preset;
     const oldRenderer = this.renderer;
     this.renderer = this._createRenderer();
-    
+
     // Copy state
     this.renderer.setAnimationLoop(oldRenderer.getAnimationLoop());
-    
+
     // Dispose old
     oldRenderer.dispose();
-    
-    console.log(`🎨 Quality changed to: ${preset}`);
+
+    console.log(` Quality changed to: ${preset}`);
     return true;
   }
-  
+
   resize() {
     const width = this.canvas.clientWidth;
     const height = this.canvas.clientHeight;
-    
+
     this.renderer.setSize(width, height);
     this.renderer.setPixelRatio(this.options.qualityPresets[this.options.currentPreset].pixelRatio);
-    
+
     // Update camera aspect (if camera ref available)
     if (this.camera) {
       this.camera.aspect = width / height;
       this.camera.updateProjectionMatrix();
     }
   }
-  
+
   // Touch vs Mouse unified
   setupUnifiedControls(camera) {
     this.camera = camera;
-    
+
     let isTouch = false;
     let isPointerDown = false;
     let lastPointer = { x: 0, y: 0 };
-    
+
     const onPointerDown = (e) => {
       isPointerDown = true;
       isTouch = e.pointerType === 'touch';
       lastPointer = { x: e.clientX, y: e.clientY };
     };
-    
+
     const onPointerMove = (e) => {
       if (!isPointerDown) return;
-      
+
       const deltaX = e.clientX - lastPointer.x;
       const deltaY = e.clientY - lastPointer.y;
       lastPointer = { x: e.clientX, y: e.clientY };
-      
+
       if (isTouch) {
         // Touch: rotate camera
         if (this.controls) {
@@ -201,16 +201,16 @@ export class ResponsiveRenderer {
       }
       lastPointer = { x: e.clientX, y: e.clientY };
     };
-    
+
     const onPointerUp = () => {
       isPointerDown = false;
     };
-    
+
     this.canvas.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
     window.addEventListener('pointerleave', onPointerUp);
-    
+
     // Touch-specific: pinch to zoom
     let initialDistance = 0;
     this.canvas.addEventListener('touchstart', (e) => {
@@ -220,7 +220,7 @@ export class ResponsiveRenderer {
         initialDistance = Math.hypot(dx, dy);
       }
     });
-    
+
     this.canvas.addEventListener('touchmove', (e) => {
       if (e.touches.length === 2) {
         e.preventDefault();
@@ -228,14 +228,14 @@ export class ResponsiveRenderer {
         const dy = e.touches[0].clientY - e.touches[1].clientY;
         const distance = Math.hypot(dx, dy);
         const delta = distance - initialDistance;
-        
+
         if (this.controls) {
           this.controls.dolly(delta * 0.01);
         }
         initialDistance = distance;
       }
     }, { passive: false });
-    
+
     // Cleanup function
     return () => {
       this.canvas.removeEventListener('pointerdown', onPointerDown);
@@ -244,41 +244,41 @@ export class ResponsiveRenderer {
       window.removeEventListener('pointerleave', onPointerUp);
     };
   }
-  
+
   // LOD System
   setupLOD(camera, objects, distances = [10, 30, 60]) {
     const lodObjects = objects.map(obj => {
       const lod = new THREE.LOD();
-      
+
       // Level 0: High detail (close)
       lod.addLevel(obj.highDetail || obj, distances[0]);
-      
+
       // Level 1: Medium detail
       if (obj.mediumDetail) {
         lod.addLevel(obj.mediumDetail, distances[1]);
       } else {
         lod.addLevel(obj, distances[1]);
       }
-      
+
       // Level 2: Low detail (far)
       if (obj.lowDetail) {
         lod.addLevel(obj.lowDetail, distances[2]);
       }
-      
+
       return lod;
     });
-    
+
     // Update LOD in animation loop
     return () => {
       lodObjects.forEach(lod => lod.update(camera));
     };
   }
-  
+
   // Adaptive Quality based on FPS
   enableAdaptiveQuality(targetFPS = 55) {
     let consecutiveLow = 0;
     let consecutiveHigh = 0;
-    
+
     return (fps) => {
       if (fps < targetFPS - 5) {
         consecutiveLow++;
@@ -298,7 +298,7 @@ export class ResponsiveRenderer {
       }
     };
   }
-  
+
   // Cleanup
   dispose() {
     this.renderer.dispose();
@@ -318,17 +318,17 @@ const responsiveRenderer = new ResponsiveRenderer(canvas, {
 // In animation loop:
 function animate() {
   requestAnimationFrame(animate);
-  
+
   // Update performance check
   if (window.__threejs_perf_check) {
     window.__threejs_perf_check(performance.now());
   }
-  
+
   // Update LOD
   if (window.__threejs_lod_update) {
     window.__threejs_lod_update();
   }
-  
+
   renderer.render(scene, camera);
 }
 animate();
@@ -394,55 +394,55 @@ export function getQualityForBreakpoint(bp) {
 export function setupUnifiedControls(renderer, camera, controls) {
   const canvas = renderer.domElement;
   let isTouch = false;
-  
+
   // Detect input type
   canvas.addEventListener('pointerdown', (e) => {
     isTouch = e.pointerType === 'touch';
   });
-  
+
   // Pointer events (unified)
   const onPointerDown = (e) => {
     if (e.target !== canvas) return;
-    
+
     // Prevent context menu on right click
     if (e.button === 2) e.preventDefault();
   };
-  
+
   canvas.addEventListener('pointerdown', onPointerDown);
-  
+
   // Touch-specific: prevent scroll on canvas
   canvas.addEventListener('touchstart', (e) => {
     if (e.target === canvas) {
       e.preventDefault(); // Prevent page scroll
     }
   }, { passive: false });
-  
+
   canvas.addEventListener('touchmove', (e) => {
     if (e.target === canvas) {
       e.preventDefault(); // Prevent page scroll
     }
   }, { passive: false });
-  
+
   // Wheel zoom (desktop)
   canvas.addEventListener('wheel', (e) => {
     if (e.target !== canvas) return;
     e.preventDefault();
-    
+
     const zoomFactor = e.deltaY > 0 ? 1.1 : 0.9;
     if (controls) {
       controls.dolly(zoomFactor);
     }
   }, { passive: false });
-  
+
   // Context menu
   canvas.addEventListener('contextmenu', (e) => {
     if (e.target === canvas) e.preventDefault();
   });
-  
+
   // Keyboard (desktop)
   window.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT') return;
-    
+
     const speed = 0.5;
     switch (e.key) {
       case 'w': case 'ArrowUp':
@@ -463,7 +463,7 @@ export function setupUnifiedControls(renderer, camera, controls) {
         break;
     }
   });
-  
+
   return () => {
     // Cleanup
   };
@@ -484,19 +484,19 @@ const cleanup = setupUnifiedControls(renderer, camera, controls);
 // lod-system.js
 export function createLODObject(highDetail, mediumDetail, lowDetail, distances = [10, 30, 60]) {
   const lod = new THREE.LOD();
-  
+
   // Level 0: High detail (0 - 10 units)
   lod.addLevel(highDetail, distances[0]);
-  
+
   // Level 1: Medium detail (10 - 30 units)
   lod.addLevel(mediumDetail || highDetail, distances[1]);
-  
+
   // Level 2: Low detail (30 - 60 units)
   lod.addLevel(lowDetail || mediumDetail || highDetail, distances[2]);
-  
+
   // Level 3: Culled (> 60 units)
   // No level added = invisible
-  
+
   return lod;
 }
 
@@ -514,11 +514,11 @@ export function createLODTree(position, type = 'tree') {
       low: createRockLowDetail()
     }
   };
-  
+
   const { high, medium, low } = geometries[type] || geometries.tree;
   const lod = createLODObject(high, medium, low);
   lod.position.copy(position);
-  
+
   return lod;
 }
 
@@ -544,35 +544,35 @@ export class PerformanceMonitor {
     this.lastTime = performance.now();
     this.callbacks = [];
   }
-  
+
   update() {
     const now = performance.now();
     const delta = now - this.lastTime;
     this.lastTime = now;
-    
+
     const fps = 1000 / delta;
     this.frames.push(fps);
     if (this.frames.length > 60) this.frames.shift();
-    
+
     const avgFPS = this.frames.reduce((a, b) => a + b, 0) / this.frames.length;
-    
+
     this.callbacks.forEach(cb => cb({
       fps,
       avgFPS,
       delta,
       memory: performance.memory?.usedJSHeapSize
     }));
-    
+
     return { fps, avgFPS, delta };
   }
-  
+
   onFrame(callback) {
     this.callbacks.push(callback);
     return () => {
       this.callbacks = this.callbacks.filter(cb => cb !== callback);
     };
   }
-  
+
   getStats() {
     if (this.frames.length === 0) return null;
     return {
@@ -598,9 +598,9 @@ monitor.onFrame(({ fps, avgFPS }) => {
 
 function animate() {
   requestAnimationFrame(animate);
-  
+
   monitor.update();
-  
+
   renderer.render(scene, camera);
 }
 animate();

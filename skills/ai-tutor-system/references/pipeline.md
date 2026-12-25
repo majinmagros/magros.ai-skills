@@ -2,12 +2,12 @@
 
 ```
 ┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐
-│ 1. SETUP    │───▶│ 2. CURRÍCULO│───▶│ 3. AULAS    │───▶│ 4. FEYNMAN  │
+│ 1. SETUP    │───│ 2. CURRÍCULO│───│ 3. AULAS    │───│ 4. FEYNMAN  │
 │ Nivelamento │    │ Adaptativo  │    │ Multimodais │    │ Explicação  │
 └─────────────┘    └─────────────┘    └─────────────┘    └─────────────┘
                                                                      │
 ┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────▼────┐
-│ 8. MULTI-   │◀───│ 7. PROGRESS │◀───│ 6. FLASHCARDS│◀───│ 5. ANKI     │
+│ 8. MULTI-   │───│ 7. PROGRESS │───│ 6. FLASHCARDS│───│ 5. ANKI     │
 │ TUTOR       │    │ TRACKING    │    │ (FSRS/SM-2) │    │ CONNECT     │
 └─────────────┘    └─────────────┘    └─────────────┘    └─────────────┘
 ```
@@ -19,14 +19,14 @@ API depth: `references/notebooklm-api.md`, `references/anki-connect.md`,
 
 | Claim | Status | Fonte |
 |---|---|---|
-| NotebookLM API: podcast generation (audio artifacts) | ✅ Confirmado | `notebooklm-py` (`/teng-lin/notebooklm-py`), `client.artifacts.generate_audio` |
-| NotebookLM API: mindmap generation (fluxo 2D, Etapa 3b) | ✅ Confirmado | `notebooklm-py` (`/teng-lin/notebooklm-py`), `generate_mind_map` + `download_mind_map` |
-| NotebookLM API: quiz generation (fluxo 2D, Etapa 3b) | ✅ Confirmado | `notebooklm-py` (`/teng-lin/notebooklm-py`), `generate_quiz` + `download_quiz` |
-| Three.js cidade de conceitos (fluxo 3D, Etapa 3c) | ✅ Confirmado (cross-ref) | `threejs-scene-composer` (Context7 `/mrdoob/three.js`), sem duplicar codigo |
-| Anki Connect API: addNotes programmatic | ✅ Confirmado | `Anki-Connect` (`/websites/git_sr_ht_foosoft_anki-connect`), `addNotes` endpoint |
-| FSRS Algorithm: TypeScript scheduler | ✅ Confirmado | `ts-fsrs` (`/open-spaced-repetition/ts-fsrs`), `fsrs()`, `createEmptyCard`, `Rating.Good` |
-| Qwen3-TTS: voice clone 3s reference audio | ✅ Confirmado | `Qwen3-TTS` (`/qwenlm/qwen3-tts`), `generate_voice_clone(ref_audio, ref_text)` |
-| Cloud Code / Codex / Antigravity agent configs | 🔄 Verificar | Configs locais (`.claude/agents/`, `.codex/agents/`) |
+| NotebookLM API: podcast generation (audio artifacts) | PASS: Confirmado | `notebooklm-py` (`/teng-lin/notebooklm-py`), `client.artifacts.generate_audio` |
+| NotebookLM API: mindmap generation (fluxo 2D, Etapa 3b) | PASS: Confirmado | `notebooklm-py` (`/teng-lin/notebooklm-py`), `generate_mind_map` + `download_mind_map` |
+| NotebookLM API: quiz generation (fluxo 2D, Etapa 3b) | PASS: Confirmado | `notebooklm-py` (`/teng-lin/notebooklm-py`), `generate_quiz` + `download_quiz` |
+| Three.js cidade de conceitos (fluxo 3D, Etapa 3c) | PASS: Confirmado (cross-ref) | `threejs-scene-composer` (Context7 `/mrdoob/three.js`), sem duplicar codigo |
+| Anki Connect API: addNotes programmatic | PASS: Confirmado | `Anki-Connect` (`/websites/git_sr_ht_foosoft_anki-connect`), `addNotes` endpoint |
+| FSRS Algorithm: TypeScript scheduler | PASS: Confirmado | `ts-fsrs` (`/open-spaced-repetition/ts-fsrs`), `fsrs()`, `createEmptyCard`, `Rating.Good` |
+| Qwen3-TTS: voice clone 3s reference audio | PASS: Confirmado | `Qwen3-TTS` (`/qwenlm/qwen3-tts`), `generate_voice_clone(ref_audio, ref_text)` |
+| Cloud Code / Codex / Antigravity agent configs |  Verificar | Configs locais (`.claude/agents/`, `.codex/agents/`) |
 
 ## Etapa 1: SETUP — Nivelamento Inicial
 
@@ -118,7 +118,7 @@ Quando NAO usar 3D: assunto textual puro, mobile-first, ou orcamento curto — 2
 
 1. Tutor pede: "Explique [conceito] com suas palavras, como se ensinasse a um leigo"
 2. Aluno responde (texto/áudio)
-3. Tutor valida: ✅ Correto → avança, cria flashcards · ⚠️ Parcial → aponta lacuna · ❌ Incorreto → re-explica
+3. Tutor valida: PASS: Correto → avança, cria flashcards · WARNING: Parcial → aponta lacuna · FAIL: Incorreto → re-explica
 
 **Validação:** Semântica (embedding similarity > 0.85) + cobertura de key points.
 

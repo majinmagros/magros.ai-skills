@@ -1,13 +1,13 @@
 # Site Profile: OiiOii.ai
 
 **URL:** https://www.oiioii.ai/
-**驗證狀態:** ✅ 2026-04-18/19 demo + 多次實測；🆕 **2026-06-08 大改版實測**（見 §0）
+**驗證狀態:** PASS: 2026-04-18/19 demo + 多次實測； **2026-06-08 大改版實測**（見 §0）
 **平台類型:** Multi-agent 動畫/影片創作平台
 **Stack:** React + tldraw canvas + **Slate prompt 框**（ref 極不穩定，座標優先；注入用 beforeinput）
 
 ---
 
-## 0. 🆕🆕 2026-06-08 大改版完整重測（三大新功能）
+## 0.  2026-06-08 大改版完整重測（三大新功能）
 
 **改版公告：「OiiOii 新升級，三大重磅功能全新上線」= 智能畫布 / 拉片復刻 / Skill 庫。** 整個首頁與創作介面重設計。以下實機重測。
 
@@ -17,7 +17,7 @@
 - 「晚安，導演！」+ 最近專案橫列 + **亮點功能模板庫** + 活動 banner
 - **亮點功能模板**（點「開始」直接進對應 workflow）：故事劇情 / **拉片復刻(New)** / 場景設計 / 角色設計 / **商品展示廣告** / 我在世界盃現場 / 世界盃大亂鬥 / 無人機空拍 / 卡牌·放置遊戲買量 / 萌寵·懸疑·搞笑故事 / 貼紙設計
 
-### 🔑 新創作流程（取代舊「新建專案 → 自由畫布 chip」）
+### 新創作流程（取代舊「新建專案 → 自由畫布 chip」）
 ```
 1. 左欄點「新建」→ 直接進 /space/{uuid} canvas（即「智能畫布」，不再需要切自由畫布 chip）
 2. 底部 prompt 列工具改版：+ / 劇本 / 「技能 skill ▾」/「Agent ▾」/ 風格 / 資產 / 語言 / send(粉箭頭)
@@ -28,7 +28,7 @@
 5. 點 send 粉箭頭
 ```
 
-**🔧 可靠的 JS 選模型法（2026-06-10 三模型連測驗證，比純座標穩）：**
+**可靠的 JS 選模型法（2026-06-10 三模型連測驗證，比純座標穩）：**
 座標會因 fresh space 載入時機/y 偏移落空。穩做法 = **座標點開 Agent 按鈕（~723,665）** 後，其餘全 JS（用 textContent 比對，不靠座標）：
 ```js
 // (先座標點 Agent 開面板，因為 button 載入時 textContent 可能空，座標較穩)
@@ -38,9 +38,9 @@ const vTab=[...document.querySelectorAll('*')].find(el=>el.children.length<=1&&e
 const opt=[...document.querySelectorAll('*')].find(el=>el.children.length<=2&&el.textContent.trim()==='Kling 3.0 Pro'); opt.scrollIntoView({block:'center'}); (opt.closest('[role="button"],button,li,div')||opt).click();
 // 驗證：currentModel = bottom button 含 model 名
 ```
-⚠️ fresh space 要等 ~2.5s canvas 載入。
+WARNING: fresh space 要等 ~2.5s canvas 載入。
 
-**🔧🔧 最可靠選模型法（2026-06-10 Wan/Kling Omni/HappyHorse 三連測最終定案）= 全 JS 迴圈開面板：**
+**最可靠選模型法（2026-06-10 Wan/Kling Omni/HappyHorse 三連測最終定案）= 全 JS 迴圈開面板：**
 ```js
 // JS 迴圈找+點 Agent 按鈕開面板（避開兩大坑，比座標穩）
 for(let i=0;i<3;i++){
@@ -52,56 +52,56 @@ for(let i=0;i<3;i++){
 // 然後 toggle off / 影片 tab / 點 model（textContent 比對）/ 注入 / send
 ```
 **兩大坑（卡很久才發現）：**
-- **🐞 「Claude is active in this tab group」toast 蓋住 Agent 按鈕**（toast 在底部置中 x~655-915，Agent 在 x~723）→ 座標點 Agent 會點到 toast！每次導航 toast 重現。**JS 找 button 不靠座標就免疫**。
-- **🐞 renderer 累積變重**：開過 ~10 個 space 後同 tab 的 tldraw canvas 變重 → 截圖 timeout、座標點擊建出雜框、面板開不了。**解法：開新分頁**（fresh renderer）navigate 到 oiioii.ai/home 重來，舊重 tab 可關。
-- ⚠️ 別連點 Agent 兩次（座標 + JS）= 開了又關（toggle）。一種方法就好。
+- ** 「Claude is active in this tab group」toast 蓋住 Agent 按鈕**（toast 在底部置中 x~655-915，Agent 在 x~723）→ 座標點 Agent 會點到 toast！每次導航 toast 重現。**JS 找 button 不靠座標就免疫**。
+- ** renderer 累積變重**：開過 ~10 個 space 後同 tab 的 tldraw canvas 變重 → 截圖 timeout、座標點擊建出雜框、面板開不了。**解法：開新分頁**（fresh renderer）navigate 到 oiioii.ai/home 重來，舊重 tab 可關。
+- WARNING: 別連點 Agent 兩次（座標 + JS）= 開了又關（toggle）。一種方法就好。
 
-### 🆕 模型實測成本+品質（2026-06-10 手動模式 4 連測，credits）
+### 模型實測成本+品質（2026-06-10 手動模式 4 連測，credits）
 | 模型 | 規格 | credits | 實測結果 |
 |---|---|---|---|
-| **Oii Image 2 [Best]** | 圖片海報 | **7** | ✅ **文字渲染旗艦確認**：「Hao0321 COFFEE」品牌名乾淨正確渲染（多數圖模做不到）。要圖內精準文字（海報/包裝/logo）首選 |
-| **Gemini Omni** | 4s 16:9 720p | **20** | ✅ 球鞋 clean concrete hero，多參輸入 |
-| **Oii X Imagine** | 6s 16:9 | **24** | ✅「低成本超寫實」確認，咖啡乾淨寫實 CP 值高 |
+| **Oii Image 2 [Best]** | 圖片海報 | **7** | PASS: **文字渲染旗艦確認**：「Hao0321 COFFEE」品牌名乾淨正確渲染（多數圖模做不到）。要圖內精準文字（海報/包裝/logo）首選 |
+| **Gemini Omni** | 4s 16:9 720p | **20** | PASS: 球鞋 clean concrete hero，多參輸入 |
+| **Oii X Imagine** | 6s 16:9 | **24** | PASS:「低成本超寫實」確認，咖啡乾淨寫實 CP 值高 |
 | Seedance 2.0 pro | (見 §12.5 盒飯 formula) | ~ | 影片旗艦 |
-| 商品展示廣告 skill | 15s 16:9 **1080p** | **~1,500** | ✅ 玫瑰金腕錶精緻，但多 gate agent + 1080p，貴 75× |
+| 商品展示廣告 skill | 15s 16:9 **1080p** | **~1,500** | PASS: 玫瑰金腕錶精緻，但多 gate agent + 1080p，貴 75× |
 > **手動模式（Agent off + 選模型）每支 7-30cr 超便宜**（圖 7cr / 短影片 20-24cr）；skill 模式貴很多（~1500cr）。要大量試/迭代 → 手動。要圖內文字 → Oii Image 2。要低成本影片 → Oii X Imagine / Gemini Omni。
 
-### 🆕 三模型香水瓶對比（2026-06-10 同 prompt 實測 Kling/Vidu/Hailuo）
+### 三模型香水瓶對比（2026-06-10 同 prompt 實測 Kling/Vidu/Hailuo）
 | 模型 | 結果 | note |
 |---|---|---|
 | **Kling 3.0 Pro** | 六角玻璃台座、乾淨棚拍、金噴頭+琥珀液、暗反光 | 乾淨產品棚拍風 |
 | **Vidu Q3 Pro** | 修長瓶、紅琥珀漸層、洋紅氛圍光暈、戲劇打光 | editorial/戲劇感更強 |
-| **Hailuo 2.3 Pro** | （5s）方形瓶、金蓋、圓黑台座、戲劇頂聚光、暗色極簡 | ⚠️ 見下方時長限制；agent 自動修正衝突後成功 |
+| **Hailuo 2.3 Pro** | （5s）方形瓶、金蓋、圓黑台座、戲劇頂聚光、暗色極簡 | WARNING: 見下方時長限制；agent 自動修正衝突後成功 |
 - 三者都讓香水瓶清楚當 hero（禁抽象 ✓），但**打光性格不同**：Kling 偏乾淨棚拍、Vidu 偏戲劇 editorial。選模型可依想要的廣告調性。
-- **⚠️⚠️ 模型時長限制不同，切模型舊時長殘留會衝突！**：**Hailuo 2.3 Pro 僅支持 5s**（殘留 6s → 「生成失敗：hailuo23pro 僅支持 5秒」）。**好消息：OiiOii agent 會抓到衝突**並跳「調整為 5 秒繼續 / 換模型」→ 點調整即可。各模型上限：Hailuo 5s / Gemini Omni 預設 4s / X Imagine 6s / Seedance 10s。切模型後檢查時長。
+- **WARNING:WARNING: 模型時長限制不同，切模型舊時長殘留會衝突！**：**Hailuo 2.3 Pro 僅支持 5s**（殘留 6s → 「生成失敗：hailuo23pro 僅支持 5秒」）。**好消息：OiiOii agent 會抓到衝突**並跳「調整為 5 秒繼續 / 換模型」→ 點調整即可。各模型上限：Hailuo 5s / Gemini Omni 預設 4s / X Imagine 6s / Seedance 10s。切模型後檢查時長。
 
-### 🆕 模型清單變動（2026-06-08 實測）
+### 模型清單變動（2026-06-08 實測）
 **圖片：** **Oii Image 2 [Best]**（超強文字控制+寫實，新旗艦，取代 GPT-Image2）/ Oii Nano Pro / Oii Nano 2 / **Oii 4o**（GPT-4o 改名）/ Midjourney niji7 / Seedream 5.0
-**影片：** Seedance 2.0 pro/fast / Seedance 1.5 Pro / **🆕 Gemini Omni**（Google 模型上架了！）/ **🆕 Oii X Imagine**（新）/ Sora2（仍列，API 代理）/ Vidu Q3 Mix/Ref/Pro·Q2 / Kling 3.0 Pro/std·V3 Omni·O1·2.6 / Hailuo 2.3 Pro/Std / Wan 2.7 / HappyHorse / **Oii Agent**（智能路由）
+**影片：** Seedance 2.0 pro/fast / Seedance 1.5 Pro / ** Gemini Omni**（Google 模型上架了！）/ ** Oii X Imagine**（新）/ Sora2（仍列，API 代理）/ Vidu Q3 Mix/Ref/Pro·Q2 / Kling 3.0 Pro/std·V3 Omni·O1·2.6 / Hailuo 2.3 Pro/Std / Wan 2.7 / HappyHorse / **Oii Agent**（智能路由）
 
-### 自動化延續性（✅ 2026-06-10 新 SOP 實機驗證通過）
+### 自動化延續性（PASS: 2026-06-10 新 SOP 實機驗證通過）
 
 **完整驗證路徑（跑 Gemini Omni 球鞋廣告實測成功）：**
 ```
 1. 左欄「新建」→ /space/{uuid} canvas
 2. 底部「Agent ▾」按鈕 → 模型面板：
    - 點右上「Agent」toggle 關掉（粉→灰）才能指定模型（ON=AI自動挑）
-   - 影片 tab → 點「Gemini Omni」（或其他）→ 底部變「⚡自由創作 ▾ + Gemini Omni ▾ + 16:9·4s·720p + 20cr」
-3. Slate beforeinput insertFromPaste 注入 → domLen 增加 ✅ 照舊可用
+   - 影片 tab → 點「Gemini Omni」（或其他）→ 底部變「自由創作 ▾ + Gemini Omni ▾ + 16:9·4s·720p + 20cr」
+3. Slate beforeinput insertFromPaste 注入 → domLen 增加 PASS: 照舊可用
 4. send button class `_send-section_tx61o_*`（仍 _send-section_ 系列）→ 點擊
-5. ⚠️ **prompt 框不會清空**（before==after），但**左側 Oii Agent 面板出現工作流**（藝術總監規劃完成→激活工作流→工作中…）= 生成已啟動。**別只看框沒清空就以為失敗，要看 agent 面板「工作中…」**
+5. WARNING: **prompt 框不會清空**（before==after），但**左側 Oii Agent 面板出現工作流**（藝術總監規劃完成→激活工作流→工作中…）= 生成已啟動。**別只看框沒清空就以為失敗，要看 agent 面板「工作中…」**
 ```
 
-- ✅ **prompt 框仍是 Slate** → beforeinput insertFromPaste 注入法續用
-- ⚠️ **入口變了**：舊「新建專案→自由畫布」JS 點擊鏈失效 → 改「左欄新建 → 直接 canvas」
-- ⚠️ **模型選擇器位置變了**：舊「智能模型」按鈕 → 新「Agent ▾」按鈕；toggle 名稱 智能模型→**Agent**
-- ⚠️ **Gemini Omni 在 OiiOii 預設 4s / 16:9 / 720p = 20 credits**（比 Flow 的 10s 短，要長要改設定）
-- 🆕 新增 **拉片復刻**（上傳參考影片逐鏡復刻）、**Skill 庫**（左欄技能，可複用 workflow）、**商品展示廣告模板**（產品廣告專用，符合「產品清楚 hero」原則，待深測）
+- PASS: **prompt 框仍是 Slate** → beforeinput insertFromPaste 注入法續用
+- WARNING: **入口變了**：舊「新建專案→自由畫布」JS 點擊鏈失效 → 改「左欄新建 → 直接 canvas」
+- WARNING: **模型選擇器位置變了**：舊「智能模型」按鈕 → 新「Agent ▾」按鈕；toggle 名稱 智能模型→**Agent**
+- WARNING: **Gemini Omni 在 OiiOii 預設 4s / 16:9 / 720p = 20 credits**（比 Flow 的 10s 短，要長要改設定）
+- 新增 **拉片復刻**（上傳參考影片逐鏡復刻）、**Skill 庫**（左欄技能，可複用 workflow）、**商品展示廣告模板**（產品廣告專用，符合「產品清楚 hero」原則，待深測）
 - 下方舊 §1-§12 SOP 多數仍適用（canvas/Slate/盒飯機制未變），但**入口與模型選擇器步驟以本 §0 為準**
 
-### 🆕 Skill 庫 / 模板 = skillId 系統（2026-06-10 完整實測）
+### Skill 庫 / 模板 = skillId 系統（2026-06-10 完整實測）
 - 首頁「亮點功能」模板點開 = 帶 `?skillId=xxx` 的 space。例：**商品展示廣告 = `ecommerce_ads_skill`**（底部技能按鈕顯示「通用商品展示廣告」）。
-- **🔑 架構發現：OiiOii 的 skill 跟 Claude skill 一樣有 SKILL.md！** agent 實際會「**讀取『ecommerce_ads_skill』的完整 SKILL.md 入口說明**」來知道步驟/規範/約束。= OiiOii skill 庫 = 一堆 SKILL.md 驅動的引導式 agent workflow。
+- ** 架構發現：OiiOii 的 skill 跟 Claude skill 一樣有 SKILL.md！** agent 實際會「**讀取『ecommerce_ads_skill』的完整 SKILL.md 入口說明**」來知道步驟/規範/約束。= OiiOii skill 庫 = 一堆 SKILL.md 驅動的引導式 agent workflow。
 - **商品展示廣告 skill = 引導式 5 步表單**（不是一鍵生成，注入 prompt 後 agent 抽參數→跳表單）：
   1. **商品名稱**（從 prompt 自動抽）
   2. **商品白底圖（可選）** — 「上傳乾淨白底圖讓 AI 精準還原；不傳則自動生成」= **i2v 鎖形狀的產品化**（呼應 quality-control §1 + i2v 流程）
@@ -110,31 +110,31 @@ for(let i=0;i<3;i++){
   5. **旁白/對白語言**：繁中/英/日
   → 「確認提交」→ **第二組自適應 gate**（agent 依需求智能精簡方案）：製作流程方案（同意直接生 / 修改加模特場景）→ 寬高比（16:9 TVC / 9:16 抖音小紅書 / 1:1 詳情頁）→ 光影動態細節（可選）→ **確認並開始生成** → 自動生 hero 白底圖 → i2v 動畫化 15s
 - **產品廣告最佳路徑（改版後）：** 有真實產品圖 → 商品展示廣告 skill 上傳白底圖（鎖形狀）→ 5 步表單 → 生成。比手動自由畫布更結構化、更符合「產品清楚 hero」。
-- **⚠️⚠️ 成本警告（實測 2026-06-10 完整跑完）：商品展示廣告 skill 一支 15s 1080p 腕錶廣告 = ~1,500 credits**（20,612→19,087）。對比**手動自由創作 Gemini Omni 4s 720p = 20 credits** → **skill 貴約 75×**！貴在：多 gate agent 推理 + 1080p Seedance 2.0 Pro 15s。成品品質：玫瑰金腕錶清楚 hero、1080p、奢華質感到位（符合禁抽象）。
+- **WARNING:WARNING: 成本警告（實測 2026-06-10 完整跑完）：商品展示廣告 skill 一支 15s 1080p 腕錶廣告 = ~1,500 credits**（20,612→19,087）。對比**手動自由創作 Gemini Omni 4s 720p = 20 credits** → **skill 貴約 75×**！貴在：多 gate agent 推理 + 1080p Seedance 2.0 Pro 15s。成品品質：玫瑰金腕錶清楚 hero、1080p、奢華質感到位（符合禁抽象）。
 - **決策：要快/省/迭代 → 手動自由創作（Agent▾→Slate注入→send）；要 1080p 精緻成品+有真實產品圖+不在乎成本 → skill。** 自動化跑 skill 要點 ~10 個「下一步/確認」button（textContent 比對找），且 1080p 生成 ~5-7 分鐘。
 - 其他 skill 同理（各有自己的 SKILL.md + 引導表單）：拉片復刻 / 角色設計 / 場景設計 / 無人機空拍。底部「技能 skill ▾」可切換/疊加。
 - **自動化：** 套 skill = 首頁點模板（或底部技能 skill ▾ 選）→ 進帶 skillId 的 space → Slate 注入 prompt → agent 跳表單 → JS 填表單欄位 + 點「下一步」×N → 「確認提交」。表單欄位是一般 input/contenteditable，下一步/確認提交是一般 button（用 textContent 比對找）。
 
-### ✅ i2v 觸發改版後仍有效（2026-06-10 實機驗證）
+### PASS: i2v 觸發改版後仍有效（2026-06-10 實機驗證）
 - 右鍵 canvas 圖 → context menu **「生成影片」仍在**（+ 新增「存為角色/存為場景/存為風格」餵一致性/資產系統）。§12.10.10 SOP 不變。
 - 點生成影片 → canvas-side i2v 框：**圖自動附**（多參 slot）+ **Seedance 2.0 pro 自動選** + 預設 16:9·10s·720p·**140cr**。
-- 🆕 i2v 框 tabs：**文生 / 多參（多參考圖，可加圖片+影片）/ 首尾幀（first-last frame 控制）** —— 比舊版增強。
+- i2v 框 tabs：**文生 / 多參（多參考圖，可加圖片+影片）/ 首尾幀（first-last frame 控制）** —— 比舊版增強。
 - 注入運鏡 prompt 進**右側 canvas-side 框**（contenteditable left>600，不是左 agent panel）→ beforeinput 注入 → send（i2v 框右側粉箭頭 left>980）。i2v prompt 照規則 prefix「根據圖片中的物體、畫面、風格來生成影片」+ 只寫運鏡。
 
-### ✅ 一致性系統：存為角色/場景/風格（2026-06-10 實測，免費）
+### PASS: 一致性系統：存為角色/場景/風格（2026-06-10 實測，免費）
 - 選中 canvas 圖右鍵 → **存為角色 / 存為場景 / 存為風格** → toast「已存為風格」→ 存進**資產庫**。
 - 之後新生成用底部「**資產**」按鈕引用（= Seedance `@AssetName` 分派職責技巧的 OiiOii UI；角色鎖造型、場景鎖背景、風格鎖質感）→ 跨鏡頭一致性。
-- ⚠️ **gotcha：右鍵前要先左鍵「選中」圖**，否則右鍵出的是 canvas 選單（貼上/多選/一鍵整理/添加畫板/上傳）不是圖片選單。圖片選單才有生成影片/存為角色等。
+- WARNING: **gotcha：右鍵前要先左鍵「選中」圖**，否則右鍵出的是 canvas 選單（貼上/多選/一鍵整理/添加畫板/上傳）不是圖片選單。圖片選單才有生成影片/存為角色等。
 
-### 🆕 拉片復刻（三大新功能之一，2026-06-10 測繪入口）
+### 拉片復刻（三大新功能之一，2026-06-10 測繪入口）
 - 首頁「拉片復刻」模板 → 進 canvas，5 步引導 tour（提示 1/5「上傳影片」），中央大框 +上傳，tooltip「**在這裡上傳一段影片開始複刻**」。
 - 用途：**上傳一段參考影片 → 逐鏡復刻**（分析參考片運鏡/節奏/結構 → 重新生成同結構的新片）。適合「看到喜歡的影片想複刻同款運鏡/結構」。
-- ⚠️ **需本地參考影片檔上傳才能跑**（用 file_upload）。本次無參考片，僅測繪入口/用途；完整逐鏡流程待有參考片時跑。
+- WARNING: **需本地參考影片檔上傳才能跑**（用 file_upload）。本次無參考片，僅測繪入口/用途；完整逐鏡流程待有參考片時跑。
 
-### ✅ Skill 庫 /skill 頁（2026-06-10 實測）
+### PASS: Skill 庫 /skill 頁（2026-06-10 實測）
 - 左欄「技能」→ `/skill` 頁 = **OiiOii 官方策展 skill 庫**，分類 tab：全部 / 自媒體 / 廣告行銷 / 遊戲 / 周邊設計。
 - 每個 skill 卡：名稱 + 描述 + 「查看 N 個案例」+ **bookmark 收藏** + **試試看**（= 進帶 skillId 的 space）。例：無人機航拍「需上傳標註路徑的遠景圖（箭頭標起點終點）」。
-- **⚠️ 無 UI 開放用戶自建/上傳自訂 SKILL.md**（這頁沒有 create/新增按鈕）。**複用方式 = bookmark 收藏 + 從創作頁底部「技能 skill ▾」選用官方 skill**。自訂 workflow 目前靠官方 skill 組合，不是自寫 SKILL.md。
+- **WARNING: 無 UI 開放用戶自建/上傳自訂 SKILL.md**（這頁沒有 create/新增按鈕）。**複用方式 = bookmark 收藏 + 從創作頁底部「技能 skill ▾」選用官方 skill**。自訂 workflow 目前靠官方 skill 組合，不是自寫 SKILL.md。
 
 ### 待深測（下次）
 - 拉片復刻完整逐鏡流程（需用戶提供參考影片檔上傳；入口+用途已測繪，recreation 技巧見 multimodel-video-cheatsheet.md）
@@ -148,10 +148,10 @@ for(let i=0;i<3;i++){
 │ Top bar: 繁體中文選單 | 問題 | 加入會員 | 我的資產 | [代幣] │
 ├──────────────┬──────────────────────────────────────────┤
 │ Left Sidebar │ Center Canvas (tldraw)                    │
-│ - 🏠 首頁    │                                           │
-│ - 📁 項目    │  [agent 產出顯示區：劇本卡 / 角色圖 /      │
-│ - 👤 人像    │   場景圖 / 分鏡 / 影片]                    │
-│ - 🗑 回收站  │                                           │
+│ -  首頁    │                                           │
+│ -  項目    │  [agent 產出顯示區：劇本卡 / 角色圖 /      │
+│ -  人像    │   場景圖 / 分鏡 / 影片]                    │
+│ -  回收站  │                                           │
 │ - (+) New    │                                           │
 ├──────────────┴──────────────────────────────────────────┤
 │ Left Panel (chat-thread): agent 訊息 + 互動 UI          │
@@ -225,7 +225,7 @@ for(let i=0;i<3;i++){
 
 每個 agent 2-5 分鐘出一次互動 UI。**60s polling 最好，別等超過 3 分鐘。**
 
-#### 3A — 🔥 藝術總監 (第 1 個 agent)
+#### 3A —  藝術總監 (第 1 個 agent)
 
 **agent 訊息** (上方 chat-thread，要 scroll up 看)：「規劃完成 → 導演我收到你的創意提案...」
 
@@ -239,11 +239,11 @@ for(let i=0;i<3;i++){
 | 右上 | (425, 290) | 治癒 |
 | 左下 | (155, 425) | 溫柔 ★ demo 實測 |
 | 中下 | (290, 425) | 青春 |
-| 右下 (🎲 隨機) | (425, 425) | |
+| 右下 ( 隨機) | (425, 425) | |
 
 選中後右下出粉色泡泡 = 送出確認。
 
-#### 3B — 🔥 編劇 (第 2 個 agent)
+#### 3B —  編劇 (第 2 個 agent)
 
 **agent 訊息：** 「劇本完成 → 場景 1：XXX」
 **中央畫布：** 「我的劇本」卡片 + 完整劇本 (含內心 OS / 動作 / 對白)
@@ -254,9 +254,9 @@ for(let i=0;i<3;i++){
 | 滿意，請繼續角色設計 | x=290, y=385~430 | 通過進下階段 |
 | 我要修改 | x=290, y=455~480 | 回調 |
 
-**⚠️ 確認按鈕 y 座標會漂** — 實測 385 → 573 → 428 都出現過。**click 前必先 screenshot 定位 y**。
+**WARNING: 確認按鈕 y 座標會漂** — 實測 385 → 573 → 428 都出現過。**click 前必先 screenshot 定位 y**。
 
-#### 3C — 🔥 角色設計師 (第 3 個 agent，3 層確認)
+#### 3C —  角色設計師 (第 3 個 agent，3 層確認)
 
 黃色王冠圖標。**有 3 個子階段：**
 
@@ -284,7 +284,7 @@ for(let i=0;i<3;i++){
 | 滿意，請繼續生成角色概念圖 | x=290, y 漂 | ★ |
 | 我要修改 | 下方 | |
 
-**⚠️ 這階段 agent 可能自主改 brief 裡的視覺細節** — 實測寫「黑底白爪白胸斑貓」，agent 生成變「橘貓」。demo 可接受或走修改。
+**WARNING: 這階段 agent 可能自主改 brief 裡的視覺細節** — 實測寫「黑底白爪白胸斑貓」，agent 生成變「橘貓」。demo 可接受或走修改。
 
 **3C-3 角色概念圖確認** (character sheet 生成)
 
@@ -295,7 +295,7 @@ for(let i=0;i<3;i++){
 | 滿意，請繼續場景設計 | x=290, y 漂 | ★ |
 | 我要修改 | 下方 | |
 
-#### 3D — 🔥 場景設計師 (第 4 個 agent，3 層確認)
+#### 3D —  場景設計師 (第 4 個 agent，3 層確認)
 
 紅色火焰圖標。**結構跟角色設計師一樣的 3 層：**
 
@@ -320,7 +320,7 @@ for(let i=0;i<3;i++){
 | 滿意，請繼續分鏡設計 | ★ |
 | 我要修改 | |
 
-#### 3E — 🔵 分鏡師 ⚠️ **付費牆階段**
+#### 3E —  分鏡師 WARNING: **付費牆階段**
 
 藍色圖標 (`@場景設計師 邀請 @分鏡師 加入了群聊`)。
 
@@ -329,8 +329,8 @@ for(let i=0;i<3;i++){
 **影片模型 (2 選 1)：**
 | 選項 | 座標 | 成本 |
 |---|---|---|
-| Sora 2 試用 | x=193, y=279 (舊) / y=194 (scroll 後) | **$7 解鎖** ⚠️ |
-| Seedance 2.0 試用 | x=390, y=279 / y=194 | **$7 解鎖** ⚠️ |
+| Sora 2 試用 | x=193, y=279 (舊) / y=194 (scroll 後) | **$7 解鎖** WARNING: |
+| Seedance 2.0 試用 | x=390, y=279 / y=194 | **$7 解鎖** WARNING: |
 
 **分鏡方案 (2 選 1)：**
 | 選項 | 座標 | 用途 |
@@ -340,7 +340,7 @@ for(let i=0;i<3;i++){
 
 **確認並繼續：** x=290, y 漂 (477 / 497 / 520 都出現過)
 
-**⚠️ 付費牆機制：**
+**WARNING: 付費牆機制：**
 - 點 Sora 2 或 Seedance 2.0 → 跳 modal：「模型稍貴，為您奉上 **$7 (1,000 便當) 試用套餐**」
 - 兩個按鈕：`$7 小試一下` / `升級會員（不差錢）`
 - **不付費就無法進到 confirmation send 成功**
@@ -361,10 +361,10 @@ for(let i=0;i<3;i++){
 
 | 階段 | 成本 | 驗證 |
 |---|---|---|
-| Brief + 藝術總監 + 情緒 + 劇本 | 免費 (2,000 FREE 代幣內) | ✅ |
-| 角色設計 (風格 + 主圖 + 概念圖) | 免費 | ✅ (代幣仍 2,000 未扣) |
-| 場景設計 (風格 + 主圖 + 多視圖) | 免費 | ✅ |
-| **分鏡 → 影片生成** | **$7 / 1,000 便當 一次性** | ✅ 實測彈窗 |
+| Brief + 藝術總監 + 情緒 + 劇本 | 免費 (2,000 FREE 代幣內) | PASS: |
+| 角色設計 (風格 + 主圖 + 概念圖) | 免費 | PASS: (代幣仍 2,000 未扣) |
+| 場景設計 (風格 + 主圖 + 多視圖) | 免費 | PASS: |
+| **分鏡 → 影片生成** | **$7 / 1,000 便當 一次性** | PASS: 實測彈窗 |
 | 會員訂閱升級 | 價格未查 | - |
 
 ---
@@ -440,15 +440,15 @@ for(let i=0;i<3;i++){
 
 ---
 
-## 11. ⚡ Chain Speed Optimization (OiiOii 連跑多劇本)
+## 11.  Chain Speed Optimization (OiiOii 連跑多劇本)
 
 **OiiOii 比較特殊 — 是 agent workflow 不是純 prompt 工具。chain 機會少 (通常 1 個劇本 = 1 個專案)，但**選項點選**階段可以省。
 
 ### 選項 chain SOP
 
 **重要陷阱：** OiiOii 是 React/tldraw，**ref 易失效**。每個選項點之間：
-- ✅ screenshot → 找新 ref → 立刻 left_click (不插任何中間 tool call)
-- ❌ find → screenshot → click — **ref 已失效**
+- PASS: screenshot → 找新 ref → 立刻 left_click (不插任何中間 tool call)
+- FAIL: find → screenshot → click — **ref 已失效**
 
 **選項 click 流程 (比 Suno 慢但可靠)：**
 ```
@@ -460,9 +460,9 @@ for(let i=0;i<3;i++){
 ```
 
 **禁忌：**
-- ❌ 跳過 screenshot 驗 selected 狀態 — pink ring = hover 不是 selected
-- ❌ 「選項暫不支援重選」toast 出現 → **已提交，不要再點**，不是失敗
-- ❌ TodoWrite 每選項一次
+- FAIL: 跳過 screenshot 驗 selected 狀態 — pink ring = hover 不是 selected
+- FAIL: 「選項暫不支援重選」toast 出現 → **已提交，不要再點**，不是失敗
+- FAIL: TodoWrite 每選項一次
 
 **何時可以 chain：** 多個劇本獨立創建時，1 個劇本 1 次完整流程；劇本間沒共享 state，可以連跑但不要多 tab 並行。
 
@@ -485,12 +485,12 @@ for(let i=0;i<3;i++){
 
 ```
 ┌─ Left (chat panel, ~520px wide) ─┬─ Right (tldraw canvas) ────┐
-│ 🎨 藝術總監                       │                              │
+│  藝術總監                       │                              │
 │ 「自由選擇模型，快速生成圖片或視訊素材」│                              │
 │                                   │   [Empty Frame / generated  │
 │ [prompt textbox]                  │    results stacked here]    │
-│ [+] [📊 model] [👤] [😊] [⋯= settings]│                          │
-│                   [🍱 X 盒飯] [➤]   │                              │
+│ [+] [ model] [] [] [⋯= settings]│                          │
+│                   [ X 盒飯] [➤]   │                              │
 └───────────────────────────────────┴──────────────────────────────┘
 ```
 
@@ -499,18 +499,18 @@ for(let i=0;i<3;i++){
 | Icon | 座標 (1568×708) | 功能 | 備註 |
 |---|---|---|---|
 | `+` | (107, 673) | 附加 / 上傳參考圖 | 未深驗 |
-| `📊` bars | (137, 673) | **模型選擇** | 開 dropdown |
-| `👤` | (166, 673) | 角色 / 人像 | 未深驗 |
-| `😊` | (196, 673) | 風格 | 未深驗 |
+| `` bars | (137, 673) | **模型選擇** | 開 dropdown |
+| `` | (166, 673) | 角色 / 人像 | 未深驗 |
+| `` | (196, 673) | 風格 | 未深驗 |
 | `⋯=` sliders | (225, 673) | **比例/時長/解析度設定** ★ | 影片模型才顯示時長/解析度 |
-| 🍱 cost | (~450, 673) | 當前生成成本 (盒飯) | 動態更新 |
+|  cost | (~450, 673) | 當前生成成本 (盒飯) | 動態更新 |
 | `➤` send | (486, 673) | 送出生成 | |
 
 ### 12.4 模型 dropdown — 24 個全列表
 
 **結構：** 上方 `圖片` / `影片` 切換 tab + 右上 `智能模型` toggle (ON = 由 AI 挑模型)。toggle OFF 才顯示全模型並自選。
 
-**⚠️ 關鍵陷阱 — 智能模型 toggle (2026-04-20 實測)：**
+**WARNING: 關鍵陷阱 — 智能模型 toggle (2026-04-20 實測)：**
 
 `智能模型` toggle 位置：模型 panel 右上角 ~(313, 400)，預設 **ON**（粉色滑桿）。
 
@@ -522,7 +522,7 @@ for(let i=0;i<3;i++){
 
 **驗證 log：** 2026-04-20 跑賽博武士 15s 戰鬥 prompt 3 次都被 override 到 Sora 2，直到關 toggle + 手點 Seedance 2.0 pro 才成功用對模型（規劃步驟顯示 "使用Seedance 2.0生成影片" ✓ 綠勾）。
 
-#### 🖼 圖片 (8 個)
+#### 圖片 (8 個)
 
 | 模型 | Badge | 定位 |
 |---|---|---|
@@ -535,7 +535,7 @@ for(let i=0;i<3;i++){
 | Seedream 4.5 | | 默認 2K，最懂亞洲人寫真 |
 | Gpt 4o | | 輸入理解最好，生成速度慢 |
 
-#### 🎬 影片 (16 個)
+#### 影片 (16 個)
 
 | 模型 | Badge | 定位 |
 |---|---|---|
@@ -584,7 +584,7 @@ for(let i=0;i<3;i++){
 
 **省錢鐵則：** 測試用 **fast + 480p + 10s = 50 盒飯** 最便宜。滿意再用 pro + 720p。
 
-**其他模型的 cost formula 待驗** — Kling 3.0 Pro / Vidu Q3 Ref 預計更貴（🔴 Sora 2 已停運，不再可用）。
+**其他模型的 cost formula 待驗** — Kling 3.0 Pro / Vidu Q3 Ref 預計更貴（ Sora 2 已停運，不再可用）。
 
 ### 12.6 盒飯 vs STAR 雙貨幣系統
 
@@ -592,8 +592,8 @@ OiiOii 有 **兩套 credit system**：
 
 | 貨幣 | 用途 | 取得 | 驗證 |
 |---|---|---|---|
-| **STAR** | Story Video agent workflow (Phase 0-3E) | 免費 + 訂閱加購 | ✅ 4,968 remaining after 深夜鳥 (232 用) |
-| **盒飯** | 自由畫布生成 + 1080p 匯出 | 訂閱 / 日常贈送 | ✅ 100 盒飯 (3 天到期)，有限非 credit 池 |
+| **STAR** | Story Video agent workflow (Phase 0-3E) | 免費 + 訂閱加購 | PASS: 4,968 remaining after 深夜鳥 (232 用) |
+| **盒飯** | 自由畫布生成 + 1080p 匯出 | 訂閱 / 日常贈送 | PASS: 100 盒飯 (3 天到期)，有限非 credit 池 |
 
 **注意：**
 - STAR ≠ 盒飯 — 不互通
@@ -621,10 +621,10 @@ OiiOii 有 **兩套 credit system**：
 ```
 
 **禁忌：**
-- ❌ 每生成後 screenshot — 浪費 1.5k token
-- ❌ TodoWrite 每 prompt
-- ❌ 重新開設定 panel 每次 — 設定會記住
-- ❌ 混切模型 — 每切模型設定會 reset
+- FAIL: 每生成後 screenshot — 浪費 1.5k token
+- FAIL: TodoWrite 每 prompt
+- FAIL: 重新開設定 panel 每次 — 設定會記住
+- FAIL: 混切模型 — 每切模型設定會 reset
 
 **並行替代：** 單 prompt 不能 batch 多張 (不像 Ideogram 一次 4 張)。想多樣 **寫多個 prompt 連發** 最快。
 
@@ -632,15 +632,15 @@ OiiOii 有 **兩套 credit system**：
 
 ### 12.8 未驗證 (下次探索補)
 
-- ⏳ `+` icon 上傳參考圖的流程
-- ⏳ `👤` 角色 icon — 是否有 character library
-- ⏳ `😊` 風格 icon — 是否跟 152 種風格庫連動
-- ⏳ 152 種風格入口在自由畫布位置 (初畫面有，選模型後消失)
-- ⏳ 圖片模型 (Nano 2 / Seedream 5.0 / MJ niji7) 的盒飯 cost — 可能更便宜 (沒時長維度)
-- ⏳ Sora 2 / Kling 3.0 Pro / Vidu Q3 Ref 的 cost formula
-- ⏳ 1 次 prompt 能否同時產多張 (變體)
-- ⏳ tldraw canvas 上的 Frames 是否能拖拉編輯、加 text
-- ⏳ 「多選」「添加畫板」按鈕功能
+- `+` icon 上傳參考圖的流程
+- `` 角色 icon — 是否有 character library
+- `` 風格 icon — 是否跟 152 種風格庫連動
+- 152 種風格入口在自由畫布位置 (初畫面有，選模型後消失)
+- 圖片模型 (Nano 2 / Seedream 5.0 / MJ niji7) 的盒飯 cost — 可能更便宜 (沒時長維度)
+- Sora 2 / Kling 3.0 Pro / Vidu Q3 Ref 的 cost formula
+- 1 次 prompt 能否同時產多張 (變體)
+- tldraw canvas 上的 Frames 是否能拖拉編輯、加 text
+- 「多選」「添加畫板」按鈕功能
 
 ---
 
@@ -648,13 +648,13 @@ OiiOii 有 **兩套 credit system**：
 
 **情境：** 用戶指定特定模型 + 特定規格（如「Seedance 2.0 pro 720p 15秒」）— 必須**確保 agent 不 override**、一次到位。
 
-#### 🥇 7 步流程 (< 10 calls，純點擊 < 30 秒 + 等待 ~3 min)
+#### 7 步流程 (< 10 calls，純點擊 < 30 秒 + 等待 ~3 min)
 
 ```
 1. (若未在 space) navigate 到 /home → click 自由畫布入口
    └─ 若已在 /space/<id> 且在自由畫布模式 → 跳過
-2. click 📊 模型 icon (137, 673)        # 打開模型 panel
-3. click 智能模型 toggle OFF (313, 400) # ⚠️ 灰色 = OFF，絕對不能省
+2. click  模型 icon (137, 673)        # 打開模型 panel
+3. click 智能模型 toggle OFF (313, 400) # WARNING: 灰色 = OFF，絕對不能省
 4. click 目標模型 (Best 標籤的在列表最上)
    └─ Seedance 2.0 pro = 第 1 項 ~(225, 485)
    └─ Seedance 2.0 fast = 第 2 項 ~(225, 530)
@@ -664,13 +664,13 @@ OiiOii 有 **兩套 credit system**：
    └─ 每次 click = +1s (非跳 4/8/12)
    └─ 最大值到時 button 變灰
    └─ 720p button ~(415, 620) 若要高解析度 click
-7. click 空白處 (1000, 200) 關設定 panel # ⚠️ 設定會覆蓋 textbox，必須先關
+7. click 空白處 (1000, 200) 關設定 panel # WARNING: 設定會覆蓋 textbox，必須先關
    → click textbox (290, 587)
    → type <prompt>
    → click ➤ send (486, 673)
 ```
 
-#### 📊 模型上限速查（避免「要 20s 被 cap 到 15s」之坑）
+#### 模型上限速查（避免「要 20s 被 cap 到 15s」之坑）
 
 | 模型 | 時長 | 解析度 | 比例 | 720p 成本 | 適用 |
 |---|---|---|---|---|---|
@@ -683,7 +683,7 @@ OiiOii 有 **兩套 credit system**：
 
 **用戶要超過 15s？** Seedance 系列都不行 → 改 Vidu Q3 (16s) 或 Seedance fast × 2 段接續。
 
-#### ⚠️ 三大陷阱速避（本次踩過才寫出來）
+#### WARNING: 三大陷阱速避（本次踩過才寫出來）
 
 1. **智能模型 ON = 手選被 override**
    - 症狀：你選 Seedance 2.0 pro，agent "思考完成" 卻顯示 "使用Sora2生成影片"
@@ -700,7 +700,7 @@ OiiOii 有 **兩套 credit system**：
    - 對策：開一次 sliders panel（+ / - 按一下）→ 右下 cost 才跳到正確值
    - 不要在沒打開 sliders 就相信當前 cost
 
-#### ⏱ 時間預算
+#### 時間預算
 
 | 階段 | 時長 | 備註 |
 |---|---|---|
@@ -710,7 +710,7 @@ OiiOii 有 **兩套 credit system**：
 | Sora 2 同規格 | ~2-4 min | 待驗 |
 | **total per generation** | **~3-4 min** | 含全部 |
 
-#### 🔁 Chain 多次同模型（2+ 次）優化
+#### Chain 多次同模型（2+ 次）優化
 
 模型 + 設定會**記住**，chain 中每次只需：
 ```
@@ -722,7 +722,7 @@ OiiOii 有 **兩套 credit system**：
 ```
 省掉 toggle / 模型 / sliders 的 4 次 click = 每 prompt 省 ~6 秒 + 省 token。
 
-#### 💸 預算建議
+#### 預算建議
 
 - **測試階段：** Seedance 2.0 **fast** + **480p** + 10s = **50 盒飯** 最便宜
 - **品質階段：** Seedance 2.0 **pro** + **720p** + 15s = **210 盒飯** 上限
@@ -731,11 +731,11 @@ OiiOii 有 **兩套 credit system**：
 
 ---
 
-### 12.9.5 ⚡ Speed v2：單次生成 tool-call 最小化 (2026-04-20 實戰優化)
+### 12.9.5  Speed v2：單次生成 tool-call 最小化 (2026-04-20 實戰優化)
 
 前版 §12.9 SOP 驗證 ≈ 11 min + 1.5k token。分析發現 **~40% 浪費在等待迴圈 + 多餘驗證 screenshot**。這是 v2 削刀版。
 
-#### 🔪 五刀優化
+#### 五刀優化
 
 | 刀 | 舊作法 | 新作法 | 省 |
 |---|---|---|---|
@@ -743,9 +743,9 @@ OiiOii 有 **兩套 credit system**：
 | **② 驗證 screenshot** | 每步確認（開 panel / 調滑桿 / 打完字 / 送出後）= 7 張 | 只首尾 2 張 | ~5 calls + 0.4k token |
 | **③ Zoom 驗證 toggle** | zoom 看 switch 顏色 | **信號法**：cost badge 不變 = 模型/設定未變 | -1 call |
 | **④ Prompt 長度** | 400+ 字 English 美圖段 | **180 字 shot-list 腳本**（§12.9.6） | -0.3k token + 10s type |
-| **⑤ 關 panel** | `click (1000, 200)` → `click textbox` | **✅ 實戰驗證：panel 不會自動關**，必須先 click 畫布空白處（如 `800, 300`）→ 再 click textbox。原預想的「textbox click 自動關 panel」是錯的。 | 0（rule stays 2-step） |
+| **⑤ 關 panel** | `click (1000, 200)` → `click textbox` | **PASS: 實戰驗證：panel 不會自動關**，必須先 click 畫布空白處（如 `800, 300`）→ 再 click textbox。原預想的「textbox click 自動關 panel」是錯的。 | 0（rule stays 2-step） |
 
-#### ⏱ 時間 / token 預算比較
+#### 時間 / token 預算比較
 
 | 情境 | Tool calls | 時間 | Token |
 |---|---|---|---|
@@ -753,7 +753,7 @@ OiiOii 有 **兩套 credit system**：
 | **§12.9.5 v2（單次優化）** | **~12** | **~6 min** | **~0.7k** |
 | **§12.9.5 v2 Chain（第 2+ 生成）** | **~5** | **~4 min** | **~0.3k** |
 
-#### ✂️ Chain-ready minimal flow（第 2+ 生成同模型同設定）
+#### Chain-ready minimal flow（第 2+ 生成同模型同設定）
 
 **注意 — 生成後 `時長` 可能被重置回預設 10s**（2026-04-20 驗證：140 → 210 生成後 → 回 140）。ratio/res 會保留，**只有時長需要重調**。
 
@@ -762,7 +762,7 @@ OiiOii 有 **兩套 credit system**：
 1. click sliders (225, 673)
 2. + × N 到目標時長 (462, 560)
 [關 panel — 必要]
-3. click 畫布空白處 (800, 300)  # ⚠️ panel 不會因 textbox click 自動關
+3. click 畫布空白處 (800, 300)  # WARNING: panel 不會因 textbox click 自動關
 [type + send]
 4. click textbox (290, 605)     # y 用 605（590 以上可能仍在 panel 範圍）
 5. ctrl+a → Delete              # 或 triple_click，清空舊內容
@@ -778,22 +778,22 @@ OiiOii 有 **兩套 credit system**：
 - textbox 安全座標 = `(290, 605)` 不是 `(290, 587)` — 587 在時長 panel 範圍內
 - 畫布空白處關 panel = `(800, 300)` 最穩（不點到工具列、不點到視頻縮圖）
 
-#### 🧨 禁忌再強調
+#### 禁忌再強調
 
-- ❌ 不要用 10s wait 迴圈 — 每個 wait 是獨立 tool call，開銷巨大
-- ❌ 不要每次操作後 screenshot — cost badge 已是狀態信號
-- ❌ 不要 zoom 看 toggle — 相信 §12.9 前置狀態
-- ❌ 不要寫 400+ 字 prompt — 藝術總監會重寫，長寫 = 白工 + 浪費 type time
+- FAIL: 不要用 10s wait 迴圈 — 每個 wait 是獨立 tool call，開銷巨大
+- FAIL: 不要每次操作後 screenshot — cost badge 已是狀態信號
+- FAIL: 不要 zoom 看 toggle — 相信 §12.9 前置狀態
+- FAIL: 不要寫 400+ 字 prompt — 藝術總監會重寫，長寫 = 白工 + 浪費 type time
 
 ---
 
-### 12.9.6 🎬 Elite Prompt Engineering：Shot-List 腳本法 (2026-04-20 質感革新)
+### 12.9.6  Elite Prompt Engineering：Shot-List 腳本法 (2026-04-20 質感革新)
 
 **病根：** 寫「美圖羅列段」→ 模型把 15s 當單鏡處理 → 鏡位單一 / 戰鬥鬆散 / 廣告沒節奏。
 
 **解法：** 寫成 **shot-list 腳本** + 時間戳 + 強攝影語 + 類型專用動詞庫。
 
-#### 🧱 通用結構模板
+#### 通用結構模板
 
 ```
 [HEADER]  genre + aspect + duration + palette + lens/film stock
@@ -808,11 +808,11 @@ HERO  [11-15s]  money shot + brand/beat moment
 
 **關鍵：** 模型吃到 `SHOT 1/2/3/HERO` 標籤會**自動切鏡** — 這是 unlock 多鏡位的核心。
 
-#### 📹 通用攝影 / 鏡頭 / 底片詞庫
+#### 通用攝影 / 鏡頭 / 底片詞庫
 
 `dolly push-in` `crane reveal` `whip pan` `orbit` `speed ramp` `time remap` `match cut` `rack focus` `split diopter` `over-the-shoulder` `low-angle hero` `Dutch tilt` `handheld breathe` `anamorphic 2.39:1` `ARRI ALEXA` `Kodak 500T grain` `35mm T1.4 prime` `85mm macro` `vintage cooke anamorphic bloom` `practical backlight` `Villeneuve amber` `Fincher teal-orange` `Deakins golden`
 
-#### ⚔️ 戰鬥類強 token 庫
+#### 戰鬥類強 token 庫
 
 **編舞動詞**（取代弱的 "clash"）：
 `parry → riposte` `bind + disengage` `reversal` `hilt smash` `footwork pivot` `kill-shot freeze`
@@ -826,7 +826,7 @@ HERO  [11-15s]  money shot + brand/beat moment
 **聽覺 cue（幫模型 time beat）：**
 `sub-bass thud on impact` `steel ring` `breath fog` `cloth tear`
 
-#### 🥤 廣告類強 token 庫（飲料 / 產品）
+#### 廣告類強 token 庫（飲料 / 產品）
 
 **4 幕結構：** `cold open tease → pour crescendo → splash freeze → product moneyshot + end-card`
 
@@ -836,7 +836,7 @@ HERO  [11-15s]  money shot + brand/beat moment
 **聽覺 cue：**
 `ASMR pour sound` `satisfying pour-splash-reveal beat` `ice crackle foley`
 
-#### ✍️ 模板示範：冰紅茶 15s（180 字 shot-list）
+#### 模板示範：冰紅茶 15s（180 字 shot-list）
 
 ```
 15s luxury iced black tea commercial, 16:9 anamorphic 2.39,
@@ -860,7 +860,7 @@ end-card negative space for logo.
 Rim-lit sunbeam key, marble bounce fill, amber kitchen bokeh practical.
 ```
 
-#### ✍️ 模板示範：戰鬥 15s（180 字 shot-list）
+#### 模板示範：戰鬥 15s（180 字 shot-list）
 
 ```
 15s cyberpunk samurai duel, 16:9 anamorphic 2.39,
@@ -883,53 +883,53 @@ freeze on blade-light flare, sub-bass thud, motion blur tracers.
 Neon magenta key, cyan fill from wet asphalt bounce, practical sign haze.
 ```
 
-#### 🔑 三不寫（訊號汙染）
+#### 三不寫（訊號汙染）
 
-- ❌ `cinematic` / `ultra-photoreal` / `4K` — 早成雜訊，換成**具體鏡頭 + 底片名**
-- ❌ 單段落羅列形容詞 — 模型會當單鏡處理
-- ❌ 沒時間戳 — 模型無法切鏡節奏
+- FAIL: `cinematic` / `ultra-photoreal` / `4K` — 早成雜訊，換成**具體鏡頭 + 底片名**
+- FAIL: 單段落羅列形容詞 — 模型會當單鏡處理
+- FAIL: 沒時間戳 — 模型無法切鏡節奏
 
-#### 🧪 驗證成本
+#### 驗證成本
 
 Elite prompt 不會增加生成成本（同 210 盒飯），**質感提升在模型側**。首次 token 多寫 ~50，但省下「結果爛再重跑」的 210 盒飯 + 4 min。
 
 ---
 
-### 12.9.7 🎭 角色參考（資產庫）特殊流程 (2026-04-21 實戰發現)
+### 12.9.7  角色參考（資產庫）特殊流程 (2026-04-21 實戰發現)
 
-**發現情境：** 用 😊 icon (195, 673) → 我的資產 → Characters tab → 點角色附到 prompt → submit。
+**發現情境：** 用  icon (195, 673) → 我的資產 → Characters tab → 點角色附到 prompt → submit。
 **與純文字最大差別：** **不是**直接呼叫 Seedance，而是觸發 **3-agent serialized pipeline**。
 
-#### 🔬 Pipeline 解剖
+#### Pipeline 解剖
 
 ```
 [你 submit prompt + char ref]
   ↓
 ① 圖片理解 agent     — 讀角色主圖 → 產出文字描述（canvas 上顯示 "圖片理解中"）
   ↓
-② 👑 角色設計師 agent — 生 3-view turnaround sheet（正/側/背 + 服裝/髮型細節）
+②  角色設計師 agent — 生 3-view turnaround sheet（正/側/背 + 服裝/髮型細節）
   ↓
 ③ Seedance 2.0 pro   — 用 char + turnaround 做 character-consistent video
   ↓
 [結果：canvas 多出 turnaround image + 影片，左側 "已成功產生影片"]
 ```
 
-**visual cue：** canvas 會長出 "👑 角色設計師" 節點 + turnaround sheet image（有「同步資產庫」按鈕可存起來重用）
+**visual cue：** canvas 會長出 " 角色設計師" 節點 + turnaround sheet image（有「同步資產庫」按鈕可存起來重用）
 
-#### ⏱ 時間 / 成本對照
+#### 時間 / 成本對照
 
 | 模式 | 時間 | STAR 消耗（15s pro） | 備註 |
 |---|---|---|---|
 | 純文字 → Seedance | 4-6 min | 210 | §12.9 baseline |
 | **首次用某角色 ref** | **~15 min** | **110**（實測 4,438→4,328） | pipeline serialized，pro 單價反而低？待復核 |
-| 同角色重用（理論） | ~6 min | ~210 | turnaround 已存資產庫 → 跳過設計師 step（⏳ 待驗證） |
+| 同角色重用（理論） | ~6 min | ~210 | turnaround 已存資產庫 → 跳過設計師 step（ 待驗證） |
 
 **為什麼實測 110 STAR 而不是 210？** 待查。可能是：
 - (a) 角色 ref 流程走不同定價（底價 + 設計師贈送？）
 - (b) 某次生成時長被系統降級
 - (c) 觀察誤差（前一次 balance 記錯）
 
-#### 🧭 等待策略（不要 timeout，不要中間亂戳）
+#### 等待策略（不要 timeout，不要中間亂戳）
 
 ```
 submit → Bash sleep 300 (5 min) × 2-3 輪
@@ -938,13 +938,13 @@ submit → Bash sleep 300 (5 min) × 2-3 輪
    ② 左側 panel "已成功產生影片"？
 ```
 
-**⚠️ 第一次用某角色必慢** — 別 sleep 180 就 panic 以為卡住，**給它 15 min**。
+**WARNING: 第一次用某角色必慢** — 別 sleep 180 就 panic 以為卡住，**給它 15 min**。
 
-#### ✍️ 角色 ref prompt 寫法
+#### 角色 ref prompt 寫法
 
-- ✅ `featuring <Name>` / `<Name> does X` — 引用 ref
-- ✅ 直接寫動作 + 場景 — ref 會處理外觀
-- ❌ 別重寫外觀形容 — `a man with short black hair in black t-shirt` 會與 ref 衝突 → 生成混亂
+- PASS: `featuring <Name>` / `<Name> does X` — 引用 ref
+- PASS: 直接寫動作 + 場景 — ref 會處理外觀
+- FAIL: 別重寫外觀形容 — `a man with short black hair in black t-shirt` 會與 ref 衝突 → 生成混亂
 
 **範例（實戰驗證過）：**
 ```
@@ -962,7 +962,7 @@ Photoreal, no stylization.
 ```
 → 結果：Hao 臉部與 ref 一致，光影電影感，蹲姿 hero frame 成功。
 
-#### 🎯 決策樹
+#### 決策樹
 
 ```
 要做角色一致影片？
@@ -973,7 +973,7 @@ Photoreal, no stylization.
 
 ---
 
-### 12.9.8 🛠 Prompt 工具列完整拆解 (2026-04-21 實戰探勘)
+### 12.9.8  Prompt 工具列完整拆解 (2026-04-21 實戰探勘)
 
 **自由畫布底部 prompt 工具列，左到右 5 個 icon：**
 
@@ -981,11 +981,11 @@ Photoreal, no stylization.
 |---|---|---|---|
 | (107, 673) | **+** | **選擇圖片** | 上傳 ref 墊圖，支援 `.jpeg` `.png` `.jpg`，開系統 file picker |
 | (137, 673) | **ll (直條)** | **模型選擇器** | 開 dropdown，有 `圖片` `影片` tabs + 智能模型 toggle + Best 標 |
-| (166, 673) | **🎨 (圓圈相扣)** | **風格庫** | 34 風格 filtered by model（**影片模型全部不支援**）|
-| (195, 673) | **😊** | **我的資產** | 角色 / 場景 ref（§12.10 詳述）|
+| (166, 673) | ** (圓圈相扣)** | **風格庫** | 34 風格 filtered by model（**影片模型全部不支援**）|
+| (195, 673) | **** | **我的資產** | 角色 / 場景 ref（§12.10 詳述）|
 | (225, 673) | **≡ (sliders)** | **參數設定** | duration / aspect / resolution |
 
-#### 📦 模型 Catalog（2026-04-21 實測 list）
+#### 模型 Catalog（2026-04-21 實測 list）
 
 **圖片 tab：**
 | 模型 | 標籤 | 強項 |
@@ -1022,7 +1022,7 @@ Photoreal, no stylization.
 | Vidu Q3 Pro | 60 (預設) | 戰鬥/打鬥專用，便宜 |
 | Nano Pro + 風格 | 7 | 圖片，最便宜 |
 
-#### 🎨 風格庫完整 map
+#### 風格庫完整 map
 
 **開啟方法：** 必先選**圖片**模型 → click (166, 673) → panel 在右側開出
 **關閉方法：** click 畫布空白處 / 再按同 icon / 選定某風格後自動關
@@ -1050,16 +1050,16 @@ Photoreal, no stylization.
 | 歐美CG | Western CG | 粗獷 3D |
 | 方塊世界 | Minecraft | 方塊/像素 |
 
-**選風格後：** prompt bar 會出現 chip `📷 <風格名>`（像資產庫 character chip 一樣），已附到下次 submit
+**選風格後：** prompt bar 會出現 chip ` <風格名>`（像資產庫 character chip 一樣），已附到下次 submit
 
-#### ⚠️ 關鍵規則
+#### WARNING: 關鍵規則
 
 1. **風格庫 ≠ 影片** — 所有影片模型都 reject 風格，要用風格必先切圖片模型
 2. **工作流程：** 風格化影片 = 生圖（Nano Pro + 風格 + 上傳 ref）→ 拿該圖用影片模型做 i2v / frame-ref
 3. **上傳 + 風格 + prompt 三合一** 是黃金組合（尤其 AI真人 類的「建议垫图」風格）
 4. **Vidu Q3 Pro 專門為打鬥調教** — 寫實戰鬥影片首選（取代 Seedance，便宜 3.5 倍 + 打鬥更強）
 
-#### 🚀 寫實戰鬥完整 SOP（2026-04-21 新版）
+#### 寫實戰鬥完整 SOP（2026-04-21 新版）
 
 ```
 Step 1  自由畫布 → 模型 (137, 673) → 圖片 tab → Nano Pro
@@ -1082,7 +1082,7 @@ Step 8  送出 → 得到寫實戰鬥**影片**（~3-5 min，60 盒飯）
 
 ---
 
-### 12.9.9 ⚡ 極速 SOP：5 min → 25 sec（2026-04-21 實戰）
+### 12.9.9  極速 SOP：5 min → 25 sec（2026-04-21 實戰）
 
 **用戶抱怨：** 「5 分鐘太垃圾，能不能 30 秒解決」→ 實測降到 25 秒。
 
@@ -1112,7 +1112,7 @@ Step 8  送出 → 得到寫實戰鬥**影片**（~3-5 min，60 盒飯）
 
 **6 calls ≤ 25 秒**。Screenshot 只在最後送出確認 + 結果完成時各 1 次。
 
-#### ⚠️ 致命坑：底部工具列 y 座標會漂（2026-04-21 教訓 #2）
+#### WARNING: 致命坑：底部工具列 y 座標會漂（2026-04-21 教訓 #2）
 
 **症狀：** 第 4 次 gen 花 2:50 + 500 token（目標 25 秒）。
 
@@ -1133,7 +1133,7 @@ Step 8  送出 → 得到寫實戰鬥**影片**（~3-5 min，60 盒飯）
 | Duration + button | (463, **559**) | (463, **601**) |
 | Submit arrow | (487, **673**) | (487, **715**) |
 
-#### ⚠️ 致命坑：「我想修改」flow 會 reset duration（2026-04-21 教訓 #1）
+#### WARNING: 致命坑：「我想修改」flow 會 reset duration（2026-04-21 教訓 #1）
 
 **症狀：** 左側 agent panel 的「我想修改:」下面直接貼新 prompt 送出，結果 duration 變預設 10 秒（不是你上次的 15 秒）。
 
@@ -1151,12 +1151,12 @@ Step 8  送出 → 得到寫實戰鬥**影片**（~3-5 min，60 盒飯）
 
 | 行為 | 禁/用 | 理由 |
 |---|---|---|
-| 中間 screenshot 驗證 | ❌ | 每張 ~1.5k token，12 張 = 18k 浪費 |
-| 每 click 後 screenshot | ❌ | 座標已記 §12.9.8，點了就對 |
-| 等待用 sleep 60 × N | ❌ | 改 `run_in_background: true` + 一次 sleep 270-300 |
-| 等待 polling 每分鐘 | ❌ | 等通知，不主動 poll |
-| Hao 角色 chip 送出後再重附 | ✅（必）| 這是平台的 session tax，~5 sec，接受 |
-| 首次進 session 先掃 UI | ✅ | 1 次 screenshot 建立座標信心 |
+| 中間 screenshot 驗證 | FAIL: | 每張 ~1.5k token，12 張 = 18k 浪費 |
+| 每 click 後 screenshot | FAIL: | 座標已記 §12.9.8，點了就對 |
+| 等待用 sleep 60 × N | FAIL: | 改 `run_in_background: true` + 一次 sleep 270-300 |
+| 等待 polling 每分鐘 | FAIL: | 等通知，不主動 poll |
+| Hao 角色 chip 送出後再重附 | PASS:（必）| 這是平台的 session tax，~5 sec，接受 |
+| 首次進 session 先掃 UI | PASS: | 1 次 screenshot 建立座標信心 |
 
 #### 等待策略（Seedance pipeline ~8-15 min）
 
@@ -1165,14 +1165,14 @@ submit → Bash sleep 400 (run_in_background:true) → 等通知 → screenshot 
 ```
 
 **絕不：**
-- ❌ sleep 60 × 10 次（浪費 token 每次檢查）
-- ❌ 中間主動 screenshot 看進度
+- FAIL: sleep 60 × 10 次（浪費 token 每次檢查）
+- FAIL: 中間主動 screenshot 看進度
 
 **如果 3 分鐘內有 toast 「配額不足」：** 例外可提早 screenshot。
 
 ---
 
-### 12.9.10 🚫 Prompt 七大垃圾模式（實戰總結）
+### 12.9.10  Prompt 七大垃圾模式（實戰總結）
 
 **這些 pattern 會讓 Seedance / 中文訓練的影片模型產出爛結果：**
 
@@ -1195,19 +1195,19 @@ submit → Bash sleep 400 (run_in_background:true) → 等通知 → screenshot 
 
 **本次修正範例：**
 ```
-Ancient Chinese general Hao0321 charging on galloping black warhorse 
-through golden dawn battlefield, crimson cloak streaming, lamellar 
-bronze armor glinting, jian sword slashing forward in sweeping arc, 
-low-angle tracking shot, thick dust plumes kicked up by thundering 
-hooves, two hundred soldier formation in background with fluttering 
-battle banners, warm golden-copper sunset haze, photorealistic 
+Ancient Chinese general Hao0321 charging on galloping black warhorse
+through golden dawn battlefield, crimson cloak streaming, lamellar
+bronze armor glinting, jian sword slashing forward in sweeping arc,
+low-angle tracking shot, thick dust plumes kicked up by thundering
+hooves, two hundred soldier formation in background with fluttering
+battle banners, warm golden-copper sunset haze, photorealistic
 cinematic, shallow depth of field
 ```
 ~60 字、單一動作流、chip 觸發角色、無導演名、無技術 token 堆。
 
 ---
 
-### 12.9.11 🔬 Seedance 正確 playbook（2026-04-21 社群研究證據版）
+### 12.9.11  Seedance 正確 playbook（2026-04-21 社群研究證據版）
 
 **前面 §12.9.9/10 是我初步推論，這節是跨 X/Threads/Reddit/小紅書/官方 cookbook 的研究證據。詳完整 playbook 見 [../../references/community-prompt-patterns.md](../../references/community-prompt-patterns.md)。**
 
@@ -1239,7 +1239,7 @@ Shot 3 (close-up, 3s): 衝擊 / 呼吸 / 腳步特寫
 
 上傳 ≤15s 動作參考影片，prompt 寫 `imitate the movements of @video1` — 中國創作者公認武打最大 quality jump。
 
-#### ✅ 針對 Hao0321 古代將軍的證據版 prompt（中文）
+#### PASS: 針對 Hao0321 古代將軍的證據版 prompt（中文）
 
 ```
 古代中國將軍 Hao0321 主角，身披金色鱗甲、紅披風在風中翻飛，
@@ -1256,13 +1256,13 @@ Shot 3 (close-up, 3s): 衝擊 / 呼吸 / 腳步特寫
 
 ---
 
-### 12.10 ⚡⚡ 室內設計廣告極速 SOP（2026-05-19 第二輪實戰優化）
+### 12.10  室內設計廣告極速 SOP（2026-05-19 第二輪實戰優化）
 
 **情境：** 用戶說「做個 X 廣告」(室內設計 / 美妝 / 食物 / 商業)，要 Seedance 2.0 pro / 15s / 16:9 / 720p，從 0 到送出。
 
 **核心新發現（覆蓋 §12.9.x 部分）：** OiiOii 改版了，**底部工具列現在直接內建模型 + 設定 selector**，不用再進入舊「自由畫布」的 prompt 工具列流程。
 
-#### ⚠️ 三大新坑（覆蓋舊知識）
+#### WARNING: 三大新坑（覆蓋舊知識）
 
 | # | 坑 | 修法 |
 |---|---|---|
@@ -1270,7 +1270,7 @@ Shot 3 (close-up, 3s): 衝擊 / 呼吸 / 腳步特寫
 | 2 | Canvas 上嵌入式 prompt input 點下去就**消失**，是 thumbnail empty frame | 一律走**左 panel** 的 input（`find` 一定找到 `自由畫布 / 自由選擇模型…`）|
 | 3 | 「智能模型」toggle 預設 ON → 系統會自選便宜模型 | 必須**手動關 toggle + 選 Seedance 2.0 pro** |
 
-#### 🎯 6-Click SOP（viewport 705 基準）
+#### 6-Click SOP（viewport 705 基準）
 
 從主頁 → 送出。**目標 6 個 tool call 內完成**（不含 prompt 撰寫）。
 
@@ -1281,7 +1281,7 @@ Step 1: tabs_create + navigate https://www.oiioii.ai/  + wait 5 + screenshot
 Step 2: click 「自由畫布」chip (758, 325) + wait 3 + screenshot
         → 進 workspace
 Step 3: click 智能模型 chip (165, 670) → 打開 model selector
-Step 4: batch: 
+Step 4: batch:
         - click 影片 tab (275, 430)
         - click Seedance 2.0 pro (216, 530)
         - click 設定 icon (315, 670)
@@ -1297,7 +1297,7 @@ Step 6: batch:
 Total: 6 batches, ~15 tool calls, ~25-35 秒。
 ```
 
-#### 📐 底部工具列座標 cheat sheet（viewport 705）
+#### 底部工具列座標 cheat sheet（viewport 705）
 
 | 元素 | 座標 | 用途 |
 |---|---|---|
@@ -1313,9 +1313,9 @@ Total: 6 batches, ~15 tool calls, ~25-35 秒。
 | Cost 數字 | (455, 670) | STAR 即時預覽 |
 | Prompt input | (300, 605) | 主 prompt 輸入區 |
 
-⚠️ Viewport 751 時 y 全部 +42（見 §12.9.9 cheat sheet）
+WARNING: Viewport 751 時 y 全部 +42（見 §12.9.9 cheat sheet）
 
-#### 📐 Settings panel 座標（panel 開啟後）
+#### Settings panel 座標（panel 開啟後）
 
 | 元素 | 座標 |
 |---|---|
@@ -1327,7 +1327,7 @@ Total: 6 batches, ~15 tool calls, ~25-35 秒。
 | 解析度 **720p** | (470, 619) |
 | 解析度 1080p | (568, 619) |
 
-#### 💰 即時成本表（2026-05-19 確認）
+#### 即時成本表（2026-05-19 確認）
 
 | 模型 | 5s | 10s | 15s |
 |---|---|---|---|
@@ -1337,7 +1337,7 @@ Total: 6 batches, ~15 tool calls, ~25-35 秒。
 
 **Rule of thumb：** Seedance 2.0 pro = **14 STAR/秒**
 
-#### 🎁 隱藏 bonus：免費 reference 圖
+#### 隱藏 bonus：免費 reference 圖
 
 **發現於 2026-05-19：** 在第一次進 workspace 後 click canvas 上的 empty frame，再 type prompt，**系統會自動 trigger 一個 GPT-Image2 / Nano Pro 免費單張圖**（沒扣 STAR）。
 
@@ -1346,7 +1346,7 @@ Total: 6 batches, ~15 tool calls, ~25-35 秒。
 2. 然後**正式**用 Seedance 2.0 pro i2v 把這張圖動畫化
 3. 視覺一致性比純 t2v 更強
 
-#### 🎬 廣告類 Prompt 範本（用 v1.1.0 8 維 + bracketed labels）
+#### 廣告類 Prompt 範本（用 v1.1.0 8 維 + bracketed labels）
 
 ```
 [風格] 高端 {主題} 商業廣告，電影級質感，Sony A7S3/cinema camera 拍攝，4K 超清，自然透光，治癒系空間美學，極簡奢華。 [場景] {空間描述}，{光線描述}，{材質/物件 3-5 項}。 [人物] {角色卡，30-50 字}。 [00:00-00:05] 鏡頭 1：{動作 1}。{運鏡 1}。{光感 / 細節}。 [00:05-00:10] 鏡頭 2：{動作 2}。{運鏡 2 含焦段}。{Macro / 特寫細節}。 [00:10-00:15] 鏡頭 3：{動作 3}。{運鏡 3}。{結尾氛圍}。 [音訊] Sound design {ambient 1-2}、{SFX 2-3}、{music genre + 樂器}。 [Constraints] 不變形、不漂移、無浮水印與字幕、保持人物臉部一致、穩定地平線、穩定時間一致性。
@@ -1361,16 +1361,16 @@ Total: 6 batches, ~15 tool calls, ~25-35 秒。
 | 服飾 | 時尚編輯硬照 | 都市街景 / studio 灰幕 | 模特 + 服裝陳列 |
 | 汽車 | 高速攝影廣告 | 山路 / 海岸公路 / 夜景城市 | 駕駛特寫 / 車身 360° |
 
-#### ✅ 2026-05-19 實戰結果 - 室內設計廣告
+#### PASS: 2026-05-19 實戰結果 - 室內設計廣告
 
 - Prompt 8 維 / 330 字 / 中文 / 3-shot 結構
-- ✅ 設計師人物精準（米白襯衫 + 卡其寬褲 + 黑髮挽起）
-- ✅ 鏡頭 2 macro 抱枕觸碰命中
-- ✅ Constraints tail 穩定（不變形 / 穩定地平線）
-- ✅ 8 分鐘生成完成
-- ✅ 210 STAR 預扣（餘額 20,873 → 待結算）
+- PASS: 設計師人物精準（米白襯衫 + 卡其寬褲 + 黑髮挽起）
+- PASS: 鏡頭 2 macro 抱枕觸碰命中
+- PASS: Constraints tail 穩定（不變形 / 穩定地平線）
+- PASS: 8 分鐘生成完成
+- PASS: 210 STAR 預扣（餘額 20,873 → 待結算）
 
-#### 🚀 下一輪優化方向
+#### 下一輪優化方向
 
 1. **首頁直接 chip "Seedance 2.0 故事動畫"** — 跳過自由畫布，**省 1 click**（待驗證 UI）
 2. **`find` ref 用法** — `find "main prompt textbox"` 比座標穩，但要立刻用（OiiOii ref TTL 短）
@@ -1380,9 +1380,9 @@ Total: 6 batches, ~15 tool calls, ~25-35 秒。
 
 ---
 
-### 12.10.1 ⛔ 故事動畫 mode 警告：**不要拿來做廣告**（2026-05-19 實戰打臉）
+### 12.10.1  故事動畫 mode 警告：**不要拿來做廣告**（2026-05-19 實戰打臉）
 
-**🔴 用戶硬規則（2026-05-19 明示）：「我才叫你用自由畫布」**
+**用戶硬規則（2026-05-19 明示）：「我才叫你用自由畫布」**
 
 OiiOii 任何 video task → **永遠用「自由畫布」**。不要為了「優化」自作主張試其他 chip path（故事動畫 / 劇情故事短片 / 角色設計）。這是用戶歷史明確指令，視同硬規則。
 
@@ -1430,24 +1430,24 @@ Step 6: 最終 commit → 扣 STAR
 
 **Total: 6+ batches，數倍 STAR**，比 §12.10 自由畫布的 6-batch / 210 STAR **更貴更慢**。
 
-#### ✅ 何時用故事動畫
+#### PASS: 何時用故事動畫
 
 - 真的要做**多 shot 長故事**（30s-1min+）
 - 願意花更多 STAR
 - 希望 OiiOii 幫你**自動拆 shot list**（懶得自己寫多鏡 prompt）
 
-#### ❌ 何時不用故事動畫（絕大部分情境）
+#### FAIL: 何時不用故事動畫（絕大部分情境）
 
 - 15s 廣告 → 用 §12.10 自由畫布（210 STAR 一次到位）
 - 想精準控制 duration / aspect / resolution / 模型 → 用 §12.10
 - token / STAR 敏感 → 用 §12.10
 - 趕時間 → 用 §12.10
 
-#### 💡 真正的 SOP 選擇
+#### 真正的 SOP 選擇
 
 | 情境 | 用哪個 |
 |---|---|
-| **15s 標準廣告** | **§12.10（自由畫布 6-batch，210 STAR）✅** |
+| **15s 標準廣告** | **§12.10（自由畫布 6-batch，210 STAR）PASS:** |
 | 5s / 10s 短廣告 | §12.10 自由畫布（70 / 140 STAR）|
 | 9:16 直版 / 1:1 方形 | §12.10 自由畫布 |
 | 1080p（非 720p）| §12.10 自由畫布 |
@@ -1460,18 +1460,18 @@ Step 6: 最終 commit → 扣 STAR
 - 按瀏覽器 back / navigate 回主頁 → workspace 還在，但沒扣費
 - 或直接 navigate 走
 
-#### 🎯 主頁 input 元素座標（viewport 705）
+#### 主頁 input 元素座標（viewport 705）
 
 | 元素 | 座標 | 用途 |
 |---|---|---|
 | Prompt input area | (777, 240) | 主 textarea |
-| Send button（紫色箭頭）| (1081, 325) | 送出 — ⚠️ 看模式不同會路由到劇本編輯（不是直接生成）|
+| Send button（紫色箭頭）| (1081, 325) | 送出 — WARNING: 看模式不同會路由到劇本編輯（不是直接生成）|
 | Seedance 2.0 故事動畫 chip | (628, 379) | 預設選中 — **做廣告請改點自由畫布！** |
-| 自由畫布 chip | (758, 379) | **做廣告請選這個** ✅ |
+| 自由畫布 chip | (758, 379) | **做廣告請選這個** PASS: |
 | 劇情故事短片 chip | (860, 379) | narrative mode（也是長劇本，慎用）|
 | 角色設計 chip | (962, 379) | character design |
 
-#### 💰 STAR / 台幣 換算（2026-05-19 user 提供）
+#### STAR / 台幣 換算（2026-05-19 user 提供）
 
 **210 STAR ≈ NT$50**  →  1 STAR ≈ NT$0.24
 
@@ -1486,7 +1486,7 @@ Step 6: 最終 commit → 扣 STAR
 
 **SOP 選擇 = 用戶的真實成本控制。** 永遠先問「用戶要花多少」再選 path。
 
-#### 📌 教訓
+#### 教訓
 
 - 不要看到 chip「預設選中」就假設那是 fast path
 - UI 看不出來的流程必須先**走一遍**才知道（但要在 abort 點之前停）
@@ -1496,11 +1496,11 @@ Step 6: 最終 commit → 扣 STAR
 
 ---
 
-### 12.10.2 ⚡ 自由畫布實戰技巧（兩次驗證後新發現 2026-05-19）
+### 12.10.2  自由畫布實戰技巧（兩次驗證後新發現 2026-05-19）
 
 連續做兩個廣告（室內設計 + 米其林料理）後的補強：
 
-#### 🆕 七個新發現
+#### 七個新發現
 
 **1. 重用 saved workspace 比 fresh 省 1 batch**
 
@@ -1552,14 +1552,14 @@ submit 後 STAR 餘額不變。agent 等用戶 confirm 才 commit（之後才扣
 
 **對策：** 不要花時間重打修 typo，**字義對就送**。但關鍵字（產品名、品牌名）建議用英文 + 引號避免 typo。
 
-#### ✅ 兩次廣告對 prompt 還原度紀錄
+#### PASS: 兩次廣告對 prompt 還原度紀錄
 
 | Session | Prompt 還原 | 時長 | STAR (預計) | 用戶滿意度 |
 |---|---|---|---|---|
 | 2026-05-19 室內設計 | 9/10（人物 / 傢俱 / 光感 / 運鏡命中）| 15s | 210 | 用戶接受 |
 | 2026-05-19 米其林料理 | 9/10（主廚 / 擺盤 / 暖光 / 鑷子動作命中）| 15s | 210 | 待用戶確認 |
 
-#### 🚀 下一輪優化方向
+#### 下一輪優化方向
 
 1. **減少 batch 數**：能否把「click 設定 icon + duration + resolution + type prompt + send」合一個 batch？（要看 Chrome 是否凍）
 2. **prompt 內預埋 [比例][對白]**：減少 agent 二次確認 friction
@@ -1569,15 +1569,15 @@ submit 後 STAR 餘額不變。agent 等用戶 confirm 才 commit（之後才扣
 
 ---
 
-### 12.10.4 ✅ i2v 正解已找到（2026-06-05 驗證，原為 2026-05-19 兩次打臉）— 詳見 §12.10.10
+### 12.10.4 PASS: i2v 正解已找到（2026-06-05 驗證，原為 2026-05-19 兩次打臉）— 詳見 §12.10.10
 
 **v1.4.1 寫的「右鍵 → 加入對話 = i2v 正解」實測也 broken**。用戶 2026-05-19 報告：「他生成好了，但鞋子完全不同」— 模型走了 t2v 又生了另一隻鞋。
 
 **兩次失敗證據鏈：**
-- v1.4.0：prompt 內「資產 N」引用 → ❌ 鞋子造型歪、走 t2v
-- v1.4.1：右鍵 → 加入對話 → ❌ 鞋子完全不同、也走 t2v
+- v1.4.0：prompt 內「資產 N」引用 → FAIL: 鞋子造型歪、走 t2v
+- v1.4.1：右鍵 → 加入對話 → FAIL: 鞋子完全不同、也走 t2v
 
-**最可能的真正 i2v 觸發點（待驗證）：** Canvas 圖片右鍵 context menu **第一個選項「✏️ 生成影片」**，不是「加入對話」。
+**最可能的真正 i2v 觸發點（待驗證）：** Canvas 圖片右鍵 context menu **第一個選項「 生成影片」**，不是「加入對話」。
 
 **「加入對話」推測作用：** 只把圖加進 LLM agent chat history 給藝術總監看，agent 寫文字 prompt 給 Seedance，**圖檔本身沒注入 Seedance i2v API endpoint**。所以 Seedance 仍純 t2v 路徑生成。
 
@@ -1585,7 +1585,7 @@ submit 後 STAR 餘額不變。agent 等用戶 confirm 才 commit（之後才扣
 
 下方 v1.4.1 寫的「正解 SOP」**已被打臉，保留作為「broken 流程紀錄」**：
 
-### 12.10.3 🚧 v1.4.1 寫的「i2v SOP」— 實測 broken，僅作 reference
+### 12.10.3  v1.4.1 寫的「i2v SOP」— 實測 broken，僅作 reference
 
 #### 我的錯誤（2026-05-19 v1.4.0）
 
@@ -1601,7 +1601,7 @@ submit 後 STAR 餘額不變。agent 等用戶 confirm 才 commit（之後才扣
 
 ```
 1-7. 同 §12.10 自由畫布 6-batch SOP（生圖 → 切影片模型 → 設定 15s 16:9 720p）
-8. 🔴 右鍵 canvas 上的 hero 圖 → 選單出現「加入對話」→ 點
+8. 右鍵 canvas 上的 hero 圖 → 選單出現「加入對話」→ 點
 9. 圖會 attach 到 prompt 區（看到縮圖在 input 上方）
 10. type prompt（純 motion prompting，5-part formula）
 11. send
@@ -1617,15 +1617,15 @@ submit 後 STAR 餘額不變。agent 等用戶 confirm 才 commit（之後才扣
 #### 自評禁忌
 
 呈現 i2v 結果時**不要寫**「9/10 還原度」「完美保留」這類自評詞。品質判斷是用戶的事。報告用中性語氣：
-- ❌「對 prompt 還原度 9/10 — 完美！」
-- ✅「i2v 已生成。STAR 扣 210。請評判品質。」
+- FAIL:「對 prompt 還原度 9/10 — 完美！」
+- PASS:「i2v 已生成。STAR 扣 210。請評判品質。」
 
 核心規則：只回報可觀察事實與成本，不替使用者為成品打分。
 
 
 ---
 
-### 12.10.5 ✅ i2v Prompt 寫法（用戶明示，2026-05-19）
+### 12.10.5 PASS: i2v Prompt 寫法（用戶明示，2026-05-19）
 
 **用戶原話：** 「用圖片生影片的話，描述不用那麼詳細，前面都加上『根據圖片中的物體、畫面、風格來生成影片』，後續再加上運鏡甚麼的。」
 
@@ -1649,7 +1649,7 @@ submit 後 STAR 餘額不變。agent 等用戶 confirm 才 commit（之後才扣
 
 #### 對比
 
-| ❌ Verbose 版（之前我寫的 v1.4.0/1）| ✅ 用戶明示版 |
+| FAIL: Verbose 版（之前我寫的 v1.4.0/1）| PASS: 用戶明示版 |
 |---|---|
 | 300-500 字 | 80-150 字 |
 | 重複描述視覺（顏色 / 配色 / 構圖）| 只寫運鏡 |
@@ -1657,29 +1657,29 @@ submit 後 STAR 餘額不變。agent 等用戶 confirm 才 commit（之後才扣
 | 多 [bracketed labels] 標籤 | 簡潔時間區塊 |
 | 模型 attention 分散 | 模型專注 motion |
 
-#### 完整 i2v SOP（✅ 2026-06-05 終於完整驗證 — 見 §12.10.10）
+#### 完整 i2v SOP（PASS: 2026-06-05 終於完整驗證 — 見 §12.10.10）
 
 ```
 1. 點「+ 新建專案」開新 workspace（feedback_no_reuse_workspace.md）
 2. 切自由畫布 chip（feedback_oiioii_mode_lock.md）
-3. 模型 dropdown → 圖片 tab → 選 Oii Image 2 [Best]（文字旗艦）/ Oii Nano Pro / Seedream 5.0（⚠️ GPT-Image2 已移除 2026-06-08；Oii 4o = GPT-4o 改名，非圖片旗艦）
+3. 模型 dropdown → 圖片 tab → 選 Oii Image 2 [Best]（文字旗艦）/ Oii Nano Pro / Seedream 5.0（WARNING: GPT-Image2 已移除 2026-06-08；Oii 4o = GPT-4o 改名，非圖片旗艦）
 4. inject hero shot 圖 prompt（含「形狀完整無變形」鎖），send，等 30-90s（圖快）
-5. ✅ 右鍵 canvas 上的圖 → 「生成影片」→ 彈出 canvas i2v 框（圖自動附 + Seedance 2.0 pro 自動選）
+5. PASS: 右鍵 canvas 上的圖 → 「生成影片」→ 彈出 canvas i2v 框（圖自動附 + Seedance 2.0 pro 自動選）
 6. inject 黃金公式運鏡 prompt 到「canvas i2v 框」（不是左 panel！）+ click `_send-section_` 送出
 7. send，等 4-8 min（i2v 預估 ~287s）
 8. 中性報告，不自評（feedback_no_self_rating.md）
 ```
 
-### 12.10.6 ⚡ 自由畫布 prompt 自動填寫 — Slate 編輯器 (2026-05-28 實證 work)
+### 12.10.6  自由畫布 prompt 自動填寫 — Slate 編輯器 (2026-05-28 實證 work)
 
 **背景：** Chrome MCP 在 read-tier sandbox 下 **不能用 computer.type**。OiiOii prompt 框是 `<div contenteditable="true" class="_slate-area-editable_*">`（Slate 編輯器），所以必須用 JavaScript 注入。但 Slate **忽略以下方法**：
 
-- ❌ `document.execCommand('insertText', ...)` — 改 DOM 不觸發 React onChange → 送出時 React state 空 → OiiOii agent fallback 到「日本動漫女生」default → 燒 210 STAR 完全錯誤產出
-- ❌ `dispatchEvent(new ClipboardEvent('paste', ...))` — Slate 不認標準 paste event
-- ❌ 直接呼叫 `reactProps.onPaste(syntheticEvent)` — 缺 native event 上下文
-- ❌ `InputEvent` with `inputType: 'insertText'`
+- FAIL: `document.execCommand('insertText', ...)` — 改 DOM 不觸發 React onChange → 送出時 React state 空 → OiiOii agent fallback 到「日本動漫女生」default → 燒 210 STAR 完全錯誤產出
+- FAIL: `dispatchEvent(new ClipboardEvent('paste', ...))` — Slate 不認標準 paste event
+- FAIL: 直接呼叫 `reactProps.onPaste(syntheticEvent)` — 缺 native event 上下文
+- FAIL: `InputEvent` with `inputType: 'insertText'`
 
-**✅ 正解：`beforeinput` + `inputType: 'insertFromPaste'` + `DataTransfer`**
+**PASS: 正解：`beforeinput` + `inputType: 'insertFromPaste'` + `DataTransfer`**
 
 ```js
 const div = document.querySelector('[contenteditable="true"]');
@@ -1763,7 +1763,7 @@ document.querySelector('[class*="_send-button_"]').click();
 成功 = `[contenteditable]` 消失 + chat-thread 出現 "藝術總監" + 工作中 spinner。
 失敗 = chat-thread 出現 "traditional japanese anime style, a young woman with long..." → **這是 OiiOii 空 prompt fallback，立即 pause-button 阻止燒 STAR**。
 
-### 12.10.7 ⛔ OiiOii agent 空 prompt fallback = 日本動漫女生 (2026-05-28)
+### 12.10.7  OiiOii agent 空 prompt fallback = 日本動漫女生 (2026-05-28)
 
 **症狀：** 送出 prompt 後 agent 回應「**用戶需求：根據您的要求，我將為您快速生成一段高品質的日本動漫風格視頻素材**」+「**生視頻提示詞：traditional japanese anime style, a young woman with long...**」
 
@@ -1774,7 +1774,7 @@ document.querySelector('[class*="_send-button_"]').click();
 2. 若 pause 無效 → 接受 STAR 損失，但下次絕不重蹈
 3. **絕不** 重複用同樣的注入方法（execCommand / 標準 paste）
 
-### 12.10.8 🚧 pause-button 限制 (2026-05-28)
+### 12.10.8  pause-button 限制 (2026-05-28)
 
 **位置：** 生成期間出現 `.pause-button` class button
 
@@ -1785,7 +1785,7 @@ document.querySelector('[class*="_send-button_"]').click();
 
 **不要依賴 pause-button 救火** — Prompt 注入失敗的最佳防護是 **送出前驗證 React state**。
 
-### 12.10.9 ⚡⚡⚡ Chrome MCP 「JS-only」 OiiOii t2v 黃金鏈 (2026-05-28 v1.4.4 baked)
+### 12.10.9  Chrome MCP 「JS-only」 OiiOii t2v 黃金鏈 (2026-05-28 v1.4.4 baked)
 
 **前提：** Chrome 在 read-tier sandbox，computer.type 不能用。所有 UI 操作走 Chrome MCP 的 `javascript_tool`/`browser_batch` + DOM 操作。
 
@@ -1854,7 +1854,7 @@ document.querySelector('[class*="_send-button_"]').click();
   // 等 React 處理
   await new Promise(r => setTimeout(r, 300));
 
-  // ⚠️ 驗證注入成功
+  // WARNING: 驗證注入成功
   const dom = div.innerText || div.textContent || '';
   if(dom.length < PROMPT.length * 0.5){
     return 'INJECTION FAILED domLen=' + dom.length + ' expected>=' + Math.floor(PROMPT.length*0.5);
@@ -1874,15 +1874,15 @@ document.querySelector('[class*="_send-button_"]').click();
 })()
 ```
 
-#### ⚠️ JS execution gotcha — async 必須 wrap
+#### WARNING: JS execution gotcha — async 必須 wrap
 
 Chrome MCP `javascript_tool` 預設用 `eval()` 不允許 top-level await。**含 `await` 的 JS 必須 wrap：**
 
 ```js
-// ❌ FAIL: SyntaxError await is only valid in async functions
+// FAIL: FAIL: SyntaxError await is only valid in async functions
 await new Promise(r => setTimeout(r, 300));
 
-// ✅ WORK: 整段包進 async IIFE
+// PASS: WORK: 整段包進 async IIFE
 (async () => {
   await new Promise(r => setTimeout(r, 300));
   // ... rest of code
@@ -1892,18 +1892,18 @@ await new Promise(r => setTimeout(r, 300));
 
 每個含 `await` 的 javascript_tool call 都要這樣 wrap，否則 retry 1 次 = 多 1 call。
 
-#### ⚠️ "Promise was collected" error ≠ JS 失敗（2026-05-28 v1.4.7 實測）
+#### WARNING: "Promise was collected" error ≠ JS 失敗（2026-05-28 v1.4.7 實測）
 
 javascript_tool 回傳 `Failed to execute JavaScript: Promise was collected` 時，**JS 通常已經執行完畢**（含 send button click），只是 response promise 被 GC。
 
 **判斷法：**
-1. ❌ 不要重試（可能雙重 send）
-2. ✅ 立刻 `get_page_text` 看 — 出現 "工作中" / agent 規劃文字 = 已成功提交
-3. ✅ contenteditable 還在 + 預設 placeholder = JS 沒執行 = 可重試
+1. FAIL: 不要重試（可能雙重 send）
+2. PASS: 立刻 `get_page_text` 看 — 出現 "工作中" / agent 規劃文字 = 已成功提交
+3. PASS: contenteditable 還在 + 預設 placeholder = JS 沒執行 = 可重試
 
 **實測：** v1.4.7 連續兩個 VFX inject 都報 "Promise was collected"，但 get_page_text 都顯示 prompt 已 submit + agent 已開始規劃。**不要被 error 訊息誤導**。
 
-#### ⚡⚡⚡⚡ 3-call 「同 session 重複 VFX」極速版（2026-05-28 v1.4.5）
+#### 3-call 「同 session 重複 VFX」極速版（2026-05-28 v1.4.5）
 
 當 session 內已開過 OiiOii 一次，後續每個 VFX 只需 **3 個 tool call**：
 
@@ -1986,7 +1986,7 @@ javascript_tool 回傳 `Failed to execute JavaScript: Promise was collected` 時
 
 從 15-20 → 5-6 = **70%+ call 節省**
 
-#### ⚠️ 時長預設陷阱 (2026-05-28 v1.4.5 實測)
+#### WARNING: 時長預設陷阱 (2026-05-28 v1.4.5 實測)
 
 **症狀：** Prompt 寫 `[00:00-00:05][00:05-00:10][00:10-00:15]` 三鏡 15s，agent 卻 narration「完整的 10 秒抽象動態影片」→ 實際輸出**只有 10s 兩個半鏡**。
 
@@ -2043,13 +2043,13 @@ javascript_tool 回傳 `Failed to execute JavaScript: Promise was collected` 時
 // Call 8: 取 video src（注意 cookie/URL 可能被 blocked，用 srcDomain + duration 代替）
 ```
 
-#### ⚠️ 必驗檢查點
+#### WARNING: 必驗檢查點
 
 | 階段 | 檢查 | Pass | Fail 應對 |
 |---|---|---|---|
-| Call 5 後 | 回傳含 "SUBMITTED domLen=>500" | ✅ | "INJECTION FAILED" → 不要重 send，先重試 prompt 注入 |
-| Call 7 chat-thread | 出現 "Seedance" + 我寫的 prompt 前 80 字 | ✅ | 出現 "japanese anime style young woman" → 空 prompt fallback，點 pause（雖無效）+ 接受 STAR 損失 |
-| Call 8 video | duration > 5s + domain = `static-oiioii-sg.hogiai.cn` | ✅ | duration = 2s 可能是 thumbnail，等更久或找 _mind-output_ 內的大 video |
+| Call 5 後 | 回傳含 "SUBMITTED domLen=>500" | PASS: | "INJECTION FAILED" → 不要重 send，先重試 prompt 注入 |
+| Call 7 chat-thread | 出現 "Seedance" + 我寫的 prompt 前 80 字 | PASS: | 出現 "japanese anime style young woman" → 空 prompt fallback，點 pause（雖無效）+ 接受 STAR 損失 |
+| Call 8 video | duration > 5s + domain = `static-oiioii-sg.hogiai.cn` | PASS: | duration = 2s 可能是 thumbnail，等更久或找 _mind-output_ 內的大 video |
 
 #### 速度數據（2026-05-28 實測）
 
@@ -2069,11 +2069,11 @@ javascript_tool 回傳 `Failed to execute JavaScript: Promise was collected` 時
 - `feedback_no_self_rating.md` — Phase C 報告中性事實
 - `feedback_decision_autonomy.md` — 整流程 auto-pilot，不停問
 
-### 12.10.10 ✅✅✅ 真正的 i2v 觸發法 — 終於驗證（2026-06-05 v1.5.1）
+### 12.10.10 PASS:PASS:PASS: 真正的 i2v 觸發法 — 終於驗證（2026-06-05 v1.5.1）
 
-**懸案落幕。** 經過 2026-05-19 兩次打臉（「資產 N」引用 ❌、「加入對話」❌ 都走 t2v 生出不同產品），2026-06-05 終於用 Seedream 5.0 hero + 精華液實測**驗證真正的 i2v 流程**。
+**懸案落幕。** 經過 2026-05-19 兩次打臉（「資產 N」引用 FAIL:、「加入對話」FAIL: 都走 t2v 生出不同產品），2026-06-05 終於用 Seedream 5.0 hero + 精華液實測**驗證真正的 i2v 流程**。
 
-#### 🎯 正解：右鍵 canvas 圖 → 「生成影片」→ canvas-side i2v 框
+#### 正解：右鍵 canvas 圖 → 「生成影片」→ canvas-side i2v 框
 
 **關鍵發現：「生成影片」不是把 prompt 送左 panel，而是在 canvas 上開一個獨立的 i2v 輸入框，圖已經自動 attach 成參考，且 Seedance 2.0 pro 自動選好。**
 
@@ -2126,7 +2126,7 @@ sendBtn.click();
 
 #### 右鍵 context menu 完整選項（2026-06-05 實測，比舊紀錄多）
 
-`替換` / **`生成影片`**(✅ 真 i2v) / `生成圖片` / `标记识别` / `存為角色` / `存為場景` / `存為風格` / `加入對話`(❌ 只進 agent chat) / `複製` / `下載` / `刪除`
+`替換` / **`生成影片`**(PASS: 真 i2v) / `生成圖片` / `标记识别` / `存為角色` / `存為場景` / `存為風格` / `加入對話`(FAIL: 只進 agent chat) / `複製` / `下載` / `刪除`
 
 新發現：`替換`、`标记识别`、`存為角色/場景/風格`（可把圖存進資產庫複用）。
 
@@ -2134,9 +2134,9 @@ sendBtn.click();
 
 | 操作 | 實際行為 | i2v? |
 |---|---|---|
-| prompt 內提「資產 N」 | 文字提及，圖沒注入 | ❌ t2v |
-| 右鍵 → **加入對話** | 圖進左 panel agent chat，agent 看圖寫文字 prompt | ❌ t2v |
-| 右鍵 → **生成影片** | canvas 開 i2v 框，圖 attach 成真參考 + 影片模型自動選 | ✅ **真 i2v** |
+| prompt 內提「資產 N」 | 文字提及，圖沒注入 | FAIL: t2v |
+| 右鍵 → **加入對話** | 圖進左 panel agent chat，agent 看圖寫文字 prompt | FAIL: t2v |
+| 右鍵 → **生成影片** | canvas 開 i2v 框，圖 attach 成真參考 + 影片模型自動選 | PASS: **真 i2v** |
 
 **核心教訓：i2v 框是 canvas-side 獨立框（contenteditable x>700），不是左 panel agent chat（x~120）。注入要選對框。**
 

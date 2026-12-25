@@ -246,7 +246,7 @@ function openDetail(id) {
     <h1>${esc(s.id)}</h1>
     <p class="detail-meta">${esc(meta)}</p>
     <div class="detail-run">
-      <button class="dash-btn" data-run-skill="${esc(s.id)}">▶ RODAR ESTA SKILL NO FLUXO</button>
+      <button class="dash-btn" data-run-skill="${esc(s.id)}"> RODAR ESTA SKILL NO FLUXO</button>
     </div>
     <div class="install-cmd">
       <code>${esc(installCmd)}</code>
@@ -1029,7 +1029,7 @@ const graphState = {
   active: null, focus: null, animRaf: 0, alpha: 1, ticks: 0,
 };
 
-/* ---- barramento de eventos (fluxo ↔ grafo ↔ telemetria) ---- */
+/* ---- barramento de eventos (fluxo  grafo  telemetria) ---- */
 const SkillStudioBus = new EventTarget();
 function emitSkillEvent(type, detail) {
   SkillStudioBus.dispatchEvent(new CustomEvent(type, { detail }));
@@ -1922,7 +1922,7 @@ async function loadMusic() {
     const j = Math.floor(Math.random() * (i + 1));
     [shuffledTracks[i], shuffledTracks[j]] = [shuffledTracks[j], shuffledTracks[i]];
   }
-  
+
   // Carregar playlist do YouTube
   try {
     const ytRes = await fetch('assets/playlist.json');
@@ -1960,9 +1960,9 @@ function updateNowPlaying() {
   const ytPlayer = musicState.ytPlayer;
   const track = shuffledTracks[musicState.currentIndex];
   const ytTrack = ytShuffledTracks[musicState.currentIndex];
-  
+
   if (!np) return;
-  
+
   // Se estiver tocando YouTube
   if (ytPlayer && ytTrack) {
     const playerState = ytPlayer.getPlayerState();
@@ -1980,7 +1980,7 @@ function updateNowPlaying() {
     document.getElementById('musicBtn').classList.add('global-playing');
     return;
   }
-  
+
   // Se estiver tocando áudio local
   if (!audio || !track || audio.paused) {
     np.hidden = true;
@@ -2003,11 +2003,11 @@ function stopPlayback() {
     } catch (e) {}
     musicState.ytPlayer = null;
   }
-  
+
   // Parar áudio local
   const a = musicState.audio;
   if (a) { a.pause(); a.currentTime = 0; musicState.audio = null; }
-  
+
   musicState.currentIndex = -1;
   updateNowPlaying();
 }
@@ -2016,12 +2016,12 @@ function playIndex(i) {
   // Verificar se é YouTube ou local
   const ytTrack = ytShuffledTracks[i];
   const localTrack = shuffledTracks[i];
-  
+
   // Se tem YouTube e a API está pronta, usar YouTube
   if (ytTrack && musicState.ytReady) {
     stopPlayback();
     musicState.currentIndex = i;
-    
+
     // Criar player do YouTube
     musicState.ytPlayer = new YT.Player('yt-player-container', {
       height: '0',
@@ -2060,7 +2060,7 @@ function playIndex(i) {
     });
     return;
   }
-  
+
   // Fallback para áudio local
   const track = localTrack;
   if (!track) return;
@@ -2115,7 +2115,7 @@ function toggleGlobalPlayback() {
       return;
     }
   }
-  
+
   // Verificar áudio local
   const audio = musicState.audio;
   if (audio && !audio.paused) {
@@ -2127,7 +2127,7 @@ function toggleGlobalPlayback() {
     audio.play().then(updateNowPlaying);
     return;
   }
-  
+
   // nada tocando: inicia em faixa aleatória (preferir YouTube se disponível)
   const maxLen = Math.max(shuffledTracks.length, ytShuffledTracks.length);
   if (!maxLen) return;

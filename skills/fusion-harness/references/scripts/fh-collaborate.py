@@ -33,7 +33,7 @@ async def main():
         ])
         for t, result in zip(level_tasks, results):
             completed[t.id] = result
-            print(f"✅ {t.id} ({t.owner}): {result.summary}")
+            print(f"PASS: {t.id} ({t.owner}): {result.summary}")
 
     # 3. ARCHITECT: Final integration + validation
     integration_prompt = f"""

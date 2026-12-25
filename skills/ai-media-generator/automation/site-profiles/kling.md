@@ -1,7 +1,7 @@
 # Site Profile: Kling AI
 
 **URL:** `https://kling.ai/app/` (新版)，舊 URL `https://app.klingai.com/global/` 會 redirect
-**驗證狀態:** ✅ 2026-04-20 完整驗證 Phase 1-7 (免費帳號 96 credits 實測，跑 Kling 3.0 720p 5s 扣 45 credits)。✅ 2026-06-05 recon 確認**仍登入可用**，首頁功能列：**Omni / Image Generation / Video Generation / Motion Control / Kling Canvas / Agent / Avatar 2.0**（Agent + Avatar 2.0 為新增，待深測）
+**驗證狀態:** PASS: 2026-04-20 完整驗證 Phase 1-7 (免費帳號 96 credits 實測，跑 Kling 3.0 720p 5s 扣 45 credits)。PASS: 2026-06-05 recon 確認**仍登入可用**，首頁功能列：**Omni / Image Generation / Video Generation / Motion Control / Kling Canvas / Agent / Avatar 2.0**（Agent + Avatar 2.0 為新增，待深測）
 **平台類型:** AI 影片/圖像生成 (Kuaishou 快手出品)
 **Stack:** React，ref 穩定度待驗證；feature label 多為 icon 非文字 → DOM 文字掃描抓不到，需 screenshot 對座標
 **版本：** **Kling 3.0 / 3.0 Omni / Motion Control 3.0 + Agent + Avatar 2.0** (2026-06 首頁。references/kling.md 已於 v1.5.0 升級至 3.0/O-series 完整功能地圖)
@@ -23,17 +23,17 @@
 ┌────────────────────────────────────────────────────────────────┐
 │ [logo]                                        [Trial Package 彈窗] │
 ├────┬──────────────────────────────────────────────────────────┤
-│ 🌐 │  ┌─ banner (旋轉): IMAGE 3.0 & 3.0 Omni / Motion Control 3.0 │
+│  │  ┌─ banner (旋轉): IMAGE 3.0 & 3.0 Omni / Motion Control 3.0 │
 │Ex- │  └────────────────────────────────────────────────────────  │
 │plore│                                                              │
-│ 📦 │  [Omni Does It All]  [Image Gen]  [Video Gen]  [Motion Ctrl]  [Kling Canvas]  [Avatar 2.0] │
+│  │  [Omni Does It All]  [Image Gen]  [Video Gen]  [Motion Ctrl]  [Kling Canvas]  [Avatar 2.0] │
 │Ass │                                                              │
-│ 🌀 │  Recommended | Follows | Events ... Search                   │
+│  │  Recommended | Follows | Events ... Search                   │
 │Omni│  For You | Shorts | 3.0 Model | Motion Control | Creatives   │
-│ 🎨 │                                                              │
+│  │                                                              │
 │Gen │  [explore grid - 社群作品]                                    │
 │erate│                                                              │
-│ 🖼 │                                                              │
+│  │                                                              │
 │Can │                                                              │
 │vas │                                                              │
 │ ≡  │                                                              │
@@ -53,11 +53,11 @@
 
 | 圖示 | 名稱 | 用途 |
 |---|---|---|
-| 🌐 Explore | Explore | 社群作品 browse |
-| 📦 | Assets | 我的素材 |
-| 🌀 | **Omni** | ⭐ **Image 3.0 Omni** 新功能 — Storytelling 模式、4K 原生 |
-| 🎨 | **Generate** | 傳統 Video + Image 生成入口 |
-| 🖼 | Canvas | Kling Canvas (畫布式編輯) |
+|  Explore | Explore | 社群作品 browse |
+|  | Assets | 我的素材 |
+|  | **Omni** |  **Image 3.0 Omni** 新功能 — Storytelling 模式、4K 原生 |
+|  | **Generate** | 傳統 Video + Image 生成入口 |
+|  | Canvas | Kling Canvas (畫布式編輯) |
 | ≡ | All Tools | 所有工具列表 |
 | API | API | 開發者 API |
 
@@ -143,7 +143,7 @@ Host says, "welcome to today's release."
 
 ### Phase 6 — Generate (送出 + Credits)
 
-**Generate 按鈕** (綠色，座標 ~438, 715) 會顯示 **🔥 需要的 credits** (如 `🔥 45 Generate`)。實測：
+**Generate 按鈕** (綠色，座標 ~438, 715) 會顯示 ** 需要的 credits** (如 ` 45 Generate`)。實測：
 - Video 3.0 / 720p / 5s / 16:9 / x1 / Native Audio ON = **45 credits**
 - 上限：免費每日/月配額依活動 (實測 96 credits 起)
 
@@ -157,17 +157,17 @@ Host says, "welcome to today's release."
 ### Phase 7 — 完成 + 播放/下載
 
 **1 分鐘內完成** (Fast-Track)。右側預覽區自動顯示影片播放器：
-- 播放圖示 ▶ (左下)
+- 播放圖示  (左下)
 - **00:00 / 00:05** 時間顯示
 - 右下 KlingAI 3.0 水印
-- **🔊 音訊圖示** (右下角，代表有音軌)
+- ** 音訊圖示** (右下角，代表有音軌)
 - **全螢幕** 按鈕 (右下角末)
 
 影片下方動作列：
 - `Create in Omni` — 發送到 Omni 做後續延伸
 - `Lip Sync` — 對口型 (Motion Control 3.0 功能)
 - `Extract Frame` — 抽幀作為新生成的首/尾幀
-- 右側 icons：👍 👎 📤 (分享) 📥 (下載) ⋯ ⭐
+- 右側 icons：   (分享)  (下載) ⋯
 
 右側縮圖列 (Assets) 列出今天的產出。
 
@@ -184,15 +184,15 @@ Host says, "welcome to today's release."
 
 ## 8. 待驗證項目
 
-- ✅ ~~Video Generation 進入後：模型下拉、prompt textbox type、參數欄位~~ Phase 2-7 已驗證
-- ✅ ~~Credit 顯示位置~~ 左下角
-- ✅ ~~輸出下載流程~~ 播放器下方 icons
-- ✅ ~~Enter 鍵是否觸發送出~~ (Kling prompt textbox 不觸發 — 較友善)
-- ⏳ Image 3.0 Omni Series Mode 實測 (多圖 storytelling)
-- ⏳ Motion Control 3.0 完整 UI (角色圖 + 動作 video → 映射)
-- ⏳ 設定 panel 是否蓋住 prompt textbox (目前觀察不會，比 OiiOii/Flow 友善)
-- ⏳ Model 下拉展開的完整可選列表 (Lite/Fast/Quality/1.6/2.1/2.6/3.0/3.0 Omni)
-- ⏳ 免費 tier 哪些模型可用，哪些鎖住
+- PASS: ~~Video Generation 進入後：模型下拉、prompt textbox type、參數欄位~~ Phase 2-7 已驗證
+- PASS: ~~Credit 顯示位置~~ 左下角
+- PASS: ~~輸出下載流程~~ 播放器下方 icons
+- PASS: ~~Enter 鍵是否觸發送出~~ (Kling prompt textbox 不觸發 — 較友善)
+- Image 3.0 Omni Series Mode 實測 (多圖 storytelling)
+- Motion Control 3.0 完整 UI (角色圖 + 動作 video → 映射)
+- 設定 panel 是否蓋住 prompt textbox (目前觀察不會，比 OiiOii/Flow 友善)
+- Model 下拉展開的完整可選列表 (Lite/Fast/Quality/1.6/2.1/2.6/3.0/3.0 Omni)
+- 免費 tier 哪些模型可用，哪些鎖住
 
 ## 9. 座標速查 (1568×751 viewport, 2026-04-20 實測)
 
@@ -232,7 +232,7 @@ Host says, "welcome to today's release."
 
 ---
 
-## 11. ⚡ Chain Speed Optimization (Kling 3.0 多影片)
+## 11.  Chain Speed Optimization (Kling 3.0 多影片)
 
 **最佳 chain SOP (每影片 5-6 calls，5 片 = 30 calls)**
 
@@ -248,10 +248,10 @@ Host says, "welcome to today's release."
 ```
 
 **禁忌：**
-- ❌ 中間 screenshot — Kling UI 穩定
-- ❌ TodoWrite 每片
-- ❌ 同時開多 sub-tab — Kling 免費並行限制 1-2 個
-- ❌ 模型 / aspect / 時長每片重設 — 預設沿用上一次設定
+- FAIL: 中間 screenshot — Kling UI 穩定
+- FAIL: TodoWrite 每片
+- FAIL: 同時開多 sub-tab — Kling 免費並行限制 1-2 個
+- FAIL: 模型 / aspect / 時長每片重設 — 預設沿用上一次設定
 
 **驗證點 (2 次)：**
 - 第 1 片進佇列後 1 screenshot 確認

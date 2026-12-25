@@ -1,13 +1,13 @@
 # Site Profile: Sora 2
 
-> 🔴 **平台已停運（2026-06）— 此 profile 僅供歷史參考，勿用於自動化。**
+> **平台已停運（2026-06）— 此 profile 僅供歷史參考，勿用於自動化。**
 > OpenAI 宣布退役 Sora：**Web/App 2026-04-26 關閉**、**API 2026-09-24 關閉**。
 > `sora.com` + iOS/Android App 已無法操作 → **不要嘗試導航/登入/click**。
 > 要用 Sora 只剩第三方代理 API（fal.ai / Replicate / Azure AI Foundry），時效到 2026-09-24。
 > 新專案請改用現役模型。完整說明見 `references/sora.md` §平台狀態警告。
 
-**URL:** `https://sora.com/` (或 `https://chat.openai.com/sora`) — ⛔ 已關閉
-**驗證狀態:** 🔴 平台停運，stub 不再續補
+**URL:** `https://sora.com/` (或 `https://chat.openai.com/sora`) —  已關閉
+**驗證狀態:**  平台停運，stub 不再續補
 **平台類型:** 生影片 (OpenAI 文生影片)
 **Stack:** OpenAI 自建 React，曾需 ChatGPT Plus / Pro 訂閱
 
@@ -35,26 +35,26 @@
 ## 2. 主流程 Phase-by-phase (待實際操作補)
 
 ### Phase 0 — 登入 / 首頁
-- ⏳ ChatGPT Plus / Pro 帳號入口
-- ⏳ Plus = ? 月、Pro = ? 月
-- ⏳ Plus 月生成上限、Pro 月生成上限
+- ChatGPT Plus / Pro 帳號入口
+- Plus = ? 月、Pro = ? 月
+- Plus 月生成上限、Pro 月生成上限
 
 ### Phase 1 — 文生影片
-- ⏳ Prompt textbox 位置
-- ⏳ Style preset (cinematic / anime / photoreal?)
-- ⏳ Duration 選項 (5 / 10 / 20s?)
-- ⏳ Aspect ratio (16:9 / 9:16 / 1:1)
+- Prompt textbox 位置
+- Style preset (cinematic / anime / photoreal?)
+- Duration 選項 (5 / 10 / 20s?)
+- Aspect ratio (16:9 / 9:16 / 1:1)
 
 ### Phase 2 — Cameo 建立 / 使用
-- ⏳ 建立 Cameo: 上傳 video 5-30s + 你的聲音
-- ⏳ Sora consent flow (深偽防範)
-- ⏳ 自動加水印確認
-- ⏳ Cameo 怎麼引用入 prompt (`with @MyCameo as protagonist`?)
+- 建立 Cameo: 上傳 video 5-30s + 你的聲音
+- Sora consent flow (深偽防範)
+- 自動加水印確認
+- Cameo 怎麼引用入 prompt (`with @MyCameo as protagonist`?)
 
 ### Phase 3 — 等待 + 下載
-- ⏳ Generation 時長
-- ⏳ 結果在 Library / Drafts 哪裡
-- ⏳ 下載格式 (MP4 / 包含水印的版本)
+- Generation 時長
+- 結果在 Library / Drafts 哪裡
+- 下載格式 (MP4 / 包含水印的版本)
 
 ---
 
@@ -62,20 +62,20 @@
 
 | 階段 / 功能 | 成本 | 驗證 |
 |---|---|---|
-| Plus 月費 | $20 | ⏳ |
-| Pro 月費 | $200 | ⏳ |
-| Plus 月生成 limit | ? 個 | ⏳ |
-| Pro 月生成 limit | unlimited? | ⏳ |
-| Cameo 建立 | 包含 | ⏳ |
-| 高解析下載 | Pro only? | ⏳ |
+| Plus 月費 | $20 |  |
+| Pro 月費 | $200 |  |
+| Plus 月生成 limit | ? 個 |  |
+| Pro 月生成 limit | unlimited? |  |
+| Cameo 建立 | 包含 |  |
+| 高解析下載 | Pro only? |  |
 
 ---
 
 ## 4. Click 策略備註 (待補)
 
-- ⏳ ref 穩定度
-- ⏳ Selected state 視覺
-- ⏳ OpenAI UI 一致性，可能 ref 比較穩
+- ref 穩定度
+- Selected state 視覺
+- OpenAI UI 一致性，可能 ref 比較穩
 
 ---
 
@@ -83,9 +83,9 @@
 
 | Toast / Modal | 意義 | 對策 |
 |---|---|---|
-| ⏳ 月配額用完 | 等下月或升級 | 停手提示用戶 |
-| ⏳ Cameo consent 跳出 | 安全機制 | 必須使用者本人確認 |
-| ⏳ 內容違規 | OpenAI 審查 | 改 prompt |
+|  月配額用完 | 等下月或升級 | 停手提示用戶 |
+|  Cameo consent 跳出 | 安全機制 | 必須使用者本人確認 |
+|  內容違規 | OpenAI 審查 | 改 prompt |
 
 ---
 
@@ -103,22 +103,22 @@
 
 ## 7. Workspace / 檔案保存機制 (待補)
 
-- ⏳ Library 是否永久保存
-- ⏳ Cameo 永久保存
-- ⏳ 公開 / 私人 generation 切換
+- Library 是否永久保存
+- Cameo 永久保存
+- 公開 / 私人 generation 切換
 
 ---
 
 ## 8. 未驗證但值得注意 (下次操作補)
 
-- ⏳ Cameo 建立 一次 vs 多次 (能否更新 / 刪除)
-- ⏳ 安全水印是否影響使用 (商業可用?)
-- ⏳ 是否有 API (OpenAI 是否開放 Sora API)
-- ⏳ Pro 是否解鎖更長影片 / 高解析
+- Cameo 建立 一次 vs 多次 (能否更新 / 刪除)
+- 安全水印是否影響使用 (商業可用?)
+- 是否有 API (OpenAI 是否開放 Sora API)
+- Pro 是否解鎖更長影片 / 高解析
 
 ---
 
-## 9. ⚡ Chain Speed Optimization
+## 9.  Chain Speed Optimization
 
 ### 通用最佳 SOP
 
@@ -135,9 +135,9 @@
 ```
 
 **禁忌：**
-- ❌ 中間每生成後 screenshot — 浪費 1.5k token/張
-- ❌ TodoWrite 每生成 — chain 完成後一次性更新
-- ❌ Cameo 重複建立 — 一次建好重用
+- FAIL: 中間每生成後 screenshot — 浪費 1.5k token/張
+- FAIL: TodoWrite 每生成 — chain 完成後一次性更新
+- FAIL: Cameo 重複建立 — 一次建好重用
 
 **驗證點 (僅 2 次)：**
 - 第 1 生成後 1 screenshot 校準

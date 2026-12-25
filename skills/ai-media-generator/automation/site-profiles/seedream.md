@@ -1,12 +1,12 @@
 # Site Profile: Seedream (即夢 / 豆包)
 
-**URL:** 
+**URL:**
 - **即夢 AI:** `https://jimeng.jianying.com/ai-tool/home`
 - **豆包:** `https://www.doubao.com/chat/`
 - **Volcengine Ark API:** 企業級
 - **fal.ai / Replicate:** 第三方代理
 
-**驗證狀態:** ⏳ 未驗證
+**驗證狀態:**  未驗證
 **平台類型:** AI 圖像生成 (ByteDance Seedream 4.0 / 4.5 / 5)
 **Stack:** 中國區服務，需手機號/微信登入
 
@@ -28,7 +28,7 @@
 - 國際區：有時需 VPN；BytePlus ModelArk 是國際版 API
 - **不支援 Google / Apple / Email 登入** (這點跟西方平台不一樣)
 
-⚠️ 若使用者無中國手機號，可能需走 fal.ai / Replicate 代理。
+WARNING: 若使用者無中國手機號，可能需走 fal.ai / Replicate 代理。
 
 ## 3. 預期 UI (即夢)
 
@@ -50,13 +50,13 @@
 ## 4. Phase-by-phase (TBD)
 
 ### Phase 1 — 登入 (手機號)
-⏳ Auto-Pilot 停在此，不代登入
+ Auto-Pilot 停在此，不代登入
 
 ### Phase 2 — 進圖片生成
-⏳ 左側 sidebar 點「圖片生成」
+ 左側 sidebar 點「圖片生成」
 
 ### Phase 3 — Prompt 輸入
-⏳ 中央大 prompt 框 (猜測 `<textarea>`)
+ 中央大 prompt 框 (猜測 `<textarea>`)
 **格式** (from [../../references/seedream.md](../../references/seedream.md))：
 ```
 [主體 + 細節] + [風格/媒材] + [構圖] + [光影] + [細節加強]
@@ -70,13 +70,13 @@
 - **高解析 (2048+)** 字才清晰
 
 ### Phase 4 — 編輯模式 (Image Editing)
-⏳ 上傳圖 + 編輯指令
+ 上傳圖 + 編輯指令
 
 ### Phase 5 — 送出 + 監控
-⏳ 生成時間與 credit 消耗待測
+ 生成時間與 credit 消耗待測
 
 ### Phase 6 — 下載 + Upscale
-⏳ 支援 4K
+ 支援 4K
 
 ---
 
@@ -101,7 +101,7 @@
 
 ---
 
-## 8. ⚡ Chain Speed Optimization (Seedream 多圖)
+## 8.  Chain Speed Optimization (Seedream 多圖)
 
 ### 最佳 chain SOP (每圖 4-5 calls，5 圖 = 25 calls)
 
@@ -117,9 +117,9 @@
 ```
 
 **禁忌：**
-- ❌ 中間 screenshot
-- ❌ TodoWrite 每圖
-- ❌ 引號內文字寫超過 10 字 — 會歪
+- FAIL: 中間 screenshot
+- FAIL: TodoWrite 每圖
+- FAIL: 引號內文字寫超過 10 字 — 會歪
 
 **Series Mode 替代 chain：** 若是「同風格 5 張」需求，**直接用 Seedream 4.5 Image Series Mode 一次出 5 張**，比 5 次獨立 chain 省時間 + 自動保持 theme consistency。
 

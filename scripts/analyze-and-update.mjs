@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * analyze-and-update.mjs — Analisa .dedup.txt e atualiza state centralizado.
- * 
+ *
  * Uso: node scripts/analyze-and-update.mjs <canal_handle> [video_id...]
  *      node scripts/analyze-and-update.mjs @gucampelo M7ie0MRsmsk XJOMq3KlzSE npVm4tBalp8
  */
@@ -24,11 +24,11 @@ function analyzeTranscript(text, channelName, videoId, videoTitle) {
   // Carregar skills existentes para cruzamento
   const skillsData = readJson(SKILLS_FILE);
   const skillNames = new Set(skillsData.skills.map(s => s.id));
-  
+
   // Extrair conceitos principais (heurística simples)
   const concepts = [];
   const lower = text.toLowerCase();
-  
+
   // Palavras-chave técnicas para detectar
   const keywords = [
     'three.js', 'threejs', 'webgl', 'webgpu',
@@ -221,10 +221,10 @@ async function main() {
 
   const channelHandle = args[0].startsWith('@') ? args[0] : '@' + args[0];
   const videoIds = args.slice(1);
-  
+
   const state = readJson(STATE_FILE);
   const channelIdx = state.channels.findIndex(c => c.handle === channelHandle);
-  
+
   if (channelIdx === -1) {
     console.error(`Canal ${channelHandle} não encontrado no state`);
     process.exit(1);
@@ -236,28 +236,28 @@ async function main() {
   for (const videoId of videoIds) {
     const videoIdx = channel.videos.findIndex(v => v.id === videoId);
     if (videoIdx === -1) {
-      console.log(`  ⚠ Vídeo ${videoId} não encontrado no state`);
+      console.log(`  WARNING: Vídeo ${videoId} não encontrado no state`);
       continue;
     }
 
     const video = channel.videos[videoIdx];
     if (video.status === 'analyzed') {
-      console.log(`  ⏭ ${videoId}: já analisado, pulando`);
+      console.log(`  SKIPPED: ${videoId}: já analisado, pulando`);
       continue;
     }
 
     // Ler .dedup.txt
     const dedupPath = video.dedup_path || join(channel.raw_dir, `${videoId}.pt.dedup.txt`);
     if (!existsSync(dedupPath)) {
-      console.log(`  ⚠ ${videoId}: .dedup.txt não encontrado em ${dedupPath}`);
+      console.log(`  WARNING: ${videoId}: .dedup.txt não encontrado em ${dedupPath}`);
       continue;
     }
 
     const text = readFileSync(dedupPath, 'utf8');
-    console.log(`  📖 Analisando ${videoId}: ${video.title}`);
+    console.log(`   Analisando ${videoId}: ${video.title}`);
 
     const { concepts, opportunities } = analyzeTranscript(text, channel.name, videoId, video.title);
-    
+
     console.log(`     Conceitos detectados: ${concepts.join(', ') || 'nenhum'}`);
     console.log(`     Oportunidades:`);
     for (const opp of opportunities) {
@@ -285,7 +285,7 @@ async function main() {
   // Atualizar timestamp geral
   state.updated_at = new Date().toISOString();
   writeJson(STATE_FILE, state);
-  
+
   console.log(`\n✓ State atualizado: ${STATE_FILE}`);
 }
 

@@ -27,13 +27,13 @@ Pipeline completo para criar sistemas de tutoria IA que combinam:
 
 | Claim | Status | Fonte |
 |---|---|---|
-| NotebookLM API: podcast generation (audio artifacts) | ✅ Confirmado | `notebooklm-py` (`/teng-lin/notebooklm-py`), `client.artifacts.generate_audio` |
-| NotebookLM API: mindmap generation (fluxo 2D) | ✅ Confirmado | `notebooklm-py` (`/teng-lin/notebooklm-py`), `client.artifacts.generate_mind_map` + `download_mind_map` |
-| NotebookLM API: quiz generation (fluxo 2D) | ✅ Confirmado | `notebooklm-py` (`/teng-lin/notebooklm-py`), `client.artifacts.generate_quiz` + `download_quiz` |
-| Anki Connect API: addNotes programmatic | ✅ Confirmado | `Anki-Connect` (`/websites/git_sr_ht_foosoft_anki-connect`), `addNotes` endpoint |
-| FSRS Algorithm: TypeScript scheduler | ✅ Confirmado | `ts-fsrs` (`/open-spaced-repetition/ts-fsrs`), `fsrs()`, `createEmptyCard`, `Rating.Good` |
-| Qwen3-TTS: voice clone 3s reference audio | ✅ Confirmado | `Qwen3-TTS` (`/qwenlm/qwen3-tts`), `generate_voice_clone(ref_audio, ref_text)` |
-| Cloud Code / Codex / Antigravity agent configs | 🔄 Verificar | Configs locais (`.claude/agents/`, `.codex/agents/`) |
+| NotebookLM API: podcast generation (audio artifacts) | PASS: Confirmado | `notebooklm-py` (`/teng-lin/notebooklm-py`), `client.artifacts.generate_audio` |
+| NotebookLM API: mindmap generation (fluxo 2D) | PASS: Confirmado | `notebooklm-py` (`/teng-lin/notebooklm-py`), `client.artifacts.generate_mind_map` + `download_mind_map` |
+| NotebookLM API: quiz generation (fluxo 2D) | PASS: Confirmado | `notebooklm-py` (`/teng-lin/notebooklm-py`), `client.artifacts.generate_quiz` + `download_quiz` |
+| Anki Connect API: addNotes programmatic | PASS: Confirmado | `Anki-Connect` (`/websites/git_sr_ht_foosoft_anki-connect`), `addNotes` endpoint |
+| FSRS Algorithm: TypeScript scheduler | PASS: Confirmado | `ts-fsrs` (`/open-spaced-repetition/ts-fsrs`), `fsrs()`, `createEmptyCard`, `Rating.Good` |
+| Qwen3-TTS: voice clone 3s reference audio | PASS: Confirmado | `Qwen3-TTS` (`/qwenlm/qwen3-tts`), `generate_voice_clone(ref_audio, ref_text)` |
+| Cloud Code / Codex / Antigravity agent configs |  Verificar | Configs locais (`.claude/agents/`, `.codex/agents/`) |
 
 ---
 
@@ -54,12 +54,12 @@ Pipeline completo para criar sistemas de tutoria IA que combinam:
 
 ```
 ┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐
-│ 1. SETUP    │───▶│ 2. CURRÍCULO│───▶│ 3. AULAS    │───▶│ 4. FEYNMAN  │
+│ 1. SETUP    │───│ 2. CURRÍCULO│───│ 3. AULAS    │───│ 4. FEYNMAN  │
 │ Nivelamento │    │ Adaptativo  │    │ Multimodais │    │ Explicação  │
 └─────────────┘    └─────────────┘    └─────────────┘    └─────────────┘
                                                                     │
 ┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────▼────┐
-│ 8. MULTI-   │◀───│ 7. PROGRESS │◀───│ 6. FLASHCARDS│◀───│ 5. ANKI     │
+│ 8. MULTI-   │───│ 7. PROGRESS │───│ 6. FLASHCARDS│───│ 5. ANKI     │
 │ TUTOR       │    │ TRACKING    │    │ (FSRS/SM-2) │    │ CONNECT     │
 └─────────────┘    └─────────────┘    └─────────────┘    └─────────────┘
 ```

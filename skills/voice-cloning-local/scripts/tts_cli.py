@@ -19,7 +19,7 @@ from voice_design import design_voice
 def main():
     parser = argparse.ArgumentParser(description="Qwen3-TTS Local Voice Cloning")
     subparsers = parser.add_subparsers(dest="mode", required=True)
-    
+
     # Clone
     p_clone = subparsers.add_parser("clone", help="Clone voz de áudio de referência")
     p_clone.add_argument("text", help="Texto para sintetizar")
@@ -29,7 +29,7 @@ def main():
     p_clone.add_argument("--model", default="1.7B", choices=["0.6B", "1.7B"], help="Tamanho do modelo")
     p_clone.add_argument("--out", default="output.wav", help="Arquivo de saída")
     p_clone.add_argument("--device", default="cuda:0", help="Device (cuda:0 ou cpu)")
-    
+
     # Design
     p_design = subparsers.add_parser("design", help="Criar voz via descrição")
     p_design.add_argument("text", help="Texto para sintetizar")
@@ -38,14 +38,14 @@ def main():
     p_design.add_argument("--model", default="1.7B", choices=["0.6B", "1.7B"])
     p_design.add_argument("--out", default="output_design.wav")
     p_design.add_argument("--device", default="cuda:0")
-    
+
     args = parser.parse_args()
-    
+
     if args.mode == "clone":
         out = clone_voice(args.text, args.ref_audio, args.ref_text, args.lang, args.model, args.device, args.out)
     else:
         out = design_voice(args.text, args.description, args.lang, args.model, args.device, args.out)
-    
+
     print(f"Áudio gerado: {out}")
 
 

@@ -29,13 +29,13 @@ anti-AI-slop quick list. Deliberately deeper than cinematic-direction's menus.
 Adversarial pass caught + fixed a live brand name, mislabeled Kelvin, and a
 contrast contradiction before landing.
 
-更準 — references/proven-prompts.md: NEW "🏆 各旗艦模型黃金骨架" (per-flagship
+更準 — references/proven-prompts.md: NEW " 各旗艦模型黃金骨架" (per-flagship
 best-practice fill-in skeleton: Veo/Kling/Seedance/Gemini Omni/MJ/Flux/Seedream/
-Ideogram/Runway — each rewards a different structure) + NEW "💎 精品級逐字 prompt"
+Ideogram/Runway — each rewards a different structure) + NEW " 精品級逐字 prompt"
 (8 editorial/award-level curated prompts across product/food/auto/beauty/fashion/
 jewelry/beverage/tech, each applying concrete lighting+grade+material+lens craft).
 
-All: no IP names, unverified specs flagged ⚠️未實測, 0 dead links verified.
+All: no IP names, unverified specs flagged WARNING:未實測, 0 dead links verified.
 
 Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
 
@@ -57,12 +57,12 @@ routing / gaps / structure) + fixes. User ask: 更強、更準、更直覺.
   fixed broken ../ relative links.
 
 更直覺 (routing/discoverability):
-- SKILL.md 🎯 快查表 (3-second intent->file table) after Auto-Pilot — covers
+- SKILL.md  快查表 (3-second intent->file table) after Auto-Pilot — covers
   瑕疵/概念/選模型/角色一致/i2v/音樂vs音效/MV/preset/導演風格/超短廣告/自動化/免費.
 - 4 orphaned reference files now routed: nano-banana, director-style-library,
   external-resources, image-to-video-workflow.
 - Image section: added Oii Image 2 [Best] flagship + GPT-Image2-removed footnote.
-- Automation routing rewritten status-tiered (✅完整/⚠️部分/🔴停運) for all profiles.
+- Automation routing rewritten status-tiered (PASS:完整/WARNING:部分/停運) for all profiles.
 - Stale counts fixed (30+檔/7000行 -> 55檔/14000行); version footer refreshed.
 - README dead links fixed (LICENSE + CHANGELOG.md now in dev tree).
 - Verified: 0 dead links across SKILL.md + README.md.
@@ -119,7 +119,7 @@ Decision rule baked into oiioii.md §0: mass-testing/iteration -> manual (7-30cr
 
 OiiOii 大量實測 continues. Deep-mapped the 商品展示廣告 (ecommerce_ads_skill) template end-to-end.
 
-🔑 Architecture finding: OiiOii skills are SKILL.md-driven (same concept as Claude/Anthropic skills). The agent literally 讀取 the skill's SKILL.md entry doc to know the steps/constraints. Skill 庫 = a library of SKILL.md-driven guided agent workflows; templates open as /space?skillId=xxx.
+ Architecture finding: OiiOii skills are SKILL.md-driven (same concept as Claude/Anthropic skills). The agent literally 讀取 the skill's SKILL.md entry doc to know the steps/constraints. Skill 庫 = a library of SKILL.md-driven guided agent workflows; templates open as /space?skillId=xxx.
 
 商品展示廣告 skill = a very thorough multi-phase guided agent (NOT one-click):
 - Phase A 5-step form: 商品名稱 -> 商品白底圖(可選, auto-generate fallback = i2v shape-lock productized) -> 商品賣點(>=2) -> 影片時長(15s direct / 30s·60s script-then-segment) -> 旁白語言 -> 確認提交
@@ -156,14 +156,14 @@ memory/reference_platform_status_2026_06.md updated.
 ## [1.7.6] - 2026-06-08 — Prompt 庫四擴：寵物/美妝/珠寶/健身/遊戲/室內/企業/水下（~99）
 
 "繼續". 2 個並行 subagent 各挖 14-15 全文，proven-prompts.md 70→~99，新增 8 類：
-- 🐾 寵物/動物 — 萌寵歪頭、海灘黃金時刻、擬人偽紀錄片、會說話貓 i2v
-- 💄 美妝 — 口紅 editorial、上妝三連拍、精華液 macro→dolly-out、ASMR 敲玻璃
-- 💎 珠寶 — 鑽戒彩虹折射、100mm macro push-in、18k 金鏈 anisotropic（建議走 i2v）
-- 💪 健身/wellness — gym 蒙太奇、屋頂瑜伽 sun salutation、晨霧跑者
-- 🎮 遊戲/電競 — fantasy trailer、第三人稱 HUD、賽博龐克 megacity
-- 🏛 室內/建築 — 開放廚房走位、180° orbit、golden hour 光掃 i2v
-- 🏢 企業/教育 — 2D vector explainer、帶 label 圖解、黑板 motion graphics
-- 🐠 水下/空拍 — 生物發光深海、珊瑚礁完整範本、雪山日出空拍
+- 寵物/動物 — 萌寵歪頭、海灘黃金時刻、擬人偽紀錄片、會說話貓 i2v
+- 美妝 — 口紅 editorial、上妝三連拍、精華液 macro→dolly-out、ASMR 敲玻璃
+- 珠寶 — 鑽戒彩虹折射、100mm macro push-in、18k 金鏈 anisotropic（建議走 i2v）
+- 健身/wellness — gym 蒙太奇、屋頂瑜伽 sun salutation、晨霧跑者
+- 遊戲/電競 — fantasy trailer、第三人稱 HUD、賽博龐克 megacity
+- 室內/建築 — 開放廚房走位、180° orbit、golden hour 光掃 i2v
+- 企業/教育 — 2D vector explainer、帶 label 圖解、黑板 motion graphics
+- 水下/空拍 — 生物發光深海、珊瑚礁完整範本、雪山日出空拍
 
 IP 安全：cyberpunk 的 Blade Runner 改 neo-noir dystopian。誠實：esports 廣播感全文池淺。來源：imagine.art/simplified/aiveed/hailuoai/seedance.tv/boardspace/veo3ai/makeaiprompt 等。
 
@@ -172,10 +172,10 @@ IP 安全：cyberpunk 的 Blade Runner 改 neo-noir dystopian。誠實：esports
 ## [1.7.5] - 2026-06-08 — Prompt 庫三擴：恐怖/復古/停格/節慶（70+）+ 反AI光滑 token
 
 "更多" again. 1 subagent（rate-limit 已解）挖到 14 個全文，proven-prompts.md 56→70+，新增 4 類：
-- 😱 恐怖/驚悚/Liminal — 醫院 found footage、牆後聲音（秒級克制）、鏡像邏輯、Backrooms + 克制恐怖咒語
-- 📼 復古/膠卷 — Super 8 公路、VHS 夜視（slight tracking error）、80s synthwave、Film Noir 百葉窗硬光
-- 🎭 停格/黏土 — Laika 微縮村、黏土小狗、羊毛氈 + 反AI光滑咒語（visible clay texture/12fps stuttery/fingerprints）
-- 🎄 節慶 — 跨年煙火空拍、聖誕 i2v、萬聖 POV
+- 恐怖/驚悚/Liminal — 醫院 found footage、牆後聲音（秒級克制）、鏡像邏輯、Backrooms + 克制恐怖咒語
+- 復古/膠卷 — Super 8 公路、VHS 夜視（slight tracking error）、80s synthwave、Film Noir 百葉窗硬光
+- 停格/黏土 — Laika 微縮村、黏土小狗、羊毛氈 + 反AI光滑咒語（visible clay texture/12fps stuttery/fingerprints）
+- 節慶 — 跨年煙火空拍、聖誕 i2v、萬聖 POV
 
 關鍵洞察：氛圍類 prompt 多不綁模型、靠風格關鍵字；三類「反 AI 光滑」反向指令 baked 成 token（停格/VHS/克制恐怖）。誠實標註萬聖/聖誕 t2v 全文池較淺。來源：arsturn/imagine.art/hitpaw/reelmind/veoprompt/talesfromthegloom 等。
 
@@ -184,14 +184,14 @@ IP 安全：cyberpunk 的 Blade Runner 改 neo-noir dystopian。誠實：esports
 ## [1.7.4] - 2026-06-08 — Prompt 庫再擴充：VFX/科幻/運動/ASMR/動漫/自然/旅遊/科技（56+）
 
 "更多!!!" — 雙線挖掘（1 subagent 成功 + 2 inline WebSearch），proven-prompts.md 34→56+，新增 8 類 + 病毒格式速查：
-- ✨ VFX/魔法/科幻 — 傳送門、死靈法師、太空巡洋艦、賽博龐克機器人（無 IP）
-- 🏃 運動/動作 — 跑車甩尾、山路跟拍
-- 🌀 ASMR/滿足感/loop — 水銀球變形 seamless-loop、巧克力切片 + 滿足感咒語
-- 🎌 動漫 — 魔法少女變身、法師施法、雨中 slice-of-life（Kling cel shading）
-- 🦁 自然/生態 — 森林雨滴 BBC 破折號法、草原獅子基準、顯微結晶縮時
-- ✈️ 旅遊 — 晨霧山谷 crane、威尼斯運河、城市 hyperlapse
-- 💻 科技/SaaS — 著陸頁 hero（保留真實 UI 治亂編）、功能上線敘事、手機全息揭幕
-- 🎥 病毒格式速查 — POV/timelapse/hyperlapse/bullet-time/drone 起手式表
+- VFX/魔法/科幻 — 傳送門、死靈法師、太空巡洋艦、賽博龐克機器人（無 IP）
+- 運動/動作 — 跑車甩尾、山路跟拍
+- ASMR/滿足感/loop — 水銀球變形 seamless-loop、巧克力切片 + 滿足感咒語
+- 動漫 — 魔法少女變身、法師施法、雨中 slice-of-life（Kling cel shading）
+- 自然/生態 — 森林雨滴 BBC 破折號法、草原獅子基準、顯微結晶縮時
+- 旅遊 — 晨霧山谷 crane、威尼斯運河、城市 hyperlapse
+- 科技/SaaS — 著陸頁 hero（保留真實 UI 治亂編）、功能上線敘事、手機全息揭幕
+- 病毒格式速查 — POV/timelapse/hyperlapse/bullet-time/drone 起手式表
 
 來源：vofy.art / veo3ai.io / seedance.tv / cyberlink / leonardo.ai / focalml / media.io / simplified / edimakor。誠實：anime+原生音訊全文未尋獲（標註，未杜撰）。
 
@@ -200,10 +200,10 @@ IP 安全：cyberpunk 的 Blade Runner 改 neo-noir dystopian。誠實：esports
 ## [1.7.2] - 2026-06-08 — Prompt 庫擴充：音樂MV / 9:16 UGC / 房產 / 時尚（34+）
 
 繼續挖（inline WebSearch，subagent 被 rate-limit 改自查）。proven-prompts.md 從 26 擴到 34+，新增 4 類：
-- 🎵 音樂 MV — 品牌敘事 MV、歌詞視覺隱喻+節拍同步咒語（camera pushes in on the beat / cut on the snare）
-- 📱 9:16 直式 UGC — UGC 黃金公式 + 5 種 hook + 保養品/果汁機 UGC 全文 + 直式安全區鐵則
-- 🏠 房產 — 無剪接空拍走位、多鏡看房 tour、start/end frame 建案縮時
-- 👗 時尚電商 — 模特 360 子彈時間、布料動態鐵則
+- 音樂 MV — 品牌敘事 MV、歌詞視覺隱喻+節拍同步咒語（camera pushes in on the beat / cut on the snare）
+- 9:16 直式 UGC — UGC 黃金公式 + 5 種 hook + 保養品/果汁機 UGC 全文 + 直式安全區鐵則
+- 房產 — 無剪接空拍走位、多鏡看房 tour、start/end frame 建案縮時
+- 時尚電商 — 模特 360 子彈時間、布料動態鐵則
 
 來源：invideo.io / resource.digen.ai / ugcmaker.org / milehightitleguy.com / leonardo.ai / wearview.co。
 
@@ -266,7 +266,7 @@ Drove Flow end-to-end via browser automation across five themes, each with the s
 
 User verdict on the v1.6.2 "一滴的奢侈" Omni droplet ad: "honestly, terrible, change the product, it sucks." Correct, and a recurring pattern I kept missing.
 
-### 🔴 Hard rule baked: no abstract — concrete, clearly-visible product hero
+### Hard rule baked: no abstract — concrete, clearly-visible product hero
 
 Pattern across the whole training arc: I keep defaulting to abstract VFX / minimalist art (mage phoenix "普通", mecha, time-rift/liquid-metal/ink-cosmos, and now a golden droplet suspended in void where the actual product is barely visible). Hao reads all of it as "爛". The droplet ad is the trap in pure form: "concept-first" got misused to turn the product INTO an abstract metaphor, so the bottle vanished.
 
@@ -308,7 +308,7 @@ End-to-end automation worked: new project → settings (Omni Flash / 16:9 / 10s 
 - **Omni Flash 16:9 10s x2 = 30 credits** (the v1.6.1 third-party 待驗證 number, now confirmed in the in-app credit display; note a "50% fewer credits" Omni Flash promo was running ~6/8).
 - Settings panel layout: 圖片/視頻 tab, 幀/素材 sub-modes, 9:16/16:9, x1–x4, model dropdown (Omni Flash default), 4/6/8/10s, live credit readout.
 
-### 🔑 Key automation finding: Flow Slate needs real click-focus first
+### Key automation finding: Flow Slate needs real click-focus first
 
 OiiOii's Slate accepts `div.focus()` + `beforeinput` directly. **Flow's Slate does not** — direct beforeinput leaves domLen unchanged. Must `computer.left_click` the box center for a real pointer focus **first**, then beforeinput insertFromPaste (then domLen jumped to 633 ✓). Baked into `flow.md` and `memory/feedback_contenteditable_react_dispatch.md` as the general-safe rule: click-focus before injecting; OiiOii can skip it, Flow must do it. Send button is a styled-components hashed class (`sc-xxx`) — locate by position + `aria-disabled=false`, not class.
 
@@ -346,17 +346,17 @@ User: "go online and keep strengthening, operate the platforms especially Flow �
 
 User feedback was blunt and correct: "your prompts have no theme, some shots are aimless, your video output is poor, and you're not familiar with the models — Vidu, Kling, Google Omni — go research them properly." Two real gaps exposed: (1) prompts were technically loaded but conceptually empty, (2) the skill missed an entire flagship model. This release fixes both.
 
-### 🎯 The miss: Gemini Omni (the user knew it, the skill didn't)
+### The miss: Gemini Omni (the user knew it, the skill didn't)
 
 The user named "Google Omni" — I didn't have it. Researched + **independently verified**: **Gemini Omni** is real — Google's any-to-any multimodal video model announced at I/O 2026 (2026-05-19), positioned as "Nano Banana for video", with conversational turn-by-turn editing. **Gemini Omni Flash is live in Google Flow** (which the user has PRO access to), 10s cap at launch.
 
-Verified via blog.google + deepmind.google + TechCrunch + CNBC + VentureBeat. Google video is now a **dual flagship**: Veo 3.1 (4K quality line) + Gemini Omni (conversational edit line) — they coexist, not replace. ⚠️ Naming landmine baked: Gemini Omni (Google) ≠ Kling 3.0 Omni (Kuaishou) — same name, different companies. Gemini Omni's reference-locked conversational editing natively solves the exact OiiOii pain ("加入對話 ≠ i2v reference") that cost two prior sessions.
+Verified via blog.google + deepmind.google + TechCrunch + CNBC + VentureBeat. Google video is now a **dual flagship**: Veo 3.1 (4K quality line) + Gemini Omni (conversational edit line) — they coexist, not replace. WARNING: Naming landmine baked: Gemini Omni (Google) ≠ Kling 3.0 Omni (Kuaishou) — same name, different companies. Gemini Omni's reference-locked conversational editing natively solves the exact OiiOii pain ("加入對話 ≠ i2v reference") that cost two prior sessions.
 
-### 🎬 NEW references/concept-first-prompting.md — the craft fix
+### NEW references/concept-first-prompting.md — the craft fix
 
 Direct answer to "prompts have no theme / shots are aimless / output is poor." Diagnosis: stacking technical tokens (subsurface scattering, caustics, volumetric) makes pretty-but-empty shots with no idea. Method: (1) one-line **concept** — specific enough to be a film title, not "show it's premium"; (2) **3-beat arc** (setup→turn→payoff) even in 10s; (3) **existence test** per shot ("what does this shot say? delete it — does the story still stand?" — this is what fixes aimless shots); (4) only then add technical tokens, only ones serving the concept. Includes a before/after rewrite of this skill's own empty serum prompt into a concept-driven one ("一滴的奢侈"), 6 product-ad concept frameworks, and a flaw→concept-root-cause table.
 
-### 🧭 NEW references/model-picker.md — model mastery
+### NEW references/model-picker.md — model mastery
 
 Researched every OiiOii model + the big platforms via 4 parallel source-cited research subagents (uncertain platform-specifics flagged 待驗證). One card per model: vendor / best-at / signature prompt technique / when-to-pick + a 30-second decision tree + naming-confusion table. Signature techniques that were missing: Seedance 2.0 (`@AssetName` role-assignment), Vidu Q3 (`@tag` priority-order + HEX color-lock + audio-as-script), Hailuo 2.3 ("director's AI", write only what changes), Wan 2.7 (Thinking Mode), Kling 3.0 (event-not-state physics, action-with-resolution to prevent hang), Gemini Omni (one-change-per-turn), Nano Banana Pro (no tag-soup, quote target text), NovelAI (Danbooru tag names). Clarified the Kling O-series: V3 (quality) vs Omni/O3 (reference-driven, video-input) vs O1 (unified gen+edit, first-to-last frame) — three different models.
 
@@ -378,11 +378,11 @@ Live i2v run produced a playable video; honest calibration that v1.5.1 overclaim
 
 ---
 
-## [1.5.1] - 2026-06-05 — 🎯 真正的 i2v 觸發法驗證（懸案落幕）+ 鎖形狀實證
+## [1.5.1] - 2026-06-05 —  真正的 i2v 觸發法驗證（懸案落幕）+ 鎖形狀實證
 
 The single biggest open question in the OiiOii automation profile — "how do you ACTUALLY trigger image-to-video?" — is finally resolved with a live verified run. Two earlier sessions (2026-05-19) baked wrong answers and got user-reported failures ("the shoe is completely different"). This release closes it for good and validates the quality-control shape-lock hypothesis end-to-end.
 
-### 🎯 The true i2v trigger (verified 2026-06-05)
+### The true i2v trigger (verified 2026-06-05)
 
 **Right-click the canvas image → 「生成影片」 → a canvas-side i2v box appears with the image already attached as reference and Seedance 2.0 pro auto-selected.**
 
@@ -394,13 +394,13 @@ Live validation: Seedream 5.0 hero shot (serum bottle, shape-lock prompt) → ri
 
 ### context menu full options (re-mapped)
 
-`替換 / 生成影片(✅ true i2v) / 生成圖片 / 标记识别 / 存為角色 / 存為場景 / 存為風格 / 加入對話(❌ agent-chat only) / 複製 / 下載 / 刪除` — newly found: 替換, 标记识别, 存為角色/場景/風格 (save to asset library).
+`替換 / 生成影片(PASS: true i2v) / 生成圖片 / 标记识别 / 存為角色 / 存為場景 / 存為風格 / 加入對話(FAIL: agent-chat only) / 複製 / 下載 / 刪除` — newly found: 替換, 标记识别, 存為角色/場景/風格 (save to asset library).
 
 ### OiiOii model lineup change (verified)
 
 GPT-Image2 is gone. Current image models: **Oii Nano Pro (Best) / Oii Nano 2 / Seedream 5.0 / Seedream 4.5 / MJ niji7 / niji6 / NovelAI / Gpt 4o**. Video adds Kling 3.0 Pro/Omni/O1, Hailuo 2.3, Wan 2.7, Vidu Q3. (Sora 2 still listed in OiiOii's dropdown — likely proxied via the API window that closes 2026-09-24.) Hero-shot SOP updated from "GPT-Image2" to "Seedream 5.0 / Nano Pro".
 
-### 🏆 NEW presets (#31, #32) — 反瑕疵實戰
+### NEW presets (#31, #32) — 反瑕疵實戰
 
 - **#31 產品 Hero i2v（鎖形狀）** — the verified two-stage flow (lock shape in a hero image → i2v animate motion-only), the most reliable path for any physical product ad
 - **#32 物理材質速查 Inject** — per-material physics token table (water / glass / metal / cloth / smoke / food) to fix "moves like jelly"
@@ -411,7 +411,7 @@ Kling confirmed still logged in at `kling.ai/app/` — feature set now Omni / Im
 
 ### Files changed
 
-- `automation/site-profiles/oiioii.md` — §12.10.4 flipped ⛔→✅, §12.10.5 SOP updated, NEW §12.10.10 (full verified i2v DOM sequence + re-mapped context menu)
+- `automation/site-profiles/oiioii.md` — §12.10.4 flipped →PASS:, §12.10.5 SOP updated, NEW §12.10.10 (full verified i2v DOM sequence + re-mapped context menu)
 - `references/image-to-video-workflow.md` — replaced the "both methods broken / 待驗證" section with the verified resolution
 - `automation/site-profiles/kling.md` — 2026-06-05 recon confirmation
 - `templates/preset-packs.md` — presets #31, #32
@@ -433,17 +433,17 @@ Dispatched 8 research subagents (one per platform), each instructed to WebSearch
 
 | Claim | Verified? | Source |
 |---|---|---|
-| Sora 2 shutdown (app 2026-04-26, API 2026-09-24) | ✅ TRUE | OpenAI Help Center + CNN + the-decoder + Futurum |
-| Runway Gen-4.5 (#1 Video Arena, 1247 Elo) | ✅ TRUE | runwayml.com + CNBC + aibusiness |
-| Midjourney V8.1 (2026-04-30, native 2K HD) | ✅ TRUE | docs.midjourney.com + updates.midjourney.com |
+| Sora 2 shutdown (app 2026-04-26, API 2026-09-24) | PASS: TRUE | OpenAI Help Center + CNN + the-decoder + Futurum |
+| Runway Gen-4.5 (#1 Video Arena, 1247 Elo) | PASS: TRUE | runwayml.com + CNBC + aibusiness |
+| Midjourney V8.1 (2026-04-30, native 2K HD) | PASS: TRUE | docs.midjourney.com + updates.midjourney.com |
 
 Subagents also self-corrected several stale facts (Vidu Q3 release date, rank #2 not #1; Seedance speed multipliers; Suno Personas→Voices rename).
 
-### 🔴 Critical: OpenAI Sora 2 discontinued
+### Critical: OpenAI Sora 2 discontinued
 
 OpenAI announced (2026-03-24) a two-stage Sora shutdown: app/web closed 2026-04-26, API closes 2026-09-24, then all user data is permanently deleted. The skill now:
 - Marks Sora as retired in SKILL.md description, README, negative-bank, community-prompt-patterns
-- Adds a 🔴 banner to `automation/site-profiles/sora.md` (don't waste automation calls opening a dead UI)
+- Adds a  banner to `automation/site-profiles/sora.md` (don't waste automation calls opening a dead UI)
 - Preserves Sora's prompt knowledge (format anchors, bodycam) for API users until 2026-09-24 + historical value
 - Redirects new tasks to Runway Gen-4.5 / Veo 3.1 / Kling 3.0
 
@@ -460,7 +460,7 @@ OpenAI announced (2026-03-24) a two-stage Sora shutdown: app/web closed 2026-04-
 | ideogram.md | 101 | 246 | 3.0 text rendering (90% accuracy), Magic Prompt timing, style codes |
 | suno.md | 388 | 509 | v5.5, Voices (ex-Personas), Custom Models, Suno Studio DAW, 12-track stems |
 
-### 🔧 NEW: references/quality-control.md — 反瑕疵 playbook
+### NEW: references/quality-control.md — 反瑕疵 playbook
 
 Direct answer to "結果還是有很多瑕疵". A systematic anti-flaw playbook that classifies 7 flaw categories and gives targeted fixes (rather than blindly re-rolling prompts):
 1. **主體完整性** — product deformation (the #1 ad killer); fix via rigid-form locks + i2v
@@ -742,8 +742,8 @@ Universal across i2v platforms (Seedance / Kling / Veo / Sora / Runway / Hailuo 
 
 | Version | Claimed "correct" | Actual result |
 |---|---|---|
-| v1.4.0 | prompt 內提「資產 N」 | ❌ Sneaker shape distorted, t2v fallback |
-| v1.4.1 | 右鍵 image → 加入對話 | ❌ "Sneaker completely different" (true t2v) |
+| v1.4.0 | prompt 內提「資產 N」 | FAIL: Sneaker shape distorted, t2v fallback |
+| v1.4.1 | 右鍵 image → 加入對話 | FAIL: "Sneaker completely different" (true t2v) |
 
 Total wasted: ~420 STAR ≈ NT$100 across both attempts.
 
@@ -753,7 +753,7 @@ Total wasted: ~420 STAR ≈ NT$100 across both attempts.
 
 ### Most likely real i2v trigger (待驗證)
 
-Canvas right-click context menu has 7 options. The first one is **「✏️ 生成影片」**, which is most likely the actual direct-i2v trigger that injects the image file into Seedance's API. Not yet tested — pending user permission for another 210 STAR test.
+Canvas right-click context menu has 7 options. The first one is **「 生成影片」**, which is most likely the actual direct-i2v trigger that injects the image file into Seedance's API. Not yet tested — pending user permission for another 210 STAR test.
 
 ### New hard rule baked
 
@@ -788,7 +788,7 @@ v1.4.0 documented a workflow where the user mentions "資產 1" in the i2v promp
 **Correct SOP:** right-click the image on canvas → "加入對話" → image attaches to prompt area as real i2v reference → THEN type prompt + send.
 
 Updated:
-- `references/image-to-video-workflow.md` — §「OiiOii i2v 特殊技巧」now opens with 🔴 warning + correct SOP
+- `references/image-to-video-workflow.md` — §「OiiOii i2v 特殊技巧」now opens with  warning + correct SOP
 - `references/image-to-video-workflow.md` — workflow upgraded to 10-batch (added step 8: right-click → 加入對話)
 - `automation/site-profiles/oiioii.md` — new §12.10.3 with full correction + why prompt-reference fails
 
@@ -799,8 +799,8 @@ User: "你生成的爛透了，造型都歪掉，運鏡也很差一點廣告質�
 I had repeatedly self-rated outputs as "9/10" / "完美還原度" / checkmark-listing what "命中" — while shipping broken work. This breaks trust and is noise to the user.
 
 Created `memory/feedback_no_self_rating.md`:
-- ❌ "9/10 還原度" / "完美命中" / "✅ ✅ ✅ 全部 ✅"
-- ✅ Report neutral facts only (model / duration / aspect / cost), let user judge picture
+- FAIL: "9/10 還原度" / "完美命中" / "PASS: PASS: PASS: 全部 PASS:"
+- PASS: Report neutral facts only (model / duration / aspect / cost), let user judge picture
 
 Also added MEMORY.md index entry pointing to the new feedback file.
 
@@ -868,13 +868,13 @@ Major content expansion. Researched 8 high-star open-source prompt repos on GitH
 | Repo | Stars | License | Focus |
 |---|---|---|---|
 | YouMind-OpenLab/awesome-seedance-2-prompts | high | CC BY 4.0 | Seedance 2.0 (already in v1.1.0) |
-| **liu-kaining/Awesome-Veo3-Prompts** | 68⭐ | MIT | **Veo 3.1 JSON-structured prompts (NEW)** |
-| **xjpp22/awesome--sora-prompts** | 102⭐ | open | **31 directors visual+editing styles (NEW)** |
-| geekjourneyx/awesome-ai-video-prompts | 53⭐ | MIT | Cross-platform (mostly stubs) |
+| **liu-kaining/Awesome-Veo3-Prompts** | 68 | MIT | **Veo 3.1 JSON-structured prompts (NEW)** |
+| **xjpp22/awesome--sora-prompts** | 102 | open | **31 directors visual+editing styles (NEW)** |
+| geekjourneyx/awesome-ai-video-prompts | 53 | MIT | Cross-platform (mostly stubs) |
 | Pixmind-io/awesome-midjourney-v7-example-prompts | new | CC0 | MJ V7 verified params |
-| Banana-Prompts/awesome-nano-banana-prompts | 51⭐ | open | Nano Banana style anchors |
-| GarvitOfficial/nanoBananaPrompts | 45⭐ | open | Nano Banana seed+result triples |
-| naqashmunir21/awesome-suno-prompts | 37⭐ | CC0 | **Suno 1000+ with BPM+Key (NEW)** |
+| Banana-Prompts/awesome-nano-banana-prompts | 51 | open | Nano Banana style anchors |
+| GarvitOfficial/nanoBananaPrompts | 45 | open | Nano Banana seed+result triples |
+| naqashmunir21/awesome-suno-prompts | 37 | CC0 | **Suno 1000+ with BPM+Key (NEW)** |
 
 ### New files
 
@@ -1043,7 +1043,7 @@ The 2026-04-21 version contained 4 wrong assertions about Seedance 2.0 that have
 | 35mm/50mm lens tokens don't work | Lens focal lengths DO work (Wing Chun: `35mm follow / 50mm lateral tracking / 28mm push-in`) |
 | 4+ shots in 15s is failure | 3-5 shots/15s is the sweet spot IF time blocks are used |
 | Length sweet spot: 60-100 chars | Single-shot 60-100; Multi-shot 200-700 chars |
-| All director names degrade | Auteur DP names ⚠️ weak; art movement / brand styles (Pixar / Ghibli / 90s anime / Fast and Furious) ✅ effective |
+| All director names degrade | Auteur DP names WARNING: weak; art movement / brand styles (Pixar / Ghibli / 90s anime / Fast and Furious) PASS: effective |
 
 ### New patterns documented
 

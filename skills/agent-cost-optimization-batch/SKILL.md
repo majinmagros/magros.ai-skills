@@ -38,9 +38,9 @@ metadata:
 
 | Claim | Status | Fonte |
 |---|---|---|
-| Batch 50-75% savings com 24h de antecedência | ✅ | https://docs.anthropic.com/en/docs/managed-agents/batch |
-| Pre-warm sandboxes para latency-sensitive | ✅ | Video + docs |
-| Frontier coordena, barato faz fan-out (500 accounts) | ✅ | Video |
+| Batch 50-75% savings com 24h de antecedência | PASS: | https://docs.anthropic.com/en/docs/managed-agents/batch |
+| Pre-warm sandboxes para latency-sensitive | PASS: | Video + docs |
+| Frontier coordena, barato faz fan-out (500 accounts) | PASS: | Video |
 
 ---
 

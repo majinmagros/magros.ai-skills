@@ -124,7 +124,7 @@ def run_mmlu(model, tokenizer, num_samples: int = 100) -> float:
             inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
             with torch.no_grad():
                 outputs = model.generate(
-                    **inputs,
+**inputs,
                     max_new_tokens=10,
                     temperature=0.0,
                     do_sample=False,
@@ -157,7 +157,7 @@ def run_gsm8k(model, tokenizer, num_samples: int = 100) -> float:
             inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
             with torch.no_grad():
                 outputs = model.generate(
-                    **inputs,
+**inputs,
                     max_new_tokens=256,
                     temperature=0.0,
                     do_sample=False,
@@ -192,7 +192,7 @@ def run_humaneval(model, tokenizer, num_samples: int = 50) -> float:
             inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
             with torch.no_grad():
                 outputs = model.generate(
-                    **inputs,
+**inputs,
                     max_new_tokens=512,
                     temperature=0.0,
                     do_sample=False,
@@ -346,7 +346,7 @@ def main():
         )
         benchmark_results.append(result)
 
-        status = "✓" if delta is None or delta >= -0.05 else "⚠️"
+        status = "✓" if delta is None or delta >= -0.05 else "WARNING:"
         print(f"    {status} {bench}: reproduced={score:.3f}", end="")
         if claimed_score is not None:
             print(f", claimed={claimed_score:.3f}, delta={delta:+.3f}")
@@ -411,13 +411,13 @@ def main():
     print(f"\nReport saved to: {output_path}")
 
     if verdict == "UNREPRODUCIBLE":
-        print("\n⚠️  MAJOR DISCREPANCIES DETECTED - Model claims not reproducible")
+        print("\nWARNING:  MAJOR DISCREPANCIES DETECTED - Model claims not reproducible")
         exit(1)
     elif verdict == "PARTIALLY_REPRODUCIBLE":
-        print("\n⚠️  MINOR DISCREPANCIES - Some benchmarks not fully reproduced")
+        print("\nWARNING:  MINOR DISCREPANCIES - Some benchmarks not fully reproduced")
         exit(0)
     else:
-        print("\n✅ BENCHMARKS REPRODUCED WITHIN TOLERANCE")
+        print("\nPASS: BENCHMARKS REPRODUCED WITHIN TOLERANCE")
         exit(0)
 
 

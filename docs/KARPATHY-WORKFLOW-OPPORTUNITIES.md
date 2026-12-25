@@ -1,8 +1,7 @@
 # Oportunidades de Workflow - Método Karpathy + Claude Code
 
 > Análise do vídeo "Claude Code + Karpathy é praticamente trapaça" (pRv6Savk3yQ)
-> 
-> Data: 2026-08-13
+> > Data: 2026-08-13
 
 ## Contexto
 

@@ -315,9 +315,9 @@ const actions = {
   },
   resetConfig: () => { /* reset logic */ location.reload(); }
 };
-gui.add(actions, 'exportConfig').name('📥 Export Config');
-gui.add(actions, 'importConfig').name('📤 Import Config');
-gui.add(actions, 'resetConfig').name('🔄 Reset Defaults');
+gui.add(actions, 'exportConfig').name(' Export Config');
+gui.add(actions, 'importConfig').name(' Import Config');
+gui.add(actions, 'resetConfig').name(' Reset Defaults');
 
 gui.close(); // Start closed
 ```
@@ -333,7 +333,7 @@ function autoSave() {
   clearTimeout(saveTimeout);
   saveTimeout = setTimeout(() => {
     localStorage.setItem('threejs-config-v1', exportConfig());
-    console.log('💾 Config auto-saved');
+    console.log(' Config auto-saved');
   }, 1000);
 }
 
@@ -351,7 +351,7 @@ function loadSavedConfig() {
   if (saved) {
     try {
       importConfig(saved);
-      console.log('📂 Config loaded from localStorage');
+      console.log(' Config loaded from localStorage');
     } catch (e) {
       console.warn('Failed to load config:', e);
     }

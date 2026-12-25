@@ -151,7 +151,7 @@ Depois da instalação, aparece no chat um **"Colab CLI login link"**.
 2. Se essa conta já entrou no app antes, aparece "You're signing back
    in to Google Auth Library" — aperte "Next".
 3. Confira as permissões pedidas, continue, e uma página chamada
-   **"gcloud CLI Remote Login"** mostra um código de autorização.
+**"gcloud CLI Remote Login"** mostra um código de autorização.
 4. **Copie o código, cole no chat do Muse e envie** — o login está
    completo.
 

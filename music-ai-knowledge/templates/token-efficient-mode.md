@@ -23,8 +23,8 @@
 
 ### 具體做法
 ```
-❌ 別這樣：Read 所有 references/* (10+ 檔, ~4000 行)
-✅ 這樣：先 Read selector.md → 挑好平台 → 只 Read 該平台 reference
+FAIL: 別這樣：Read 所有 references/* (10+ 檔, ~4000 行)
+PASS: 這樣：先 Read selector.md → 挑好平台 → 只 Read 該平台 reference
 ```
 
 ---
@@ -35,12 +35,12 @@
 
 ### 範例
 
-**❌ 讀整個 cinematic-direction.md (381 行) 只為找 Roger Deakins 風格：**
+**FAIL: 讀整個 cinematic-direction.md (381 行) 只為找 Roger Deakins 風格：**
 ```
 Read("references/cinematic-direction.md")  # 4000 tokens
 ```
 
-**✅ Grep 只抓 Deakins 相關：**
+**PASS: Grep 只抓 Deakins 相關：**
 ```
 Grep "Deakins" references/cinematic-direction.md -C 3
 # 回 ~200 tokens
@@ -64,16 +64,16 @@ Grep "Deakins" references/cinematic-direction.md -C 3
 
 ### 範例：設計 Apple × Nike 廣告
 ```
-❌ 主代理讀：
+FAIL: 主代理讀：
 Read(cinematic-direction.md)  # 4000 tokens
 Read(commercial-direction.md)  # 3500 tokens
 Read(preset-packs.md)  # 9000 tokens
 → 主代理吃 16500 tokens
 
-✅ 主代理委派：
-Agent("Research Apple aesthetic tokens for TVC", subagent=Explore, 
-      prompt="Read commercial-direction.md and preset-packs #11 (Apple Hero). 
-              Return the 8 most relevant tokens for an Apple-style product 
+PASS: 主代理委派：
+Agent("Research Apple aesthetic tokens for TVC", subagent=Explore,
+      prompt="Read commercial-direction.md and preset-packs #11 (Apple Hero).
+              Return the 8 most relevant tokens for an Apple-style product
               hero shot. <100 words.")
 Agent("Research Nike heroic tokens for TVC", subagent=Explore, ...)
 → 主代理只吃 2 × 100 words = ~400 tokens (40x 省)
@@ -109,13 +109,13 @@ SKILL.md 是「**永遠在 context**」的檔。它越短，每次啟動越省 t
 
 ### 做法
 ```
-❌ 做 Wes Anderson 風的海報：
+FAIL: 做 Wes Anderson 風的海報：
 Read(cinematic-direction.md) 找 Wes Anderson section
 Read(camera-language.md) 找對稱構圖
 Read(vfx-effects.md) 找粉彩色調
 組 prompt
 
-✅ 
+PASS:
 Grep "Wes Anderson" templates/preset-packs.md -C 25
 # 回 Preset #2 完整 prompt，直接改占位符
 ```

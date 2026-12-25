@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * generate-api.js — Generate Fabric Gateway SDK + REST API.
- * 
+ *
  * Uso: node scripts/generate-api.js --chaincode assettransfer
  */
 
@@ -46,35 +46,35 @@ async function getGateway(userId) {
     const connectionProfile = JSON.parse(
         fs.readFileSync('./connection-profile/org1-network.json', 'utf8')
     );
-    
+
     // Load wallet
     const walletPath = path.join(__dirname, 'wallet');
     const wallet = await Wallets.newFileSystemWallet(walletPath);
-    
+
     // Connect
     const gateway = new Gateway();
     await gateway.connect(connectionProfile, {
         wallet,
         identity: userId,
-        discovery: { 
-            enabled: true, 
-            asLocalhost: true 
+        discovery: {
+            enabled: true,
+            asLocalhost: true
         }
     });
-    
+
     return gateway;
 }
 
 async function submitTransaction(userId, chaincode, functionName, ...args) {
     const gateway = await getGateway(userId);
-    
+
     try {
         const network = await gateway.getNetwork('${config.channelName}');
         const contract = network.getContract('${config.chaincodeName}');
-        
+
         // Submit transaction (writes to ledger)
         const result = await contract.submitTransaction(functionName, ...args);
-        
+
         return result.toString();
     } finally {
         gateway.disconnect();
@@ -83,14 +83,14 @@ async function submitTransaction(userId, chaincode, functionName, ...args) {
 
 async function evaluateTransaction(userId, chaincode, functionName, ...args) {
     const gateway = await getGateway(userId);
-    
+
     try {
         const network = await gateway.getNetwork('${config.channelName}');
         const contract = network.getContract('${config.chaincodeName}');
-        
+
         // Evaluate transaction (read-only, no ledger write)
         const result = await contract.evaluateTransaction(functionName, ...args);
-        
+
         return JSON.parse(result.toString());
     } finally {
         gateway.disconnect();
@@ -384,18 +384,18 @@ paths:
 
 function main() {
     const config = parseArgs();
-    
+
     console.log('Generating Fabric API server...');
-    
+
     const outputDir = path.resolve('generated-fabric-network/api');
     if (!fs.existsSync(outputDir)) {
         fs.mkdirSync(outputDir, { recursive: true });
     }
-    
+
     fs.writeFileSync(path.join(outputDir, 'gateway.js'), generateGateway(config), 'utf8');
     fs.writeFileSync(path.join(outputDir, 'server.js'), generateAPIServer(config), 'utf8');
     fs.writeFileSync(path.join(outputDir, 'openapi.yaml'), generateOpenAPISpec(config), 'utf8');
-    
+
     // Package.json
     const packageJson = {
         name: 'fabric-api',
@@ -417,11 +417,11 @@ function main() {
             nodemon: '^3.0.1'
         }
     };
-    
+
     fs.writeFileSync(path.join(outputDir, 'package.json'), JSON.stringify(packageJson, null, 2), 'utf8');
-    
-    console.log('✅ API server generated');
-    console.log('📁 Files:');
+
+    console.log('PASS: API server generated');
+    console.log(' Files:');
     console.log('  - gateway.js (Gateway SDK wrapper)');
     console.log('  - server.js (Express REST API)');
     console.log('  - openapi.yaml (OpenAPI 3.0 spec)');

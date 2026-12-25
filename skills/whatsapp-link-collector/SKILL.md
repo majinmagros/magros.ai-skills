@@ -71,7 +71,7 @@ async function main() {
     "messageTimestamp": { "$gte": Math.floor(Date.now()/1000) - 7*86400 }
   }))}`, { headers: { apikey: KEY } });
   const data = await res.json();
-  
+
   const urls = new Map<string, {url:string, origem_msg_id:string, timestamp:string}>();
   for (const msg of data.messages || []) {
     const text = msg.message?.conversation || msg.message?.extendedTextMessage?.text || '';
@@ -84,7 +84,7 @@ async function main() {
       } catch {}
     }
   }
-  
+
   const semana = new Date().toISOString().split('T')[0].replace(/-/g, '-W');
   mkdirSync(OUT, { recursive: true });
   writeFileSync(`${OUT}/links-semana-${semana}.json`, JSON.stringify({

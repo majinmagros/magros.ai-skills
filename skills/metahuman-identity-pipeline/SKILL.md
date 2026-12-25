@@ -38,7 +38,7 @@ Pipeline completo **MetaHuman Identity Solve**: photo requirements, marker place
 
 ```
 ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-│  PHOTO INPUT    │────▶│  IDENTITY SOLVE │────▶│  AUTO-RIGGING   │────▶│  VALIDATION     │
+│  PHOTO INPUT    │────│  IDENTITY SOLVE │────│  AUTO-RIGGING   │────│  VALIDATION     │
 │  (Photo Reqs)   │     │  (Auto-rig)     │     │  (Rig + Skin)   │     │  (QA + Fixes)   │
 └─────────────────┘     └─────────────────┘     └─────────────────┘     └─────────────────┘
        │                       │                       │                       │

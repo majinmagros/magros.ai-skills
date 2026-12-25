@@ -24,7 +24,7 @@ Claim: "artigo X prova Y (2024)" → fonte primária: DOI inexistente
 Veredito: CONFABULADO (confiança alta) → não republicar sem correção
 ```
 
-> ✅ **VERIFICADO (2026-08-26):** exemplos de fonte primária confirmados.
+> PASS: **VERIFICADO (2026-08-26):** exemplos de fonte primária confirmados.
 > Por domínio: técnico/CLI/flag → documentação oficial do fabricante; legal →
 > diário oficial (ex.: `eur-lex.europa.eu`, `federalregister.gov`); científico →
 > artigo primário/DOI (arXiv quando preprint); estatístico → órgão emissor.
@@ -66,5 +66,5 @@ Para cada claim CHECKÁVEL, defina a **fonte primária legítima**:
   primária oficial e recomende revisão humana especializada.
 
 ## Checkpoint de parada
-- ⛔ Antes de publicar/repostar uma resposta de IA auditada → mostre o veredito.
-- ⛔ Claim CONFABULADO/CONTRADITO encontrado → não repita a resposta sem correção.
+- Antes de publicar/repostar uma resposta de IA auditada → mostre o veredito.
+- Claim CONFABULADO/CONTRADITO encontrado → não repita a resposta sem correção.

@@ -4,7 +4,7 @@
 
 見 [cinematic-direction.md](cinematic-direction.md)（導演/DP/底片/構圖選單）、[commercial-direction.md](commercial-direction.md)（商業範式）、[vfx-effects.md](vfx-effects.md)（大氣/物理全庫）、[quality-control.md](quality-control.md)（反瑕疵排查）—— 本檔**不重覆選單，只給更深的配方與數值**。
 
-> **⚠️ 數值校準（必讀）：** 下列 f-stop / Kelvin / 光比 / 角度是**真實攝影 ground truth**，非 AI 模型規格，不需 ⚠️ 標。但**模型是否精確解析「數字」= 逐平台不同、⚠️ 未實測** —— 把數值當「傾向錨」（bias 結果朝那個方向），真正 load-bearing 的是**具名 setup + 質地方向詞**（`hard side key / soft wraparound / crushed blacks`）。焦段詞、`teal-orange`、`shallow DoF` 跨模型都吃（見 community-prompt-patterns.md）；精確 `f/1.4`、`3200K`、`4:1` 則視模型而定，第一次跑先驗。
+> **WARNING: 數值校準（必讀）：** 下列 f-stop / Kelvin / 光比 / 角度是**真實攝影 ground truth**，非 AI 模型規格，不需 WARNING: 標。但**模型是否精確解析「數字」= 逐平台不同、WARNING: 未實測** —— 把數值當「傾向錨」（bias 結果朝那個方向），真正 load-bearing 的是**具名 setup + 質地方向詞**（`hard side key / soft wraparound / crushed blacks`）。焦段詞、`teal-orange`、`shallow DoF` 跨模型都吃（見 community-prompt-patterns.md）；精確 `f/1.4`、`3200K`、`4:1` 則視模型而定，第一次跑先驗。
 
 ---
 
@@ -104,7 +104,7 @@
 ## 使用哲學
 
 - **一個主體一套配方** — 別把美膚 clamshell 疊在戲劇 chiaroscuro 上。挑一個對位的打光 + 一個調色 + 對應材質，共 3-5 個 recipe 即可。
-- **數值是傾向錨不是保證** — 精確 f-stop / Kelvin / 光比逐模型解析度不同（⚠️ 未實測），第一次跑先驗；具名 setup + 質地方向詞才是跨模型 load-bearing。
+- **數值是傾向錨不是保證** — 精確 f-stop / Kelvin / 光比逐模型解析度不同（WARNING: 未實測），第一次跑先驗；具名 setup + 質地方向詞才是跨模型 load-bearing。
 - **精緻 = 物理正確** — 光的方向、表面互動、深度分離對了，「高級感」自動出來；形容詞（漂亮/質感）永遠救不了平光 + 深景深 + 均勻反光。
 - **配方服務主體、不美化到認不出** — 承接 [concept-first-prompting.md](concept-first-prompting.md)：概念是主詞、配方是形容詞。打光 / 材質是為了讓產品被**看清楚 + 被渴望**，不是把它抽象化成漂亮空殼。
 

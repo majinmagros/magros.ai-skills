@@ -17,12 +17,12 @@ Pipeline modular estilo "elemento por elemento" para criar cenas 3D complexas bl
 
 | Claim | Status | Fonte |
 |---|---|---|
-| Three.js r110+ scene composition | ✅ | Context7 `/mrdoob/three.js` |
-| GSAP ScrollTrigger animations | ✅ | Context7 `/greensock/gsap-skills` |
-| Vite build + deploy | ✅ | Context7 `/vitejs/vite` |
-| Hostinger VPS deploy | ✅ | Context7 `/hostinger/api-cli` |
-| img2threejs blocos individuais | ✅ | Video Gustavo Campelo (gucampelo) |
-| GSAP ScrollTrigger pin/scrub | ✅ | Context7 `/greensock/gsap-skills` |
+| Three.js r110+ scene composition | PASS: | Context7 `/mrdoob/three.js` |
+| GSAP ScrollTrigger animations | PASS: | Context7 `/greensock/gsap-skills` |
+| Vite build + deploy | PASS: | Context7 `/vitejs/vite` |
+| Hostinger VPS deploy | PASS: | Context7 `/hostinger/api-cli` |
+| img2threejs blocos individuais | PASS: | Video Gustavo Campelo (gucampelo) |
+| GSAP ScrollTrigger pin/scrub | PASS: | Context7 `/greensock/gsap-skills` |
 
 ---
 
@@ -53,7 +53,7 @@ Pipeline modular estilo "elemento por elemento" para criar cenas 3D complexas bl
 
 ```
 ┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐
-│ 1. REFS     │───▶│ 2. IMG2     │───▶│ 3. COMPOSE  │───▶│ 4. ANIMATE  │───▶│ 5. RESPONSIVE│───▶│ 6. DEPLOY   │
+│ 1. REFS     │───│ 2. IMG2     │───│ 3. COMPOSE  │───│ 4. ANIMATE  │───│ 5. RESPONSIVE│───│ 6. DEPLOY   │
 │ Visual      │    │ THREEJS     │    │ SCENE       │    │ GSAP        │    │ PATTERNS    │    │ VITE+HOST   │
 └─────────────┘    └─────────────┘    └─────────────┘    └─────────────┘    └─────────────┘    └─────────────┘
 ```

@@ -1,6 +1,6 @@
 # Image-to-Video (i2v) Workflow — 先生圖再動畫化
 
-> 🔴 **2026-06-08 更新：GPT-Image2 已從 OiiOii 移除**，圖內精準文字/寫實 hero 圖改用 **Oii Image 2 [Best]**（本檔已全數替換）。非 OiiOii 平台的 i2v 首幀圖，用 Ideogram 3 / Nano Banana Pro / Seedream 5.0。
+> **2026-06-08 更新：GPT-Image2 已從 OiiOii 移除**，圖內精準文字/寫實 hero 圖改用 **Oii Image 2 [Best]**（本檔已全數替換）。非 OiiOii 平台的 i2v 首幀圖，用 Ideogram 3 / Nano Banana Pro / Seedream 5.0。
 
 
 **核心 paradigm shift（2026-05-19 確認）：** 任何「影片廣告」task，i2v 通常 > t2v。理由：
@@ -14,7 +14,7 @@
 
 ---
 
-## 🧠 i2v 的真正核心原則
+## i2v 的真正核心原則
 
 **「i2v = motion prompting，不是 scene rebuilding」**
 
@@ -30,13 +30,13 @@
 - what must stay stable（什麼不能變）
 - what must not happen（避免什麼）
 
-❌ **不要重複圖已有的視覺元素**（顏色、構圖、燈光、風格、背景）— 浪費 token + 反而引發模型「干擾既有圖」的副作用。
+FAIL: **不要重複圖已有的視覺元素**（顏色、構圖、燈光、風格、背景）— 浪費 token + 反而引發模型「干擾既有圖」的副作用。
 
 ---
 
-## 📐 i2v Prompt 公式（2026-05-19 用戶明示版）
+## i2v Prompt 公式（2026-05-19 用戶明示版）
 
-### 🔴 黃金公式：固定 prefix + 運鏡（簡短）
+### 黃金公式：固定 prefix + 運鏡（簡短）
 
 **用戶 2026-05-19 明示：** 「用圖片生影片的話，描述不用那麼詳細，前面都加上『根據圖片中的物體、畫面、風格來生成影片』，後續再加上運鏡甚麼的。」
 
@@ -75,9 +75,9 @@ Preserve: sneaker 鞋型、黑色 mesh upper + 橘紅 accent + 半透明發光 s
 漂浮位置、反射地板、暗藍漸層背景。鞋款保持剛性不變形。 [00:00-00:05] 鏡頭1：...
 ```
 
-❌ 重複描述圖中已有的視覺（鞋型 / 配色 / 漂浮 / 反射地板 / 暗藍漸層）
-❌ Preserve 子句被模型當「指示」可能反而干擾
-❌ 太長 → 模型把 token attention 浪費在「視覺重述」而非運鏡
+FAIL: 重複描述圖中已有的視覺（鞋型 / 配色 / 漂浮 / 反射地板 / 暗藍漸層）
+FAIL: Preserve 子句被模型當「指示」可能反而干擾
+FAIL: 太長 → 模型把 token attention 浪費在「視覺重述」而非運鏡
 
 ### 5-Part formula（v1.4.0 推測版，保留作 reference 但**不是首選**）
 
@@ -89,47 +89,47 @@ Preserve: sneaker 鞋型、黑色 mesh upper + 橘紅 accent + 半透明發光 s
 5. Avoid [common failure modes]
 ```
 
-⚠️ 這是 cliprise/awesome-image-to-video-prompts 的「英文 / 較長」風格 — 適合純英文場景。**中文場景優先用上面的「黃金公式」**（prefix + 運鏡）。
+WARNING: 這是 cliprise/awesome-image-to-video-prompts 的「英文 / 較長」風格 — 適合純英文場景。**中文場景優先用上面的「黃金公式」**（prefix + 運鏡）。
 
 **範例（短版，單鏡 5-7s）：**
 
 ```
-Preserve the product shape, label and lighting. Camera: slow push-in. 
-Motion: soft steam rises and background lights move slightly. 
-Final beat: product centered in a hero frame. 
+Preserve the product shape, label and lighting. Camera: slow push-in.
+Motion: soft steam rises and background lights move slightly.
+Final beat: product centered in a hero frame.
 Avoid text, logo distortion, shape changes and flicker.
 ```
 
 **範例（長版，多鏡 15s）：**
 
 ```
-Using the uploaded image as exact visual reference, create a 15-second 
+Using the uploaded image as exact visual reference, create a 15-second
 horizontal product ad.
-Preserve: exact product shape, color palette, label placement, lighting 
+Preserve: exact product shape, color palette, label placement, lighting
 direction, and floor reflection. Product stays rigid.
 
-[00:00-00:05] Camera: slow dolly-in from 3/4 hero angle. Motion: subtle 
+[00:00-00:05] Camera: slow dolly-in from 3/4 hero angle. Motion: subtle
 highlight sweep across surface, reflection ripples in floor.
 
-[00:05-00:10] Camera: 360-degree orbit clockwise revealing back and right 
-profile. Motion: volumetric light beam rises from beneath, dust particles 
+[00:05-00:10] Camera: 360-degree orbit clockwise revealing back and right
+profile. Motion: volumetric light beam rises from beneath, dust particles
 drift upward.
 
-[00:10-00:15] Camera: pull-back to wide hero frame. Motion: background 
-corner glow expands. Final beat: product rotates back to original 3/4 
+[00:10-00:15] Camera: pull-back to wide hero frame. Motion: background
+corner glow expands. Final beat: product rotates back to original 3/4
 position, frozen on iconic silhouette.
 
-Sound design: low-frequency synth pad, soft whoosh transitions, sub-bass 
+Sound design: low-frequency synth pad, soft whoosh transitions, sub-bass
 impact on final beat freeze.
 
-Constraints: no text, no logo distortion, no shape changes, no extra 
-products, no flicker, no warping, stable horizon, stable temporal 
+Constraints: no text, no logo distortion, no shape changes, no extra
+products, no flicker, no warping, stable horizon, stable temporal
 coherence. ONE camera motion per shot.
 ```
 
 ---
 
-## 🎨 5 種 source image 類型（決策樹）
+## 5 種 source image 類型（決策樹）
 
 ### 1. Hero Shot（單一主視覺）— 廣告最常用
 
@@ -144,13 +144,13 @@ coherence. ONE camera motion per shot.
 
 **Oii Image 2 [Best] prompt 範本：**
 ```
-Premium {BRAND}-style {PRODUCT} product photography hero shot, {ASPECT} composition. 
-Single {PRODUCT_DESCRIPTION} {POSITIONING (floating/levitating/standing)} {SURFACE}. 
-Studio lighting: {DIRECTION 1}, {DIRECTION 2}, {VOLUMETRIC_GLOW}. 
-Background: {GRADIENT/COLOR}. 
-Camera angle: {3/4 hero front / extreme close-up / overhead / etc.}, {high/low/eye-level} angle. 
-Hyper-detailed: {SURFACE TEXTURE 1}, {SURFACE TEXTURE 2}, {LOGO/LABEL}. 
-Style: editorial luxury, Apple-product reveal aesthetic, 8K, photorealistic, 
+Premium {BRAND}-style {PRODUCT} product photography hero shot, {ASPECT} composition.
+Single {PRODUCT_DESCRIPTION} {POSITIONING (floating/levitating/standing)} {SURFACE}.
+Studio lighting: {DIRECTION 1}, {DIRECTION 2}, {VOLUMETRIC_GLOW}.
+Background: {GRADIENT/COLOR}.
+Camera angle: {3/4 hero front / extreme close-up / overhead / etc.}, {high/low/eye-level} angle.
+Hyper-detailed: {SURFACE TEXTURE 1}, {SURFACE TEXTURE 2}, {LOGO/LABEL}.
+Style: editorial luxury, Apple-product reveal aesthetic, 8K, photorealistic,
 no text, no watermark, ultra-clean composition with negative space on {SIDE}.
 ```
 
@@ -168,11 +168,11 @@ no text, no watermark, ultra-clean composition with negative space on {SIDE}.
 
 **Oii Image 2 [Best] prompt 範本：**
 ```
-Create a high-end {ASPECT} storyboard pitch deck in {3×4} grid (12 frames), 
-editorial layout, {STYLE_REFERENCE (Wes Anderson / Bloom & Wild / etc.)} aesthetic, 
-{COLOR_PALETTE}. Structured flow: {ACT1} → {ACT2} → {ACT3} → {CLOSURE}. 
-Each frame split: top cinematic image + bottom storyboard notes. 
-{ART_DIRECTION_TERMS}, fleeting perfection mood. 
+Create a high-end {ASPECT} storyboard pitch deck in {3×4} grid (12 frames),
+editorial layout, {STYLE_REFERENCE (Wes Anderson / Bloom & Wild / etc.)} aesthetic,
+{COLOR_PALETTE}. Structured flow: {ACT1} → {ACT2} → {ACT3} → {CLOSURE}.
+Each frame split: top cinematic image + bottom storyboard notes.
+{ART_DIRECTION_TERMS}, fleeting perfection mood.
 A single {EMOTIONAL_CENTER} runs through all frames as anchor.
 ```
 
@@ -191,12 +191,12 @@ A single {EMOTIONAL_CENTER} runs through all frames as anchor.
 
 **Oii Image 2 [Best] prompt 範本：**
 ```
-An expert {DOMAIN} designer's presentation board for {SUBJECT}, 
-featuring {LEFT_PANEL} on the left, {CENTER_PANEL} in the center, 
-and {RIGHT_PANEL} on the right, with {LIGHTING_AMBIANCE}. 
-Visual style transitions from {COLOR1} to {COLOR2}, 
-clean grid layout, {STYLE_TIER (museum-grade / industrial / editorial)} 
-presentation, ultra-detailed cinematic realism, 
+An expert {DOMAIN} designer's presentation board for {SUBJECT},
+featuring {LEFT_PANEL} on the left, {CENTER_PANEL} in the center,
+and {RIGHT_PANEL} on the right, with {LIGHTING_AMBIANCE}.
+Visual style transitions from {COLOR1} to {COLOR2},
+clean grid layout, {STYLE_TIER (museum-grade / industrial / editorial)}
+presentation, ultra-detailed cinematic realism,
 title block reading "{TITLE}".
 ```
 
@@ -213,12 +213,12 @@ title block reading "{TITLE}".
 
 **Oii Image 2 [Best] prompt 範本：**
 ```
-Character design sheet for {CHARACTER_NAME}: 
-{CHARACTER_DESCRIPTION (age, gender, ethnicity, build, hairstyle, outfit, accessories)}. 
-Layout: front view (center-left), 3/4 view (center-right), side profile (right), 
-extreme close-up of face (top), full back view (bottom). 
-Style: {ART_STYLE}, neutral gray studio background, soft even lighting, 
-consistent proportions across all views, model sheet aesthetic, 
+Character design sheet for {CHARACTER_NAME}:
+{CHARACTER_DESCRIPTION (age, gender, ethnicity, build, hairstyle, outfit, accessories)}.
+Layout: front view (center-left), 3/4 view (center-right), side profile (right),
+extreme close-up of face (top), full back view (bottom).
+Style: {ART_STYLE}, neutral gray studio background, soft even lighting,
+consistent proportions across all views, model sheet aesthetic,
 clean line work, vibrant color hold.
 ```
 
@@ -235,12 +235,12 @@ clean line work, vibrant color hold.
 
 **Oii Image 2 [Best] prompt 範本：**
 ```
-Mood board for "{CAMPAIGN_NAME}" — premium editorial collage. 
-3×4 grid containing: hero portrait (center, 2×2 cells), 
-texture macro shots (3 cells), color swatches (2 cells), 
-location photography (3 cells), product detail (2 cells). 
-Cohesive {COLOR_PALETTE} palette, {TYPOGRAPHY_NOTE if relevant}, 
-{ERA_REFERENCE (90s editorial / Y2K / mid-century / etc.)} aesthetic. 
+Mood board for "{CAMPAIGN_NAME}" — premium editorial collage.
+3×4 grid containing: hero portrait (center, 2×2 cells),
+texture macro shots (3 cells), color swatches (2 cells),
+location photography (3 cells), product detail (2 cells).
+Cohesive {COLOR_PALETTE} palette, {TYPOGRAPHY_NOTE if relevant},
+{ERA_REFERENCE (90s editorial / Y2K / mid-century / etc.)} aesthetic.
 Magazine-spread layout, paper texture, subtle drop shadows between tiles.
 ```
 
@@ -248,7 +248,7 @@ Magazine-spread layout, paper texture, subtle drop shadows between tiles.
 
 ---
 
-## 🎬 Per-Platform i2v 簽名（基於 v1.3.0 community evidence）
+## Per-Platform i2v 簽名（基於 v1.3.0 community evidence）
 
 ### Seedance 2.0 pro i2v
 
@@ -302,7 +302,7 @@ Magazine-spread layout, paper texture, subtle drop shadows between tiles.
 
 ---
 
-## ✅ Source Image Preparation Checklist
+## PASS: Source Image Preparation Checklist
 
 **Source 圖弱 → 影片必弱。** 上傳前自檢：
 
@@ -321,9 +321,9 @@ Magazine-spread layout, paper texture, subtle drop shadows between tiles.
 
 ---
 
-## 🎯 i2v 強項 vs 弱項
+## i2v 強項 vs 弱項
 
-### ✅ Strong use cases（i2v 必選）
+### PASS: Strong use cases（i2v 必選）
 
 - 產品廣告 / e-commerce
 - Social media 短片
@@ -340,7 +340,7 @@ Magazine-spread layout, paper texture, subtle drop shadows between tiles.
 - 簡單角色動畫
 - 一圖多片活動（1 hero → 8 social variants）
 
-### ⚠️ Risky use cases（建議用 t2v 或 Wan 2.6 multi-shot）
+### WARNING: Risky use cases（建議用 t2v 或 Wan 2.6 multi-shot）
 
 - 長動作序列（>15s 複雜動作）
 - 複雜人群
@@ -356,7 +356,7 @@ Magazine-spread layout, paper texture, subtle drop shadows between tiles.
 
 ---
 
-## 🚀 完整 i2v workflow（OiiOii 自由畫布實戰版）
+## 完整 i2v workflow（OiiOii 自由畫布實戰版）
 
 按 [oiioii.md §12.10](../automation/site-profiles/oiioii.md) 自由畫布 SOP，**i2v 是 10-batch 流程**（含右鍵加入對話那一步）：
 
@@ -371,12 +371,12 @@ Magazine-spread layout, paper texture, subtle drop shadows between tiles.
 === 階段 B：轉影片（5-batch）===
 6. click 模型 chip → 切「影片」tab → 選 Seedance 2.0 pro
 7. click 設定 → reset 比例 16:9 + duration 15s + 解析度 720p
-8. 🔴 **右鍵 canvas 上的 hero 圖 → 選「加入對話」** ← 關鍵！圖會 attach 到 prompt 區
+8. **右鍵 canvas 上的 hero 圖 → 選「加入對話」** ← 關鍵！圖會 attach 到 prompt 區
 9. click prompt input → type i2v prompt（5-part formula：Preserve / Camera / Motion / Final / Avoid，**不要寫「資產 N」**，因為圖已經 attach）→ click send
 10. background sleep 480s → 驗收 i2v 影片
 ```
 
-⚠️ **絕對不要漏掉 step 8**（右鍵加入對話）— 跳過會走 t2v 路徑，造型歪、運鏡爛、無 image-anchor 質感。
+WARNING: **絕對不要漏掉 step 8**（右鍵加入對話）— 跳過會走 t2v 路徑，造型歪、運鏡爛、無 image-anchor 質感。
 
 **成本：**
 - 階段 A：7 STAR（Oii Image 2 [Best]，~NT$1.7）
@@ -392,19 +392,19 @@ Magazine-spread layout, paper texture, subtle drop shadows between tiles.
 
 ---
 
-## ✅ OiiOii 自由畫布 i2v — 正解已驗證（2026-06-05）
+## PASS: OiiOii 自由畫布 i2v — 正解已驗證（2026-06-05）
 
 經歷 2026-05-19 兩次打臉（共燒 ~420 STAR），2026-06-05 用 Seedream 5.0 hero + 精華液廣告**完整驗證真正的 i2v 流程**。
 
-### 🎯 正解：右鍵 canvas 圖 →「生成影片」→ canvas-side i2v 框
+### 正解：右鍵 canvas 圖 →「生成影片」→ canvas-side i2v 框
 
 **關鍵：「生成影片」不是送 prompt 給左 panel agent，而是在 canvas 上開一個獨立 i2v 框，圖自動 attach 成參考，且影片模型（Seedance 2.0 pro）自動選好。**
 
 ```
-1. 生 hero 圖（Seedream 5.0 / Nano Pro；⚠️ Oii Image 2 [Best] 已下架→Gpt 4o），prompt 含「形狀完整無變形」鎖
+1. 生 hero 圖（Seedream 5.0 / Nano Pro；WARNING: Oii Image 2 [Best] 已下架→Gpt 4o），prompt 含「形狀完整無變形」鎖
 2. 右鍵 canvas 上的 hero 圖 → 選「生成影片」（context menu 第 2 項）
 3. canvas 右側彈出 i2v 框：圖已 attach（左上縮圖）+ Seedance 2.0 pro 自動選 + 16:9·10s·720p 設定就緒
-4. 在「canvas i2v 框」注入運鏡 prompt（i2v 黃金公式，運鏡 only）— ⚠️ 是 canvas 框（x>700）不是左 panel（x~120）
+4. 在「canvas i2v 框」注入運鏡 prompt（i2v 黃金公式，運鏡 only）— WARNING: 是 canvas 框（x>700）不是左 panel（x~120）
 5. 點 canvas 框的 send button（class `_send-section_`）
 6. 「影片生成中... 處理中 · 預估 ~287s」= 成功，圖真的當參考
 ```
@@ -415,23 +415,23 @@ Magazine-spread layout, paper texture, subtle drop shadows between tiles.
 
 | 操作 | 實際行為 | i2v? |
 |---|---|---|
-| prompt 內提「資產 N」 | 文字提及，圖沒注入 | ❌ t2v |
-| 右鍵 → **加入對話** | 圖只進左 panel agent chat，agent 看圖寫文字 prompt 給 Seedance | ❌ t2v（鞋子/產品變不同）|
-| 右鍵 → **生成影片** | canvas 開 i2v 框，圖 attach 成真參考 + 影片模型自動選 | ✅ **真 i2v** |
+| prompt 內提「資產 N」 | 文字提及，圖沒注入 | FAIL: t2v |
+| 右鍵 → **加入對話** | 圖只進左 panel agent chat，agent 看圖寫文字 prompt 給 Seedance | FAIL: t2v（鞋子/產品變不同）|
+| 右鍵 → **生成影片** | canvas 開 i2v 框，圖 attach 成真參考 + 影片模型自動選 | PASS: **真 i2v** |
 
 根因：之前一直注入**左 panel**（t2v 路徑）。真 i2v 要走 **canvas 框**。
 
 ### context menu 完整選項（2026-06-05 實測）
 
-`替換` / **`生成影片`**(✅ 真 i2v) / `生成圖片`(i2i) / `标记识别` / `存為角色` / `存為場景` / `存為風格` / `加入對話`(❌ 只進 agent chat) / `複製` / `下載` / `刪除`
+`替換` / **`生成影片`**(PASS: 真 i2v) / `生成圖片`(i2i) / `标记识别` / `存為角色` / `存為場景` / `存為風格` / `加入對話`(FAIL: 只進 agent chat) / `複製` / `下載` / `刪除`
 
-### 📌 正面教訓
+### 正面教訓
 
 這是 `feedback_verify_before_documenting.md` 的**正面案例**：§12.10.4 早就推測「右鍵→生成影片」最可能是正解，但沒寫成 SOP，標「待驗證」。直到 2026-06-05 實測通過才升級成「已驗證」。**先標待驗證、實測後才寫死 = 對的紀律。**
 
 ### 與 quality-control 連動
 
-i2v 鎖形狀是 [quality-control.md §1 主體完整性](quality-control.md) 的核心：產品 t2v 三次還變形 → 切此 i2v 流程。**但實測校準（2026-06-05）：Seedance i2v 鎖形狀 ≠ 完美凍結** —— 構圖/材質/打光忠實沿用，瓶身比例仍中度漂移。要更硬的形狀凍結改用 **Kling 3.0 Start Frame + Motion Brush**（產品本體不刷）。完整校準見 quality-control.md §1 的 ⚠️ 區塊。**i2v 仍是產品廣告最可靠路徑，只是別期待像素級凍結。**
+i2v 鎖形狀是 [quality-control.md §1 主體完整性](quality-control.md) 的核心：產品 t2v 三次還變形 → 切此 i2v 流程。**但實測校準（2026-06-05）：Seedance i2v 鎖形狀 ≠ 完美凍結** —— 構圖/材質/打光忠實沿用，瓶身比例仍中度漂移。要更硬的形狀凍結改用 **Kling 3.0 Start Frame + Motion Brush**（產品本體不刷）。完整校準見 quality-control.md §1 的 WARNING: 區塊。**i2v 仍是產品廣告最可靠路徑，只是別期待像素級凍結。**
 
 ### 2. canvas 上的 frame 可被 drag-move（會破壞 layout）
 
@@ -455,7 +455,7 @@ prompt input 左下的 `+` 按鈕只能上傳**本地圖檔**（.jpg .png .jpeg�
 
 ---
 
-## 📋 i2v vs t2v 決策樹
+## i2v vs t2v 決策樹
 
 ```
 任務是「廣告」？
@@ -481,7 +481,7 @@ prompt input 左下的 `+` 按鈕只能上傳**本地圖檔**（.jpg .png .jpeg�
 
 ---
 
-## 🔗 延伸資源
+## 延伸資源
 
 - [community-prompt-patterns.md](community-prompt-patterns.md) — per-platform i2v 簽名 token
 - [oiioii.md §12.10](../automation/site-profiles/oiioii.md) — OiiOii 自由畫布操作 SOP

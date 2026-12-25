@@ -43,10 +43,10 @@ Runtime verifiers (TestSprite, Playwright, Puppeteer) drive o **app deployed com
 
 | Claim | Status | Fonte |
 |---|---|---|
-| CLI: `npm install -g @testsprite/testsprite-cli` | ✅ | npm registry |
-| `testsprite setup` + `testsprite auth status` | ✅ | docs testsprite |
-| Drive live app como usuário real, screenshot de falha | ✅ | Vídeo + docs |
-| Open source Apache 2.0; Node 20.19+/22.13+/24+ | ✅ | GitHub + docs |
+| CLI: `npm install -g @testsprite/testsprite-cli` | PASS: | npm registry |
+| `testsprite setup` + `testsprite auth status` | PASS: | docs testsprite |
+| Drive live app como usuário real, screenshot de falha | PASS: | Vídeo + docs |
+| Open source Apache 2.0; Node 20.19+/22.13+/24+ | PASS: | GitHub + docs |
 
 ## Instalação e Setup (TestSprite)
 
@@ -64,7 +64,7 @@ Alternativa sem dependência extra: `PlaywrightVerifier` em `references/implemen
 ## Conceito Central
 
 ```
-TRADICIONAL (quebrado):  Generate → Test (mocks) → Pass (green) → Deploy 💥
+TRADICIONAL (quebrado):  Generate → Test (mocks) → Pass (green) → Deploy
 CLOSED-LOOP (correto):   Generate → Deploy (real) → Verify (real) → PASS (real)
                                                           ↓ FAIL
                                               screenshot + patch → rerun

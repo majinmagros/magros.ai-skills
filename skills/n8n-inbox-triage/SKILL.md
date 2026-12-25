@@ -254,7 +254,7 @@ e aprovando os rascunhos, contra a hora que você gastava lendo a inbox.
   deixam de ser suportadas.
 - **AI Agent v1 e 30+ nós legados são removidos** — incluindo Cron,
   Interval, Function e Item Lists. Um fluxo publicado que use um deles
-  **nem ativa no 3.0**: continua aparecendo como publicado, mas nunca
+**nem ativa no 3.0**: continua aparecendo como publicado, mas nunca
   executa.
 - O agente desta skill usa o **Tools Agent** (o AI Agent atual desde
   a versão 1.82) — está do lado seguro da linha do 3.0.

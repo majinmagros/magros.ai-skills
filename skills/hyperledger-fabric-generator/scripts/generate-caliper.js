@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * generate-caliper.js — Generate Hyperledger Caliper benchmark configuration.
- * 
+ *
  * Uso: node scripts/generate-caliper.js --chaincode assettransfer --tps 100
  */
 
@@ -78,7 +78,7 @@ let bc, contx;
 module.exports.init = async (blockchain, context, args) => {
     bc = blockchain;
     contx = context;
-    
+
     // Create initial assets
     for (let i = 0; i < args.initialAssets; i++) {
         await bc.invokeSmartContract(contx, '${config.chaincodeName}', 'v1', 'CreateAsset', [\`asset\${i}\`, 'blue', 5, 'Org1', 300]);
@@ -120,7 +120,7 @@ const OPERATIONS = [
 module.exports.init = async (blockchain, context, args) => {
     bc = blockchain;
     contx = context;
-    
+
     for (let i = 0; i < args.initialAssets; i++) {
         await bc.invokeSmartContract(contx, '${config.chaincodeName}', 'v1', 'CreateAsset', [\`asset\${i}\`, 'blue', 5, 'Org1', 300]);
     }
@@ -129,7 +129,7 @@ module.exports.init = async (blockchain, context, args) => {
 module.exports.run = async () => {
     const totalWeight = OPERATIONS.reduce((sum, op) => sum + op.weight, 0);
     let rand = Math.random() * totalWeight;
-    
+
     for (const op of OPERATIONS) {
         rand -= op.weight;
         if (rand <= 0) {
@@ -168,12 +168,12 @@ fabric:
   admin:
     id: admin
     password: adminpw
-  
+
   networkConfig: ./connection-profile/org1-network.json
-  
+
   channels:
     - ${config.channelName}
-  
+
   organizations:
     Org1:
       mspid: Org1MSP
@@ -191,27 +191,27 @@ fabric:
 
 function main() {
     const config = parseArgs();
-    
+
     console.log('Generating Caliper benchmark config...');
-    
+
     const outputDir = path.resolve('generated-fabric-network/caliper');
     if (!fs.existsSync(outputDir)) {
         fs.mkdirSync(outputDir, { recursive: true });
     }
-    
+
     if (!fs.existsSync(path.join(outputDir, 'workload'))) {
         fs.mkdirSync(path.join(outputDir, 'workload'), { recursive: true });
     }
-    
+
     const caliperConfig = generateCaliperConfig(config);
     fs.writeFileSync(path.join(outputDir, 'caliper-config.yaml'), caliperConfig, 'utf8');
-    
+
     const workload = config.workload === 'complex' ? generateWorkloadComplex(config) : generateWorkloadSimple(config);
     fs.writeFileSync(path.join(outputDir, 'workload', `${config.chaincodeName}.js`), workload, 'utf8');
-    
+
     const networkConfig = generateNetworkConfig(config);
     fs.writeFileSync(path.join(outputDir, 'network-config.yaml'), networkConfig, 'utf8');
-    
+
     // Copy connection profile
     const srcProfile = path.resolve('generated-fabric-network/explorer/connection-profile/org1-network.json');
     const destProfile = path.join(outputDir, 'connection-profile');
@@ -221,9 +221,9 @@ function main() {
     if (fs.existsSync(srcProfile)) {
         fs.copyFileSync(srcProfile, path.join(destProfile, 'org1-network.json'));
     }
-    
-    console.log('✅ Caliper config generated');
-    console.log('📁 Files:');
+
+    console.log('PASS: Caliper config generated');
+    console.log(' Files:');
     console.log('  - caliper-config.yaml');
     console.log('  - network-config.yaml');
     console.log('  - workload/${config.chaincodeName}.js');

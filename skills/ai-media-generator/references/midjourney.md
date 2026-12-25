@@ -117,7 +117,7 @@ prompt words --oref https://.../character.jpg --ow 400 --v 7
 
 **成本與限制：**
 - 用 `--oref` 約 **2x GPU 時間**。
-- **不相容：** ❌ V8（V7 only）❌ Fast Mode ❌ Draft Mode ❌ Conversational Mode ❌ `--q 4`。
+- **不相容：** FAIL: V8（V7 only）FAIL: Fast Mode FAIL: Draft Mode FAIL: Conversational Mode FAIL: `--q 4`。
 - 實務：要 oref 就鎖 V7、關 Draft/Fast/Conversational、品質用 `--q 1` 或 `--q 2`。
 
 > **v7 重要變更：** `--cref` 在 V7 **已失效**（被忽略或報錯）。V7 角色一律改 `--oref`。
@@ -220,7 +220,7 @@ A {cat, dog, rabbit} in a {forest, desert} --ar 1:1
 
 | 項目 | V6 | V7（default） | V8.1（latest） | niji 7 |
 |---|---|---|---|---|
-| 角色一致性 | `--cref`/`--cw` | **`--oref`/`--ow`** | ❌ 無 oref（待補） | `--cref`/`--cw` |
+| 角色一致性 | `--cref`/`--cw` | **`--oref`/`--ow`** | FAIL: 無 oref（待補） | `--cref`/`--cw` |
 | Personalization | 次要 | **預設強化** | 相容 V7 profile | 已支援 |
 | Moodboards | 有 | 有 | `--sv 7` 加強 | 已支援 |
 | 寫實度 | 中 | 高 | **最高** | （動漫向）|
@@ -366,7 +366,7 @@ photography, shot on Phase One, 50mm --ar 1:1 --s 50 --raw --v 8.1
 
 ---
 
-## 🆕 V7 / V8 進階功能地圖（2026）
+## V7 / V8 進階功能地圖（2026）
 
 ### 發布里程碑
 - **2025-04-03** V7 alpha
@@ -383,7 +383,7 @@ photography, shot on Phase One, 50mm --ar 1:1 --s 50 --raw --v 8.1
 - 向後相容 V7 的 personalization / moodboards / srefs。
 - 多 aspect ratio、`--chaos / --weird / --exp / --raw` 支援；**image prompts + image weights 在 V8.1 回歸**。
 - 初期 **Relax 模式尚未支援**（之後可能補 — **待驗證**）。
-- ⚠️ **V8 目前不支援 `--oref`**：角色一致性仍須回 V7。
+- WARNING: **V8 目前不支援 `--oref`**：角色一致性仍須回 V7。
 
 ### V7 仍不可取代之處
 - **Omni Reference（`--oref` / `--ow`）= V7 獨佔**，角色/物件跨圖一致性的最強工具。

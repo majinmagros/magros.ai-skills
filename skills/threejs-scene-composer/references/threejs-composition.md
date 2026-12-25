@@ -59,7 +59,7 @@ animate();
 // Block factory pattern
 export function createBlock(type, position, options = {}) {
   let geometry, material;
-  
+
   switch (type) {
     case 'box':
       geometry = new THREE.BoxGeometry(1, 1, 1);
@@ -87,7 +87,7 @@ export function createBlock(type, position, options = {}) {
     metalness: options.metalness ?? 0.1,
     ...options.materialProps
   };
-  
+
   material = new THREE.MeshStandardMaterial(materialOptions);
 
   const mesh = new THREE.Mesh(geometry, material);
@@ -95,30 +95,30 @@ export function createBlock(type, position, options = {}) {
   mesh.castShadow = true;
   mesh.receiveShadow = true;
   mesh.userData = { type, ...options };
-  
+
   return mesh;
 }
 
 // InstancedMesh for performance (many same blocks)
 export function createInstancedBlocks(type, count, positions, materialOptions) {
-  const geometry = type === 'box' 
+  const geometry = type === 'box'
     ? new THREE.BoxGeometry(1, 1, 1)
     : new THREE.SphereGeometry(0.5, 16, 16);
-  
+
   const material = new THREE.MeshStandardMaterial(materialOptions);
   const mesh = new THREE.InstancedMesh(geometry, material, count);
-  
+
   const dummy = new THREE.Object3D();
   positions.forEach((pos, i) => {
     dummy.position.set(...pos);
     dummy.updateMatrix();
     mesh.setMatrixAt(i, dummy.matrix);
   });
-  
+
   mesh.instanceMatrix.needsUpdate = true;
   mesh.castShadow = true;
   mesh.receiveShadow = true;
-  
+
   return mesh;
 }
 ```
@@ -185,7 +185,7 @@ function setupTouchControls(controls) {
 ```javascript
 export function createVoxelWorld(blocks, blockSize = 1) {
   // blocks = [{ type: 'grass', position: [x,y,z] }, ...]
-  
+
   const geometries = {
     grass: new THREE.BoxGeometry(blockSize, blockSize, blockSize),
     stone: new THREE.BoxGeometry(blockSize, blockSize, blockSize),
@@ -199,24 +199,24 @@ export function createVoxelWorld(blocks, blockSize = 1) {
   };
 
   const meshes = {};
-  
+
   Object.keys(geometries).forEach(type => {
     const positions = blocks.filter(b => b.type === type).map(b => b.position);
     if (positions.length === 0) return;
-    
+
     const mesh = new THREE.InstancedMesh(
       geometries[type],
       materials[type],
       positions.length
     );
-    
+
     const dummy = new THREE.Object3D();
     positions.forEach((pos, i) => {
       dummy.position.set(...pos).multiplyScalar(blockSize);
       dummy.updateMatrix();
       mesh.setMatrixAt(i, dummy.matrix);
     });
-    
+
     mesh.instanceMatrix.needsUpdate = true;
     mesh.castShadow = true;
     mesh.receiveShadow = true;

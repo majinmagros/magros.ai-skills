@@ -6,11 +6,11 @@
 
 ---
 
-## 🆕🆕 2026-06 重大：Google 影片變「雙旗艦」— Veo 3.1 + Gemini Omni
+## 2026-06 重大：Google 影片變「雙旗艦」— Veo 3.1 + Gemini Omni
 
 **Google I/O 2026（2026-05-19）發表 Gemini Omni** —— any-to-any 多模態影片模型，官方定位「**影片版 Nano Banana**」。**不是取代 Veo，是並存分工**：
 
-| | **Veo 3.1** | **Gemini Omni** 🆕 |
+| | **Veo 3.1** | **Gemini Omni**  |
 |---|---|---|
 | 定位 | 4K 畫質線、長片主力 | 對話編輯線、多模態輸入 |
 | 強項 | 最高畫質、48kHz 同步對白、Scene Extension 長片、Ingredients(4 圖鎖形) | 吃任意組合輸入（圖/音/影/文）、**對話式逐輪編輯**、物理感知、世界知識 |
@@ -23,7 +23,7 @@
 - 給所有 Google AI Plus/Pro/Ultra 訂閱者
 - 官方 prompt guide：六維框架（鏡頭框取/風格/光線/地點/動作/文字渲染）；**心法克制 —— 一回合只改一件事**；別逐像素描述（它會推理世界）；運鏡語彙都吃（`push in`/`dolly zoom`/`locked off`/`oner`）；丟角色圖當 reference 逐輪鎖造型
 
-**⚠️ 同名地雷：Gemini Omni（Google）≠ Kling 3.0 Omni（快手）。** 兩個不同公司同名模型，別搞混。
+**WARNING: 同名地雷：Gemini Omni（Google）≠ Kling 3.0 Omni（快手）。** 兩個不同公司同名模型，別搞混。
 
 **對 Hao 的意義：** Flow PRO 同時有 Veo 3.1 + Omni Flash。Omni 的「reference 鎖造型 + 對話改場景」**原生**解掉 OiiOii「加入對話≠i2v」的坑 —— 要乾淨的 i2v 鎖形狀工作流，Flow Omni 比 OiiOii Slate 注入乾淨。
 
@@ -145,7 +145,7 @@ pastel palette.
 
 ---
 
-## 🆕 2026-04 Flow 進階功能完整地圖
+## 2026-04 Flow 進階功能完整地圖
 
 ### 1. Extend (續拍延長)
 - 根據前段**最後 1 秒** 續拍，可串成 1 分鐘+ 影片

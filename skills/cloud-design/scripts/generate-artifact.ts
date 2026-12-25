@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * generate-artifact.ts — Plugin + Skill + DESIGN.md → Artifact files.
- * 
+ *
  * Uso: npx ts-node scripts/generate-artifact.ts <projectName>
  */
 
@@ -40,7 +40,7 @@ async function main() {
   const designMd = generateDesignMd(brief, direction.designTokens);
   const designMdPath = join(projectDir, 'DESIGN.md');
   writeFileSync(designMdPath, designMd, 'utf8');
-  console.log(`📄 DESIGN.md: ${designMdPath}`);
+  console.log(` DESIGN.md: ${designMdPath}`);
 
   // Gerar artifact baseado no tipo
   const artifactDir = join(projectDir, 'artifact');
@@ -69,7 +69,7 @@ async function main() {
       await generateGeneric(artifactDir, brief, direction.designTokens);
   }
 
-  console.log(`\n✅ Artifact gerado em: ${artifactDir}`);
+  console.log(`\nPASS: Artifact gerado em: ${artifactDir}`);
   console.log('\nPróximos passos:');
   console.log('  1. npx ts-node scripts/export-artifact.ts  # Export HTML/PPTX/PDF/MP4');
   console.log('  2. npx ts-node scripts/handoff-engineering.ts  # Handoff para Cursor/Codex');
@@ -280,7 +280,7 @@ body { font-family: Inter, system-ui, sans-serif; font-size: var(--font-body); c
   writeFileSync(join(dir, 'index.html'), html, 'utf8');
   writeFileSync(join(dir, 'design-tokens.css'), designTokensCss, 'utf8');
   writeFileSync(join(dir, 'styles.css'), stylesCss, 'utf8');
-  console.log('  📄 index.html, design-tokens.css, styles.css');
+  console.log('   index.html, design-tokens.css, styles.css');
 }
 
 async function generateDashboard(dir: string, brief: any, tokens: any) {
@@ -298,10 +298,10 @@ async function generateDashboard(dir: string, brief: any, tokens: any) {
     <aside class="sidebar">
       <div class="sidebar-brand">${brief.product}</div>
       <nav class="sidebar-nav">
-        <a href="#" class="active">📊 Overview</a>
-        <a href="#">📈 Analytics</a>
-        <a href="#">👥 Users</a>
-        <a href="#">⚙️ Settings</a>
+        <a href="#" class="active"> Overview</a>
+        <a href="#"> Analytics</a>
+        <a href="#"> Users</a>
+        <a href="#"> Settings</a>
       </nav>
     </aside>
     <main class="main-content">
@@ -377,7 +377,7 @@ body { font-family: Inter, system-ui, sans-serif; background: #F1F5F9; }
   writeFileSync(join(dir, 'index.html'), html, 'utf8');
   writeFileSync(join(dir, 'design-tokens.css'), designTokensCss, 'utf8');
   writeFileSync(join(dir, 'styles.css'), stylesCss, 'utf8');
-  console.log('  📄 index.html, design-tokens.css, styles.css');
+  console.log('   index.html, design-tokens.css, styles.css');
 }
 
 async function generatePitchDeck(dir: string, brief: any, tokens: any) {
@@ -400,9 +400,9 @@ ${brief.product} — ${brief.goal}
 
 ## Slide 3: Solution
 **${brief.product}** resolve isso através de:
-- ✅ Feature 1
-- ✅ Feature 2
-- ✅ Feature 3
+- PASS: Feature 1
+- PASS: Feature 2
+- PASS: Feature 3
 
 ---
 
@@ -413,7 +413,7 @@ ${brief.product} — ${brief.goal}
 
 ## Slide 5: Market
 - **TAM:** \$X B
-- **SAM:** \$Y B  
+- **SAM:** \$Y B
 - **SOM:** \$Z M
 
 ---
@@ -452,7 +452,7 @@ ${brief.product} — ${brief.goal}
 `;
 
   writeFileSync(join(dir, 'pitch-deck.md'), md, 'utf8');
-  console.log('  📄 pitch-deck.md');
+  console.log('   pitch-deck.md');
 }
 
 async function generateSocialPost(dir: string, brief: any, tokens: any) {
@@ -465,24 +465,24 @@ async function generateSocialPost(dir: string, brief: any, tokens: any) {
 ${brief.product} acaba de lançar — ${brief.goal}.
 
 ${brief.audience}, vocês pediram e a gente entregou:
-✅ Feature 1
-✅ Feature 2
-✅ Feature 3
+PASS: Feature 1
+PASS: Feature 2
+PASS: Feature 3
 
-🔗 Link no primeiro comentário
+ Link no primeiro comentário
 
 #${brief.product.toLowerCase().replace(/\s+/g, '')} #IA #Inovação
 
 ---
 
 ## Twitter/X
-${brief.tagline} 🚀
+${brief.tagline}
 
 ${brief.product} agora disponível para ${brief.audience}.
 
 ${brief.goal} — finalmente resolvido.
 
-👉 [Link]
+ [Link]
 
 #${brief.product.toLowerCase().replace(/\s+/g, '')}
 
@@ -500,7 +500,7 @@ ${brief.goal} — finalmente resolvido.
 `;
 
   writeFileSync(join(dir, 'social-posts.md'), md, 'utf8');
-  console.log('  📄 social-posts.md');
+  console.log('   social-posts.md');
 }
 
 async function generatePmSpec(dir: string, brief: any, tokens: any) {
@@ -550,7 +550,7 @@ ${brief.constraints.map(c => `- ${c}`).join('\n')}
 `;
 
   writeFileSync(join(dir, 'pm-spec.md'), md, 'utf8');
-  console.log('  📄 pm-spec.md');
+  console.log('   pm-spec.md');
 }
 
 async function generateOkrScorecard(dir: string, brief: any, tokens: any) {
@@ -562,15 +562,15 @@ ${brief.goal}
 ## Key Results
 | KR | Metric | Target | Current | Status |
 |---|---|---|---|---|
-| KR1 | [Metric] | [Target] | [Current] | 🟢/🟡/🔴 |
-| KR2 | [Metric] | [Target] | [Current] | 🟢/🟡/🔴 |
-| KR3 | [Metric] | [Target] | [Current] | 🟢/🟡/🔴 |
+| KR1 | [Metric] | [Target] | [Current] | // |
+| KR2 | [Metric] | [Target] | [Current] | // |
+| KR3 | [Metric] | [Target] | [Current] | // |
 
 ## Initiatives
 | Initiative | Owner | Due | KR Link | Status |
 |---|---|---|---|---|
-| Initiative 1 | [Owner] | [Date] | KR1 | 🟢 Planning |
-| Initiative 2 | [Owner] | [Date] | KR2 | 🟡 In Progress |
+| Initiative 1 | [Owner] | [Date] | KR1 |  Planning |
+| Initiative 2 | [Owner] | [Date] | KR2 |  In Progress |
 
 ## Weekly Check-in Template
 **Week of [Date]:**
@@ -585,7 +585,7 @@ ${brief.goal}
 `;
 
   writeFileSync(join(dir, 'okr-scorecard.md'), md, 'utf8');
-  console.log('  📄 okr-scorecard.md');
+  console.log('   okr-scorecard.md');
 }
 
 async function generateGeneric(dir: string, brief: any, tokens: any) {
@@ -607,7 +607,7 @@ ${JSON.stringify(brief.brandAssets, null, 2)}
 `;
 
   writeFileSync(join(dir, `${brief.type}.md`), md, 'utf8');
-  console.log(`  📄 ${brief.type}.md`);
+  console.log(`   ${brief.type}.md`);
 }
 
 main().catch(err => {

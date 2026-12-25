@@ -38,8 +38,8 @@ metadata:
 
 | Claim | Fonte | Status |
 |---|---|---|
-| Sonet diário / Opus-Fable complexo / swap economiza | Luciana Papini video | ✅ |
-| Cost tracking per task | Anthropic Docs | ✅ |
+| Sonet diário / Opus-Fable complexo / swap economiza | Luciana Papini video | PASS: |
+| Cost tracking per task | Anthropic Docs | PASS: |
 
 ## Enriquecimento 2026-09-06 — Opus 5 + rate limits (AI Code King `6m1vJqdsanQ`, docs oficiais)
 

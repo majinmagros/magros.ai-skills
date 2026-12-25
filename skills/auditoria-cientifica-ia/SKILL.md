@@ -20,7 +20,7 @@ metadata:
 ## 2. Arquitetura do Pipeline (3 etapas)
 
 ```
-Entrada (PDF/DOI/ArXiv/CSV) 
+Entrada (PDF/DOI/ArXiv/CSV)
     ↓
 1. EXTRATOR — Extrai claims, métodos, dados, referências
     ↓

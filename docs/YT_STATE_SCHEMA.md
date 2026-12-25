@@ -48,7 +48,7 @@
 ## Fluxo de Transição
 ```
 pending → downloading → transcribed → deduped → analyzed
-                ↘ skipped
+                 skipped
 ```
 
 ## Migração (One-time)

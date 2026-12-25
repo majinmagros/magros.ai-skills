@@ -30,12 +30,12 @@ outras empresas? A resposta do episódio vira o critério abaixo.
 
 | Critério | N8N | Claude Code / agente |
 |---|---|---|
-| Você precisa controlar todas as camadas | ✅ Orquestração visual, triggers, I/O — tudo visível e auditável | ❌ O agente decide o caminho; você vê o resultado |
-| A IA é uma caixa-preta com guardrails | ✅ Nó de IA isolado, com validação antes e depois | ⚠️ Possível, mas exige disciplina de escopo (veja `agent-guardrails`) |
-| O fluxo precisa ser entendido por não-programadores | ✅ Visual, autoexplicativo | ❌ Código e prompts |
-| O trabalho é aberto, exploratório, com muito código novo | ⚠️ Nós de código viram gambiarra | ✅ O agente escreve, testa e itera |
-| Escalar para outras empresas (multi-tenant) | ✅ Mesmo fluxo, credenciais por cliente | ⚠️ Cada deploy é um agente novo para configurar e auditar |
-| Governança e auditabilidade estritas | ✅ Cada nó deixa trilha | ⚠️ Trilha existe, mas é menos legível para auditor |
+| Você precisa controlar todas as camadas | PASS: Orquestração visual, triggers, I/O — tudo visível e auditável | FAIL: O agente decide o caminho; você vê o resultado |
+| A IA é uma caixa-preta com guardrails | PASS: Nó de IA isolado, com validação antes e depois | WARNING: Possível, mas exige disciplina de escopo (veja `agent-guardrails`) |
+| O fluxo precisa ser entendido por não-programadores | PASS: Visual, autoexplicativo | FAIL: Código e prompts |
+| O trabalho é aberto, exploratório, com muito código novo | WARNING: Nós de código viram gambiarra | PASS: O agente escreve, testa e itera |
+| Escalar para outras empresas (multi-tenant) | PASS: Mesmo fluxo, credenciais por cliente | WARNING: Cada deploy é um agente novo para configurar e auditar |
+| Governança e auditabilidade estritas | PASS: Cada nó deixa trilha | WARNING: Trilha existe, mas é menos legível para auditor |
 
 **Regra de decisão:**
 

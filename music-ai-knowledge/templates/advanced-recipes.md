@@ -6,7 +6,7 @@
 
 ---
 
-## ⚡ Chain Workflow 鐵則 (跑任何 recipe 前先讀)
+## Chain Workflow 鐵則 (跑任何 recipe 前先讀)
 
 **所有 recipe 都是 chain，2026-04-20 慘痛教訓：5 task chain 不照辦會浪費 70% token + 3 倍時間。**
 
@@ -24,7 +24,7 @@
 
 ---
 
-## 🎬 影片類 Recipe
+## 影片類 Recipe
 
 ### R1: 30 秒對白短劇 (超越單平台 8-15s 限制)
 
@@ -89,7 +89,7 @@
 
 ---
 
-## 🎨 靜態圖類 Recipe
+## 靜態圖類 Recipe
 
 ### R5: 品牌識別包 (Brand Kit)
 
@@ -129,13 +129,13 @@
 
 ---
 
-## 🎵 音樂類 Recipe
+## 音樂類 Recipe
 
 ### R8: 完整專輯 5 首歌 (一致聲線)
 
 **使用者需求：** 「做一張 EP，5 首歌風格類似」
 
-**⚠️ 強制走 Persona，不要 5 次完整 chain：**
+**WARNING: 強制走 Persona，不要 5 次完整 chain：**
 - 5 次完整 chain (每次重打 style + lyrics) = 50+ tool calls + 15 分鐘 (2026-04-20 親身驗證浪費)
 - Persona chain (style 一次定，4 次只重打 lyrics) = 30 tool calls + 6 分鐘
 
@@ -174,13 +174,13 @@
 
 ---
 
-## 🌀 跨類 Recipe (多媒體)
+## 跨類 Recipe (多媒體)
 
 ### R11: Music Video 一條龍 (音樂 + 影片 + 剪接)
 
 **使用者需求：** 「我有個 MV 概念，從頭到尾做完」
 
-**⚠️ 影片段強制用 Kling Multi-Shot 一次出 6-8 鏡，不要 N 次 chain：**
+**WARNING: 影片段強制用 Kling Multi-Shot 一次出 6-8 鏡，不要 N 次 chain：**
 - 6 鏡 chain = 50+ tool calls + 20 分鐘 + 浪費 token
 - Multi-Shot Mode = 1 次提交 + 等待 + 1 次下載 = ≤ 15 calls + 8 分鐘
 

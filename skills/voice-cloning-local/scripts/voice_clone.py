@@ -14,7 +14,7 @@ def clone_voice(
 ):
     """
     Clona voz a partir de áudio de referência (3-30s recomendado).
-    
+
     Args:
         text: Texto para sintetizar na voz clonada
         ref_audio: Caminho do arquivo de áudio de referência (WAV/MP3)
@@ -24,23 +24,23 @@ def clone_voice(
         device: "cuda:0" ou "cpu"
         output_path: Onde salvar o áudio gerado
     """
-    
+
     model_id = f"Qwen/Qwen3-TTS-12Hz-{model_size}-Base"
-    
+
     model = Qwen3TTSModel.from_pretrained(
         model_id,
         device_map=device,
         dtype=torch.bfloat16,
         attn_implementation="sdpa",
     )
-    
+
     wavs, sr = model.generate_voice_clone(
         text=text,
         language=language,
         ref_audio=ref_audio,
         ref_text=ref_text,
     )
-    
+
     # wavs can be list[tensor|ndarray] or tensor/ndarray depending on version
     import numpy as np
     if isinstance(wavs, list):
@@ -54,7 +54,7 @@ def clone_voice(
         wavs = torch.from_numpy(wavs)
     if wavs.dim() == 1:
         wavs = wavs.unsqueeze(0)
-    
+
     torchaudio.save(output_path, wavs.cpu(), sr)
     return output_path
 
@@ -64,12 +64,12 @@ if __name__ == "__main__":
     if len(sys.argv) < 4:
         print("Uso: python voice_clone.py '<texto>' <ref_audio.wav> '<ref_text>' [language] [model_size]")
         sys.exit(1)
-    
+
     text = sys.argv[1]
     ref_audio = sys.argv[2]
     ref_text = sys.argv[3]
     language = sys.argv[4] if len(sys.argv) > 4 else "English"
     model_size = sys.argv[5] if len(sys.argv) > 5 else "1.7B"
-    
+
     out = clone_voice(text, ref_audio, ref_text, language, model_size)
     print(f"Gerado: {out}")

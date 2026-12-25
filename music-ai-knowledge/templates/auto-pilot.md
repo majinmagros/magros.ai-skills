@@ -233,19 +233,19 @@ best quality / professional / ultra realistic
 
 ```
 我要幫你做：
-📽 [媒體 + 長度 + 畫面比]
-🎬 平台：[選定平台 + 預估成本]
-📝 Logline: [故事一句]
-🎭 角色: [主角視覺錨]
-🎨 風格: [導演 + 底片 + 色調]
+ [媒體 + 長度 + 畫面比]
+ 平台：[選定平台 + 預估成本]
+ Logline: [故事一句]
+ 角色: [主角視覺錨]
+ 風格: [導演 + 底片 + 色調]
 
-📋 分鏡 (X shots):
+ 分鏡 (X shots):
 Shot 1 — [情節] | prompt preview: [前 1 行]
 Shot 2 — [情節] | prompt preview: [前 1 行]
 ...
 
-💰 預估成本: [點數 / $X]
-⏱ 預估時間: [生成 + 後製]
+ 預估成本: [點數 / $X]
+ 預估時間: [生成 + 後製]
 
 要繼續？(若 30 秒無回覆或「go/確認/OK」→ 開始執行；
  若回「改」或具體修改 → 調整)
@@ -275,10 +275,10 @@ Shot 2 — [情節] | prompt preview: [前 1 行]
 
 ### 必停的 Checkpoint (超傻瓜模式也要停)
 
-- ⛔ **花錢 / 升級提示** — Paywall modal 出現一定停
-- ⛔ **送出前最後一次** — 如 Flow 的 → 送出箭頭、OiiOii 的「確認並繼續」
-- ⛔ **下載 / 分享 / 發布** — 所有會讓結果離開工作區的動作
-- ⛔ **生成有敏感內容** — 涉及真人照片 + 裸露 / 暴力 / 政治人物
+- **花錢 / 升級提示** — Paywall modal 出現一定停
+- **送出前最後一次** — 如 Flow 的 → 送出箭頭、OiiOii 的「確認並繼續」
+- **下載 / 分享 / 發布** — 所有會讓結果離開工作區的動作
+- **生成有敏感內容** — 涉及真人照片 + 裸露 / 暴力 / 政治人物
 
 其他一律自動。
 
@@ -377,14 +377,14 @@ oversaturated, photorealistic, 3D render, modern clothing, urban city
 [6/7 Preview]
 ─────────────────────────────────────────────
 我要幫你做：
-📽 10 秒動漫短片，16:9
-🎬 Kling 2.6 Pro (免費額度內)
-📝 紅斗篷少女推開魔法森林石門，首次踏入異世界
-🎭 少女：長黑髮 + 紅色斗篷 + 淺色皮裝
-🎨 新海誠 + Ghibli blend，Hoytema warm-cool，Vision3 500T，黃金光
-📋 1 個 shot，slow dolly-in 跟隨，10s 節奏：站 → 推門 → 驚奇
-💰 約 0 點 (免費) 或小額
-⏱ 生成 2-5 分鐘
+ 10 秒動漫短片，16:9
+ Kling 2.6 Pro (免費額度內)
+ 紅斗篷少女推開魔法森林石門，首次踏入異世界
+ 少女：長黑髮 + 紅色斗篷 + 淺色皮裝
+ 新海誠 + Ghibli blend，Hoytema warm-cool，Vision3 500T，黃金光
+ 1 個 shot，slow dolly-in 跟隨，10s 節奏：站 → 推門 → 驚奇
+ 約 0 點 (免費) 或小額
+ 生成 2-5 分鐘
 
 要繼續？回 "go" 開始，或告訴我改什麼。
 ─────────────────────────────────────────────
@@ -412,14 +412,14 @@ oversaturated, photorealistic, 3D render, modern clothing, urban city
 
 ### 反模式 (Auto-Pilot 禁止行為)
 
-- ❌ 寄多個版本讓使用者選 — 選 1 個最佳 commit
-- ❌ 問 Claude 知道的問題 (「你想要什麼畫面比例？」— 16:9 就好)
-- ❌ 寫 generic prompt (`cinematic, 8k`) — 禁
-- ❌ 在執行時停下問「確定嗎？」— Stage 6 確認過就不要再問
-- ❌ 幫使用者付款 — 永遠不代付
-- ❌ 輸出沒套 skill 語彙庫的 prompt
-- ❌ **重複要求確認** — 使用者已明確授權執行且沒有新增成本或不可逆後果時，不要在每個子步驟重問。遇到付費牆、登入憑證、不可逆刪除、能力／合規不確定，或使用者主動要求 preview 時才停。
-- ❌ **chain workflow 中間 screenshot/TodoWrite** — 多任務只首尾 screenshot 各 1 張，TodoWrite 跑完一次性更新。詳見 [token-efficient-mode.md §策略 8](token-efficient-mode.md)
+- FAIL: 寄多個版本讓使用者選 — 選 1 個最佳 commit
+- FAIL: 問 Claude 知道的問題 (「你想要什麼畫面比例？」— 16:9 就好)
+- FAIL: 寫 generic prompt (`cinematic, 8k`) — 禁
+- FAIL: 在執行時停下問「確定嗎？」— Stage 6 確認過就不要再問
+- FAIL: 幫使用者付款 — 永遠不代付
+- FAIL: 輸出沒套 skill 語彙庫的 prompt
+- FAIL: **重複要求確認** — 使用者已明確授權執行且沒有新增成本或不可逆後果時，不要在每個子步驟重問。遇到付費牆、登入憑證、不可逆刪除、能力／合規不確定，或使用者主動要求 preview 時才停。
+- FAIL: **chain workflow 中間 screenshot/TodoWrite** — 多任務只首尾 screenshot 各 1 張，TodoWrite 跑完一次性更新。詳見 [token-efficient-mode.md §策略 8](token-efficient-mode.md)
 
 ### Chain Workflow 模式 (做 N 首歌、N 張圖)
 

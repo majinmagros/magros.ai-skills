@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * handoff-engineering.ts — Export artifact para Cursor/Codex/Claude Code.
- * 
+ *
  * Uso: npx ts-node scripts/handoff-engineering.ts <projectName> [editor]
  * Editors: cursor, codex, claude-code, all
  */
@@ -23,7 +23,7 @@ async function main() {
   const projectDir = join(homedir(), 'cloud-designs', projectName);
 
   if (!existsSync(join(projectDir, 'artifact'))) {
-    console.error(`❌ Artifact não encontrado. Rode generate-artifact primeiro.`);
+    console.error(`FAIL: Artifact não encontrado. Rode generate-artifact primeiro.`);
     process.exit(1);
   }
 
@@ -61,7 +61,7 @@ async function main() {
     await createClaudeCodeTemplate(editorHandoffDir);
   }
 
-  console.log(`\n✅ Handoff pronto em: ${editorHandoffDir}`);
+  console.log(`\nPASS: Handoff pronto em: ${editorHandoffDir}`);
   console.log('\nPara continuar desenvolvimento:');
   if (editor === 'cursor' || editor === 'all') {
     console.log(`  Cursor: cursor ${editorHandoffDir}`);
@@ -224,7 +224,7 @@ Você é um desenvolvedor frontend especializado em implementar UIs a partir de 
 \`\`\`;
 
   writeFileSync(join(agentDir, 'agents', 'frontend-dev.md'), agent, 'utf8');
-  console.log(`  ✅ Cursor template: .cursor/agents/frontend-dev.md`);
+  console.log(`  PASS: Cursor template: .cursor/agents/frontend-dev.md`);
 }
 
 async function createCodexTemplate(dir: string) {
@@ -237,19 +237,19 @@ name: frontend-dev
 description: Frontend developer implementing UI from DESIGN.md using design tokens.
 instructions: |
   You are a frontend developer implementing UI from DESIGN.md.
-  
+
   Stack:
   - HTML semantic + CSS variables (design-tokens.css)
   - Modular components in components/
   - Vanilla JS or light framework
-  
+
   Rules:
   - USE design-tokens.css variables — NO hardcoded values
   - Components in components/ — reusable
   - Mobile-first, progressive enhancement
   - Semantic HTML + ARIA
   - Performance: fonts subset, WebP, lazy load
-  
+
   Workflow:
   1. Read DESIGN.md — understand tokens, components, patterns
   2. Implement pages in index.html + styles.css
@@ -266,7 +266,7 @@ Implements UI from DESIGN.md using design tokens.
 `;
 
   writeFileSync(join(agentDir, 'agents', 'frontend-dev.md'), agent, 'utf8');
-  console.log(`  ✅ Codex template: .codex/agents/frontend-dev.md`);
+  console.log(`  PASS: Codex template: .codex/agents/frontend-dev.md`);
 }
 
 async function createClaudeCodeTemplate(dir: string) {
@@ -306,7 +306,7 @@ Você é um desenvolvedor frontend implementando UI a partir de DESIGN.md.
 `;
 
   writeFileSync(join(agentDir, 'agents', 'frontend-dev.md'), agent, 'utf8');
-  console.log(`  ✅ Claude Code template: .claude/agents/frontend-dev.md`);
+  console.log(`  PASS: Claude Code template: .claude/agents/frontend-dev.md`);
 }
 
 main().catch(err => {

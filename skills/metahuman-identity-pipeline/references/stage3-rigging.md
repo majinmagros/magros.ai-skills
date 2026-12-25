@@ -8,11 +8,11 @@ class MetaHumanAutoRigger:
     def __init__(self, identity_asset):
         self.identity = identity_asset
         self.rig_options = {}
-    
+
     def auto_rig(self, options: dict = {}) -> dict:
         """
         Executa auto-rigging do MetaHuman.
-        
+
         Args:
             options:
                 - body_type: "standard", "muscular", "slender", "heavy"
@@ -29,18 +29,18 @@ class MetaHumanAutoRigger:
         rig_options.include_facial_rig = options.get("include_facial_rig", True)
         rig_options.include_finger_rig = options.get("include_finger_rig", True)
         rig_options.include_toe_rig = options.get("include_toe_rig", False)
-        
-        print("🦴 Executando Auto-Rigging...")
+
+        print(" Executando Auto-Rigging...")
         result = self.identity.auto_rig(rig_options)
-        
+
         if not result.success:
             raise Exception(f"Auto-rig failed: {result.error_message}")
-        
+
         # Verifica rig
         self._validate_rig()
-        
+
         return {"success": True, "rig_asset": result.rig_asset}
-    
+
     def _validate_rig(self) -> dict:
         """Valida rig gerado."""
         checks = {
@@ -51,11 +51,11 @@ class MetaHumanAutoRigger:
             "finger_rig": self._check_finger_rig(),
             "eye_rig": self._check_eye_rig()
         }
-        
+
         failed = [k for k, v in checks.items() if not v["passed"]]
         if failed:
             raise Exception(f"Rig validation failed: {failed}")
-        
+
         return checks
 ```
 
@@ -66,10 +66,10 @@ class MetaHumanAutoRigger:
 class EyeTextureHandler:
     """
     Textura dos olhos é CRÍTICA para MetaHuman Identity Solve.
-    Baseado no vídeo Joy Dev Studio - textura dos olhos ajuda 
+    Baseado no vídeo Joy Dev Studio - textura dos olhos ajuda
     o Identity Solve a alinhar corretamente os marcadores oculares.
     """
-    
+
     EYE_TEXTURE_REQUIREMENTS = {
         "resolution": "1024x1024 minimum",
         "format": "PNG with alpha",
@@ -84,23 +84,23 @@ class EyeTextureHandler:
         "uv_layout": "separate_per_eye",
         "naming": "left_eye_*, right_eye_*"
     }
-    
+
     @classmethod
     def prepare_eye_textures(cls, left_eye_path: str, right_eye_path: str) -> dict:
         """Prepara texturas dos olhos para MetaHuman."""
         # Valida texturas
         left_valid = cls._validate_eye_texture(left_eye_path)
         right_valid = cls._validate_eye_texture(right_eye_path)
-        
+
         if not left_valid or not right_valid:
             raise ValueError("Eye textures invalid - check requirements")
-        
+
         return {
             "left_eye": left_eye_path,
             "right_eye": right_eye_path,
             "validated": True
         }
-    
+
     @staticmethod
     def _validate_eye_texture(path: str) -> bool:
         # Validação básica

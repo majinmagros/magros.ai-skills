@@ -173,13 +173,13 @@ open-design export --format mp4 --output ./walkthrough.mp4
 ### Limitations
 | Feature | Cloud Design | Open Design |
 |---|---|---|
-| HTML/CSS export | ❌ (apenas link) | ✅ |
-| PPTX export | ❌ | ✅ |
-| PDF export | ❌ | ✅ |
-| MP4 export | ❌ | ✅ |
-| Design tokens export | ❌ | ✅ (DESIGN.md) |
-| Local preview | ❌ (cloud only) | ✅ (localhost) |
-| Self-host | ❌ | ✅ |
+| HTML/CSS export | FAIL: (apenas link) | PASS: |
+| PPTX export | FAIL: | PASS: |
+| PDF export | FAIL: | PASS: |
+| MP4 export | FAIL: | PASS: |
+| Design tokens export | FAIL: | PASS: (DESIGN.md) |
+| Local preview | FAIL: (cloud only) | PASS: (localhost) |
+| Self-host | FAIL: | PASS: |
 
 ---
 

@@ -553,24 +553,24 @@ class PartyManager:
 # Example structure for Mineflayer:
 #
 # class MineflayerPartyManager(PartyManager):
-#     def __init__(self, bot, party_id: str, leader_id: str):
-#         super().__init__(party_id, leader_id)
-#         self.bot = bot
-#         # Listen for chat events, combat events, etc.
+# def __init__(self, bot, party_id: str, leader_id: str):
+# super().__init__(party_id, leader_id)
+# self.bot = bot
+# # Listen for chat events, combat events, etc.
 #
-#     def auto_assign_roles(self):
-#         # Assign based on armor, weapons, etc.
-#         pass
+# def auto_assign_roles(self):
+# # Assign based on armor, weapons, etc.
+# pass
 
 
 # Example structure for FiveM/RageMP:
 #
 # class GTAPartyManager(PartyManager):
-#     def __init__(self, player_ped, party_id: str, leader_id: str):
-#         super().__init__(party_id, leader_id)
-#         self.player_ped = player_ped
-#         # Listen for sync events from server
+# def __init__(self, player_ped, party_id: str, leader_id: str):
+# super().__init__(party_id, leader_id)
+# self.player_ped = player_ped
+# # Listen for sync events from server
 #
-#     def auto_assign_roles(self):
-#         # Assign based on loadout, vehicle, etc.
-#         pass
+# def auto_assign_roles(self):
+# # Assign based on loadout, vehicle, etc.
+# pass

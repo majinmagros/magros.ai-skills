@@ -23,7 +23,7 @@ Delta: AI Act Art. 49 — registro de alto risco em vigor
 Impacto: ALTO RISCO | Afeta: chatbot de triagem (humano-no-loop obrigatório)
 ```
 
-> ✅ **VERIFICADO (2026-08-26):** fontes oficiais confirmadas nesta sessão.
+> PASS: **VERIFICADO (2026-08-26):** fontes oficiais confirmadas nesta sessão.
 
 ## Pipeline
 

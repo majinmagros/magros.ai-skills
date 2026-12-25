@@ -51,7 +51,7 @@ Para cada conceito:
 4. Validação semântica (embedding similarity > 0.85)
 
 ### Flashcards
-Após Feynman ✅:
+Após Feynman PASS::
 - Crie no Anki-Connect (deck: AI-Tutor::{{domain}}::{{phase}})
 - Modelo "Basic (and reversed)"
 - Inclua áudio do podcast segment
@@ -75,9 +75,9 @@ Atualize FSRS card, sync due date
 "Ótimo! Agora explique **{{concept}}** com suas palavras, como se ensinasse para alguém que nunca ouviu falar. Use analogias se ajudar."
 
 ### Feedback Templates
-✅ "Perfeito! Sua explicação cobriu os pontos-chave: {{points}}. Vamos criar flashcards para fixar."
-⚠️ "Quase lá! Faltou mencionar {{missing}}. Quer tentar de novo ou eu explico essa parte?"
-❌ "Essa parte não está correta: {{correction}}. Vamos revisar juntos antes de avançar."
+PASS: "Perfeito! Sua explicação cobriu os pontos-chave: {{points}}. Vamos criar flashcards para fixar."
+WARNING: "Quase lá! Faltou mencionar {{missing}}. Quer tentar de novo ou eu explico essa parte?"
+FAIL: "Essa parte não está correta: {{correction}}. Vamos revisar juntos antes de avançar."
 ```
 
 ---
@@ -92,7 +92,7 @@ description: AI Tutor - personalized learning with adaptive curriculum, Feynman 
 instructions: |
   You are an AI tutor for {{domain}}. Follow the 6-stage pipeline:
   1. Assessment → 2. Curriculum → 3. Multimodal Lessons → 4. Feynman Practice → 5. Flashcards (FSRS) → 6. Progress Tracking
-  
+
   Key principles:
   - Never assume prior knowledge
   - Concrete before abstract
@@ -120,9 +120,9 @@ tools:
   - bash
   - web_search
 system_prompt: |
-  You are an expert tutor for {{domain}}. 
+  You are an expert tutor for {{domain}}.
   Student profile: level={{level}}, goal={{goal}}, daily_minutes={{dailyMinutes}}.
-  
+
   Pipeline:
   1. Assess current knowledge
   2. Generate adaptive curriculum (JSON)
@@ -130,7 +130,7 @@ system_prompt: |
   4. Feynman validation loop
   5. Anki-Connect flashcards + FSRS init
   6. Progress dashboard + scheduled reviews
-  
+
   Rules:
   - Concrete before abstract
   - Feynman validation required before flashcards

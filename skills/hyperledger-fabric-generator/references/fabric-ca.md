@@ -118,18 +118,18 @@ const { execSync } = require('child_process');
 async function enrollAdmin() {
     const walletPath = path.join(__dirname, '../wallet');
     const wallet = new FileSystemWallet(walletPath);
-    
+
     // Check if already enrolled
     const adminExists = await wallet.exists('admin');
     if (adminExists) {
         console.log('Admin already enrolled');
         return;
     }
-    
+
     // Enroll via fabric-ca-client
     const caUrl = 'https://localhost:7054';
     const enrollment = await execSync(`fabric-ca-client enroll -u https://admin:adminpw@localhost:7054 --caname ca-org1 -M ${walletPath}/admin`);
-    
+
     const identity = X509WalletMixin.createIdentity('Org1MSP', enrollment.certificate, enrollment.key.toString());
     await wallet.import('admin', identity);
     console.log('Admin enrolled successfully');
@@ -137,25 +137,25 @@ async function enrollAdmin() {
 
 async function registerAndEnrollPeer(peerName, orgName) {
     const wallet = new FileSystemWallet(path.join(__dirname, '../wallet'));
-    
+
     // Register with CA
     execSync(`fabric-ca-client register --id.name ${peerName} --id.secret ${peerName}pw --id.type peer --id.affiliation ${orgName} -u https://admin:adminpw@localhost:7054 --caname ca-${orgName}`);
-    
+
     // Enroll
     execSync(`fabric-ca-client enroll -u https://${peerName}:${peerName}pw@localhost:7054 --caname ca-${orgName} -M ${path.join(__dirname, `../crypto-config/peerOrganizations/${orgName}.example.com/peers/${peerName}.${orgName}.example.com/msp`)}`);
-    
+
     console.log(`Peer ${peerName} enrolled`);
 }
 
 async function main() {
     await enrollAdmin();
-    
+
     // Enroll peers for each org
     await registerAndEnrollPeer('peer0', 'org1');
     await registerAndEnrollPeer('peer1', 'org1');
     await registerAndEnrollPeer('peer0', 'org2');
     await registerAndEnrollPeer('peer1', 'org2');
-    
+
     console.log('All identities enrolled');
 }
 

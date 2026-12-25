@@ -4,7 +4,7 @@
 
 > 用法：找最近的 → 換主體/品牌/色盤 → 貼到目標平台。配合 [concept-first-prompting.md](concept-first-prompting.md)（先有概念）+ [quality-control.md](quality-control.md)（反瑕疵）+ [model-picker.md](model-picker.md)（選對模型）。
 
-## 🔑 廣告 prompt 黃金結構（多來源共識）
+## 廣告 prompt 黃金結構（多來源共識）
 
 `Subject 主體(外觀/材質具體) → Action 動作(拆 beats 不寫摘要) → Setting 場景(時間/光/背景) → Camera 運鏡(orbit/truck/crane/rack focus/macro push-in) → Style 風格(打光名詞+色盤+"commercial")`
 
@@ -16,7 +16,7 @@
 
 ---
 
-## 🍔 美食 / 飲料（食慾感）
+## 美食 / 飲料（食慾感）
 
 **漢堡空中組裝（Kling 3.0 / 通用）**
 ```
@@ -50,7 +50,7 @@ Coffee being poured from a French press into a ceramic mug in slow motion. Steam
 
 ---
 
-## 🚗 汽車 / 精品 / 產品 Hero
+## 汽車 / 精品 / 產品 Hero
 
 **超跑鹽湖高速跟拍（Kling，速度感）**
 ```
@@ -84,7 +84,7 @@ Premium watch rotating 360 degrees, silver and gold details catching light, deep
 
 ---
 
-## 🎬 電影感 / 運鏡（官方範本）
+## 電影感 / 運鏡（官方範本）
 
 **吊臂揭示 hiker→canyon（Veo 3.1，Google 官方）**
 ```
@@ -100,9 +100,9 @@ Close-up with very shallow depth of field, a young woman's face, looking out a b
 
 ---
 
-## 🎞 多鏡頭敘事（時間碼 / 分鏡）
+## 多鏡頭敘事（時間碼 / 分鏡）
 
-**8 秒 4 鏡頭探險敘事（Veo 3.1，Google 官方 timestamp）⭐**
+**8 秒 4 鏡頭探險敘事（Veo 3.1，Google 官方 timestamp）**
 ```
 [00:00-00:02] Medium shot from behind a young female explorer with a leather satchel and messy brown hair in a ponytail, as she pushes aside a large jungle vine to reveal a hidden path.
 [00:02-00:04] Reverse shot of the explorer's freckled face, her expression filled with awe as she gazes upon ancient, moss-covered ruins. SFX: The rustle of dense leaves, distant exotic bird calls.
@@ -125,7 +125,7 @@ Shot 1: Wide establishing shot of a desolate Mars colony greenhouse during a red
 
 ---
 
-## 🗣 原生對白 / 音訊
+## 原生對白 / 音訊
 
 **偵探黑色電影對白（Veo 3.1，ingredients-to-video，Google 官方）**
 ```
@@ -137,7 +137,7 @@ Using the provided images for the detective, the woman, and the office setting, 
 ```
 A selfie video of a travel blogger exploring a bustling Tokyo street market. She's wearing a vintage denim jacket and has excitement in her eyes. The afternoon sun creates beautiful shadows between vendor stalls. She's sampling street foods while talking, occasionally looking into the camera. The image is slightly grainy, film-like. She speaks in a British accent and says: "Okay, you have to try this place when you visit Tokyo. The takoyaki here is absolutely incredible." She ends with a thumbs up.
 ```
-*為何好：指定 accent + 完整口語腳本 + film-like grain。⚠️ Veo 會自動燒字幕 → 不要字幕就加 `(no subtitles!)`。｜來源 replicate.com/blog/using-and-prompting-veo-3*
+*為何好：指定 accent + 完整口語腳本 + film-like grain。WARNING: Veo 會自動燒字幕 → 不要字幕就加 `(no subtitles!)`。｜來源 replicate.com/blog/using-and-prompting-veo-3*
 
 **Kling 雙角色對白 + 自動對嘴**
 ```
@@ -147,7 +147,7 @@ A tense corporate boardroom. Alternating medium shots focusing on the speakers. 
 
 ---
 
-## 🔒 一致性鎖法（角色/產品跨鏡不變）
+## 一致性鎖法（角色/產品跨鏡不變）
 
 **Seedance `@AssetName` + 顯式鎖（商品雙鏡頭）**
 ```
@@ -183,7 +183,7 @@ Create a 6-second premium product video. Use the uploaded image as the main prod
 
 ---
 
-## 🎵 音樂 MV（Suno 生歌 + Veo/Omni/Kling 生畫面）
+## 音樂 MV（Suno 生歌 + Veo/Omni/Kling 生畫面）
 
 **MV 製作鏈：** Suno 生歌（含 stems）→ 抓 BPM / 段落 → 每段視覺 prompt **把運鏡/打光/lip-sync 錨在節拍 hit 上**（別讓鏡頭漂）→ Scene Builder 接。Veo 3.1 最強（in-frame 演唱 + 原生對嘴）。
 
@@ -203,7 +203,7 @@ Cinematic performance music video, a singer in a rain-soaked neon alley lip-sync
 
 ---
 
-## 📱 9:16 直式短影音 / UGC（TikTok / Reels / Shorts）
+## 9:16 直式短影音 / UGC（TikTok / Reels / Shorts）
 
 **UGC 黃金公式：** `創作者類型 + 產品 + 場景 + 前 2 秒 hook + demo 動作 + proof point + 運鏡 + 打光 + 旁白台詞 + 字卡 + CTA + 9:16`。**5 種 hook**：痛點 / 開箱 / 數據 / before-after / 好奇。總長 20-25s，前 3 秒定生死。
 
@@ -223,7 +223,7 @@ Vertical 9:16 UGC video. A creator films on a kitchen counter with a portable bl
 
 ---
 
-## 🏠 房產 / 看房
+## 房產 / 看房
 
 **無剪接空拍式走位（單鏡，連續）**
 ```
@@ -241,7 +241,7 @@ Cinematic real estate tour, modern apartment, golden afternoon light. Wide shot 
 
 ---
 
-## 👗 時尚 / 電商（布料動態 + 360 展示）
+## 時尚 / 電商（布料動態 + 360 展示）
 
 **模特 360 子彈時間（Kling，先生模特圖再 i2v）**
 ```
@@ -253,7 +253,7 @@ Full quick 360-degree bullet-time rotation around the woman wearing the dress. T
 
 ---
 
-## ✨ VFX / 魔法 / 科幻（無 IP，安全）
+## VFX / 魔法 / 科幻（無 IP，安全）
 
 **魔法傳送門開啟**
 ```
@@ -281,7 +281,7 @@ An android walking through a neon-lit alley, rain falling, lens flares, puddles 
 
 ---
 
-## 🏃 運動 / 動作（速度感）
+## 運動 / 動作（速度感）
 
 **跑車甩尾東京夜（高能量）**
 ```
@@ -297,13 +297,13 @@ High-speed tracking shot of a sports car on a winding mountain road, motion blur
 
 ---
 
-## 🌀 ASMR / 滿足感 / 無縫循環（loop）
+## ASMR / 滿足感 / 無縫循環（loop）
 
 **水銀球變形 loop（極致 ASMR）**
 ```
 A perfect sphere of liquid mercury sitting on a mirror surface, slowly deforming under an invisible force into a cube shape, then morphing back to a sphere, reflections shifting with each transformation, seamless loop-ready motion, ASMR-satisfying aesthetic, macro lens extreme close-up, clean minimalist background.
 ```
-*為何好：球↔方變形 + 鏡面反射隨之變 + `seamless loop-ready` 明令可循環，是 satisfying loop 標竿。｜來源 simplified.com*
+*為何好：球方變形 + 鏡面反射隨之變 + `seamless loop-ready` 明令可循環，是 satisfying loop 標竿。｜來源 simplified.com*
 
 **巧克力切片微距（食物 ASMR）**
 ```
@@ -315,7 +315,7 @@ Extreme close-up of a knife slicing glossy chocolate. Ultra-detailed texture vis
 
 ---
 
-## 🎌 動漫 / 2D 動畫風
+## 動漫 / 2D 動畫風
 
 **魔法少女變身（Kling anime 最高出片率）**
 ```
@@ -337,7 +337,7 @@ Anime character standing in rain with umbrella, water droplets visible, neon cit
 
 ---
 
-## 🦁 自然 / 生態紀錄片
+## 自然 / 生態紀錄片
 
 **森林雨滴微距（BBC Earth 風，破折號分段法）**
 ```
@@ -359,7 +359,7 @@ Microscopic crystalline structures growing in time-lapse, brilliant colors (purp
 
 ---
 
-## ✈️ 旅遊 / 目的地
+## 旅遊 / 目的地
 
 **晨霧山谷空拍揭幕（establishing）**
 ```
@@ -381,7 +381,7 @@ High altitude drone view, hyper-lapse sequence of a bustling metropolitan city s
 
 ---
 
-## 💻 科技 / SaaS / App demo
+## 科技 / SaaS / App demo
 
 **SaaS 著陸頁 hero（保留真實 UI，治亂編介面）**
 ```
@@ -403,7 +403,7 @@ A sleek smartphone floating and rotating in space, holographic UI elements appea
 
 ---
 
-## 🎥 病毒格式速查（POV / 縮時 / hyperlapse）
+## 病毒格式速查（POV / 縮時 / hyperlapse）
 
 | 格式 | 起手式 token | 範例 |
 |---|---|---|
@@ -417,7 +417,7 @@ A sleek smartphone floating and rotating in space, holographic UI elements appea
 
 ---
 
-## 😱 恐怖 / 驚悚 / Liminal（克制 > jump scare）
+## 恐怖 / 驚悚 / Liminal（克制 > jump scare）
 
 > **核心洞察：恐怖靠克制不靠血腥。** 用「鎖機位+數秒不動+第 N 秒一個動作」+ 邏輯破綻製造心理壓迫。
 
@@ -449,7 +449,7 @@ A solitary person in their 20s seen from behind, wearing a plain beige hoodie an
 
 ---
 
-## 📼 復古 / 膠卷美學（年代質感寫進光裡）
+## 復古 / 膠卷美學（年代質感寫進光裡）
 
 **Super 8 公路片（1970s）**
 ```
@@ -479,7 +479,7 @@ Film Noir style 1950s, detective office, smoke swirling in the air, light stream
 
 ---
 
-## 🎭 停格 / 黏土動畫（反 AI 光滑是關鍵）
+## 停格 / 黏土動畫（反 AI 光滑是關鍵）
 
 **Laika 風微縮村落空拍**
 ```
@@ -503,7 +503,7 @@ Wool felt stop motion of a shepherd and sheep on a rolling hillside. Soft felt t
 
 ---
 
-## 🎄 節慶 / 季節
+## 節慶 / 季節
 
 **跨年煙火空拍（未來城市）**
 ```
@@ -523,11 +523,11 @@ POV: walking through abandoned carnival, creaking rides, whispers in the backgro
 ```
 *為何好：POV+環境音（吱嘎/低語）+霧氣三元素撐起氛圍，極簡萬聖感強。｜來源 fylia.ai*
 
-> ⚠️ 誠實：萬聖/聖誕的「t2v 級完整全文」公開池較淺（多為靜圖 prompt 或 i2v 短句）。要完整聖誕 t2v → 套上方煙火結構把主體換聖誕場景，比抄現成可靠。
+> WARNING: 誠實：萬聖/聖誕的「t2v 級完整全文」公開池較淺（多為靜圖 prompt 或 i2v 短句）。要完整聖誕 t2v → 套上方煙火結構把主體換聖誕場景，比抄現成可靠。
 
 ---
 
-## 🐾 寵物 / 動物
+## 寵物 / 動物
 
 **萌寵歪頭對鏡（寵物 influencer hero）**
 ```
@@ -555,7 +555,7 @@ Create a smooth video using @Image1 as the main reference. Add natural head, eye
 
 ---
 
-## 💄 美妝 / 化妝品
+## 美妝 / 化妝品
 
 **口紅扭開觸唇 editorial（產品清楚 hero）**
 ```
@@ -583,7 +583,7 @@ Create a vertical ASMR video with no music, focusing on macro details. A light b
 
 ---
 
-## 💎 珠寶 / 鑽石特寫
+## 珠寶 / 鑽石特寫
 
 **鑽戒旋轉彩虹折射 macro**
 ```
@@ -607,7 +607,7 @@ A 18k gold necklace fluidly swaying against a black silk background, gentle slow
 
 ---
 
-## 💪 健身 / 運動 / wellness
+## 健身 / 運動 / wellness
 
 **高強度 gym 蒙太奇（一條出 4 動作）**
 ```
@@ -629,7 +629,7 @@ A jogger running on a misty forest trail at dawn. Camera tracks alongside at run
 
 ---
 
-## 🎮 遊戲 / 電競
+## 遊戲 / 電競
 
 **Fantasy game trailer 開場（world-reveal）**
 ```
@@ -651,7 +651,7 @@ A futuristic cyberpunk megacity at night, flying cars between massive skyscraper
 
 ---
 
-## 🏛 室內設計 / 建築
+## 室內設計 / 建築
 
 **豪華開放廚房走位（模板型，可換 room/方向）**
 ```
@@ -673,7 +673,7 @@ Warm sunlight slowly sweeps across room from window, casting moving shadows on w
 
 ---
 
-## 🏢 企業 / Explainer / 教育
+## 企業 / Explainer / 教育
 
 **機器人吉祥物 2D explainer（鎖品牌色）**
 ```
@@ -695,7 +695,7 @@ A clean animated chalkboard shows a simple solar eclipse diagram: Sun, Moon, Ear
 
 ---
 
-## 🐠 水下 / 海洋 / 空拍地景
+## 水下 / 海洋 / 空拍地景
 
 **生物發光深海洞穴（光線穿透 + 發光生物）**
 ```
@@ -717,7 +717,7 @@ Aerial drone shot flying over a vast mountain range at sunrise, golden light hit
 
 ---
 
-## ⚙️ 跨模型語法速查
+## 跨模型語法速查
 
 | 模型 | 一致性鎖法 | 多鏡頭語法 | 對白/音 |
 |---|---|---|---|
@@ -740,7 +740,7 @@ Aerial drone shot flying over a vast mountain range at sunrise, golden light hit
 
 ---
 
-## 🆕 2026-06 新模型逐字 prompt（curated）
+## 2026-06 新模型逐字 prompt（curated）
 
 本節精選 2026 年 6 月上線的新世代模型，經 OiiOii 平台驗證。每個 prompt 可直接複製貼上，無需調整。
 
@@ -766,7 +766,7 @@ Turn 2: Keep the scene and lighting identical. Change the box color to deep navy
 Turn 3: Now place the same box on a white marble countertop instead of the oak desk. Keep the navy color and morning lighting the same.
 ```
 
-*為何好：Gemini Omni 殺手鐧 = 對話式多輪編輯，每輪改一變數、其他保持。模型記憶前輪脈絡（角色/光線/場景），第 3 輪不會忘記 navy + 晨光。≈ OiiOii「加入對話」痛點的官方解法，無需反覆重生整段影片。｜試用：Omni Flash 已上線 Flow PRO（⚠️ 未實測 OiiOii 體感上限）。｜應用：快速迭代、A/B 版本、背景無縫切換、產品色盤開發。*
+*為何好：Gemini Omni 殺手鐧 = 對話式多輪編輯，每輪改一變數、其他保持。模型記憶前輪脈絡（角色/光線/場景），第 3 輪不會忘記 navy + 晨光。≈ OiiOii「加入對話」痛點的官方解法，無需反覆重生整段影片。｜試用：Omni Flash 已上線 Flow PRO（WARNING: 未實測 OiiOii 體感上限）。｜應用：快速迭代、A/B 版本、背景無縫切換、產品色盤開發。*
 
 ---
 
@@ -782,7 +782,7 @@ Lighting: single overhead tungsten, dramatic hard shadows, no fill light. Grade:
 [End Frame] The completed watch mounted on a velvet display stand. Same Chiaroscuro lighting. Wrist entering frame with white shirt cuff. Ownership moment.
 ```
 
-*為何好：Wan 2.7 Thinking Mode 強化 = 先規劃構圖 / 敘事節拍 / 打光再生成，導演感強。首幀→尾幀 + 中間敘事拆 beats（不寫摘要）= editorial video 教科書。Chiaroscuro（高對比古典打光）新世代才能穩定執行。⚠️ 未實測：Thinking Mode 在 OiiOii 是否預設啟用（建議手動加前綴或檢查 UI）。｜應用：奢侈品廣告、工藝紀錄、品牌故事、鐘錶/珠寶 TVC。*
+*為何好：Wan 2.7 Thinking Mode 強化 = 先規劃構圖 / 敘事節拍 / 打光再生成，導演感強。首幀→尾幀 + 中間敘事拆 beats（不寫摘要）= editorial video 教科書。Chiaroscuro（高對比古典打光）新世代才能穩定執行。WARNING: 未實測：Thinking Mode 在 OiiOii 是否預設啟用（建議手動加前綴或檢查 UI）。｜應用：奢侈品廣告、工藝紀錄、品牌故事、鐘錶/珠寶 TVC。*
 
 ---
 
@@ -798,7 +798,7 @@ Shot 3 (5-7s, proof): Close-up. The kettle now sits unplugged on the marble. Tem
 Audio: subtle ceramic clink at start, authentic water pour SFX, ambient morning room tone, gentle steam hiss.
 ```
 
-*為何好：Kling O1「身份鎖 @element」 + 「物理事件」（倒水 = 重力 + 濺起，而非靜態描述）= 產品廣告最高階。Motion Brush（未寫進 prompt 但可用 UI）沒刷產品只刷背景/光 = 產品完全靜止、只環境動。3.0 CoT 物理推理把水花/蒸氣渲染成真。⚠️ 未實測：OiiOii 後台身份鎖實際一致率（官方稱 90%+）。｜應用：小家電 TVC、廚具廣告、精品商品、快手電商直播素材。*
+*為何好：Kling O1「身份鎖 @element」 + 「物理事件」（倒水 = 重力 + 濺起，而非靜態描述）= 產品廣告最高階。Motion Brush（未寫進 prompt 但可用 UI）沒刷產品只刷背景/光 = 產品完全靜止、只環境動。3.0 CoT 物理推理把水花/蒸氣渲染成真。WARNING: 未實測：OiiOii 後台身份鎖實際一致率（官方稱 90%+）。｜應用：小家電 TVC、廚具廣告、精品商品、快手電商直播素材。*
 
 ---
 
@@ -810,7 +810,7 @@ A 10-second narrative short. Scene 1 (0-3s): A young woman (mid-20s, warm smile,
 Audio design: Gentle ambient café chatter (scene 2), soft park birds (scene 3), opening scene has subtle morning room ambience. Voice-over (female, warm Mandarin tone, slightly meditative pace): "生活中的小暫停，讓一切變清晰。" (Life's small pauses make everything clear.) No music track, only natural SFX + voice.
 ```
 
-*為何好：HappyHorse 單一 transformer（文圖影音 token 同序列）= 多鏡敘事 + 對白 + Foley 同時生成，一條出完整品牌短片。短 prompt 依靠模型深度理解日常敘事（遠強過長文冗餘）。原生中文對白 + 自然音軌 = Seedance 純 SFX 的進化版（10s 對標，音質業界最強）。⚠️ 未實測：OiiOii 實際出片長度與音訊品質穩定性。｜應用：品牌小故事、生活方式廣告、社群短影、wellness 產品敘事、餐飲品牌日常。*
+*為何好：HappyHorse 單一 transformer（文圖影音 token 同序列）= 多鏡敘事 + 對白 + Foley 同時生成，一條出完整品牌短片。短 prompt 依靠模型深度理解日常敘事（遠強過長文冗餘）。原生中文對白 + 自然音軌 = Seedance 純 SFX 的進化版（10s 對標，音質業界最強）。WARNING: 未實測：OiiOii 實際出片長度與音訊品質穩定性。｜應用：品牌小故事、生活方式廣告、社群短影、wellness 產品敘事、餐飲品牌日常。*
 
 ---
 
@@ -826,13 +826,13 @@ Audio design: Gentle ambient café chatter (scene 2), soft park birds (scene 3),
 
 | 新模型 | OiiOii 內部代號 | 最強用途 | 時長上限 | 音訊 | 狀態 |
 |---|---|---|---|---|---|
-| Oii Image 2 | Oii Nano Pro | 海報/KV 文字 | N/A (圖像) | N/A | ✅ 上線 |
-| Gemini Omni | Gemini Omni Flash | 對話迭代編輯 | 4s (Flow PRO) | ✅ 原生 | ⚠️ 未實測 |
-| Wan 2.7 | Wan 2.7 | 首尾幀精控 + Thinking | 10s | ✅ 原生 | ⚠️ 未實測 |
-| Kling O1 | Kling O1 / O3 | 身份鎖 + 物理 | 15s | ✅ 原生 | ✅ 已驗 |
-| HappyHorse | Oii X Imagine (待驗) | 多鏡對白 + Foley | ⚠️ 6s (未實測 vs 官方 10s) | ✅ 原生 | ⚠️ 未實測 |
+| Oii Image 2 | Oii Nano Pro | 海報/KV 文字 | N/A (圖像) | N/A | PASS: 上線 |
+| Gemini Omni | Gemini Omni Flash | 對話迭代編輯 | 4s (Flow PRO) | PASS: 原生 | WARNING: 未實測 |
+| Wan 2.7 | Wan 2.7 | 首尾幀精控 + Thinking | 10s | PASS: 原生 | WARNING: 未實測 |
+| Kling O1 | Kling O1 / O3 | 身份鎖 + 物理 | 15s | PASS: 原生 | PASS: 已驗 |
+| HappyHorse | Oii X Imagine (待驗) | 多鏡對白 + Foley | WARNING: 6s (未實測 vs 官方 10s) | PASS: 原生 | WARNING: 未實測 |
 
-**⚠️ 未實測註記（落地前必驗）：**
+**WARNING: 未實測註記（落地前必驗）：**
 - Gemini Omni 在 OiiOii 後台實際內容保留轉輪數（官方 Flow PRO 理論無限，平台可能有上限或 token 計費）
 - Wan 2.7 Thinking Mode 在 OiiOii 是否預設啟用（建議 UI 檢查或 prompt 手動加 `[Thinking Mode]` 前綴）
 - HappyHorse / Oii X Imagine 時長上限（官方 6s vs 社群傳聞 10s 有差異，OiiOii 實測為準）
@@ -840,9 +840,9 @@ Audio design: Gentle ambient café chatter (scene 2), soft park birds (scene 3),
 
 ---
 
-## 🏆 各旗艦模型黃金骨架 (Golden Templates)
+## 各旗艦模型黃金骨架 (Golden Templates)
 
-**定位：** 上面按「用途」分類；這節按「模型」分類。每個旗艦都有**一個它最吃、出片最準最快的填空骨架**——照它的脾氣寫，別每家都硬套同一結構。用法：挑模型 → 複製骨架 → 填 `[占位符]` → 對照填好範例微調。一致性鎖法與多鏡頭語法回查本檔最下方 [⚙️ 跨模型語法速查] 表。
+**定位：** 上面按「用途」分類；這節按「模型」分類。每個旗艦都有**一個它最吃、出片最準最快的填空骨架**——照它的脾氣寫，別每家都硬套同一結構。用法：挑模型 → 複製骨架 → 填 `[占位符]` → 對照填好範例微調。一致性鎖法與多鏡頭語法回查本檔最下方 [ 跨模型語法速查] 表。
 
 ---
 
@@ -882,7 +882,7 @@ Locked-off wide shot, a white ceramic bowl on a wood table. <<<hero_peach>>> (a 
 Soft daylight + shallow depth of field. Subtle fruit thud SFX.
 Negative: floating fruit, shape morphing mid-bounce, bowl warping, background drifting
 ```
-*為何好：Kling 3.0 CoT 物理引擎獎勵「把動作寫成事件（重力+慣性+碰撞）」而非靜態形容；targeted negative 只點本顆會崩的部位（此片無手，就不列 extra fingers）壓崩壞率。⚠️ 未實測：`<<<hero>>>` 是本檔命名慣例，Kling 是否真解析 inline token 未證實——最可靠的身份鎖仍是 UI 上傳參考圖（Elements 功能）；OiiOii 後台一致率亦未實測。｜來源 kling.ai / klingaio.com 2026*
+*為何好：Kling 3.0 CoT 物理引擎獎勵「把動作寫成事件（重力+慣性+碰撞）」而非靜態形容；targeted negative 只點本顆會崩的部位（此片無手，就不列 extra fingers）壓崩壞率。WARNING: 未實測：`<<<hero>>>` 是本檔命名慣例，Kling 是否真解析 inline token 未證實——最可靠的身份鎖仍是 UI 上傳參考圖（Elements 功能）；OiiOii 後台一致率亦未實測。｜來源 kling.ai / klingaio.com 2026*
 
 ---
 
@@ -896,7 +896,7 @@ Single [shot type]: @[AssetName] ([此片中的 role：hero product / 主角] �
 ```
 Single macro shot: @SerumBottle (the hero product, frosted glass, 30ml, silver cap) rotating slowly on wet slate, rim light tracing the edge, a hand enters to lift it, a specular highlight sliding across the frosted glass. Cold clean palette. 60fps, creamy bokeh. Reference @SerumBottle for consistent shape and label.
 ```
-*為何好：Seedance 2.0 pro 對「明確指派 role + 一次只導一個 shot」最穩；貪多鏡頭反而漂移，句末 `Reference @X for consistent...` 收尾鎖形。⚠️ 未實測：`@AssetName` inline token 是否被解析未證實——可靠的形狀/標籤鎖仍是 UI 上傳參考圖，prompt 命名只是配套。｜來源 vmake.ai / seedance.tv*
+*為何好：Seedance 2.0 pro 對「明確指派 role + 一次只導一個 shot」最穩；貪多鏡頭反而漂移，句末 `Reference @X for consistent...` 收尾鎖形。WARNING: 未實測：`@AssetName` inline token 是否被解析未證實——可靠的形狀/標籤鎖仍是 UI 上傳參考圖，prompt 命名只是配套。｜來源 vmake.ai / seedance.tv*
 
 ---
 
@@ -914,7 +914,7 @@ Turn 1: 5-second clip: a matte black speaker on a walnut shelf, warm side light,
 Turn 2: Make it cool blue evening light instead of warm. Keep everything else identical.
 Turn 3: Now put the speaker on white marble instead of walnut. Keep the blue light and camera move the same.
 ```
-*為何好：Omni 招牌對話式編輯——base 打底後每輪只動一變數 + 「Keep everything else identical」鎖其餘，靠跨輪記憶免重跑整片（OiiOii「加入對話」痛點的官方解）。⚠️ 未實測：OiiOii 後台實際保留的轉輪數。｜來源 opus.pro*
+*為何好：Omni 招牌對話式編輯——base 打底後每輪只動一變數 + 「Keep everything else identical」鎖其餘，靠跨輪記憶免重跑整片（OiiOii「加入對話」痛點的官方解）。WARNING: 未實測：OiiOii 後台實際保留的轉輪數。｜來源 opus.pro*
 
 ---
 
@@ -928,7 +928,7 @@ Turn 3: Now put the speaker on white marble instead of walnut. Keep the blue lig
 ```
 A weathered fisherman mending a net, harbor at dawn, soft backlit haze, medium shot low angle, muted teal-and-rust palette --ar 3:2 --sref 1234567890 --sw 300
 ```
-*為何好：MJ 是「image grammar」——名詞短語堆疊（非長句），`--sref` 鎖風格、`--sw` 調風格權重（0-1000）、`--ar` 定比例。⚠️ 角色/物件鎖的 `--oref`/`--ow` 仍 **V7-only**（V8 版訓練中）——要鎖角色請切 V7 跑 `--oref`。｜來源 docs.midjourney.com / updates.midjourney.com*
+*為何好：MJ 是「image grammar」——名詞短語堆疊（非長句），`--sref` 鎖風格、`--sw` 調風格權重（0-1000）、`--ar` 定比例。WARNING: 角色/物件鎖的 `--oref`/`--ow` 仍 **V7-only**（V8 版訓練中）——要鎖角色請切 V7 跑 `--oref`。｜來源 docs.midjourney.com / updates.midjourney.com*
 
 ---
 
@@ -992,7 +992,7 @@ A surfer carves down the face of a wave, camera tracks laterally left-to-right k
 
 ---
 
-## 💎 精品級逐字 prompt（2026 editorial / award 級）
+## 精品級逐字 prompt（2026 editorial / award 級）
 
 **定位：** 上面是「能用」的 prompt，這節是**能拿獎的**。8 條跨最高價值品類、editorial / commercial-award 等級的逐字稿——每條把 **打光 + 色彩分級 + 材質渲染 + 鏡頭焦段**四層 craft 全部寫死，每個 token 都在幹活、沒有一個填充詞。用法：挑品類 → 換主體/品牌/色盤 → 貼上。配合 [concept-first-prompting.md](concept-first-prompting.md)（先有概念）+ [cinematic-direction.md](cinematic-direction.md)（craft 語彙庫）。
 
@@ -1013,7 +1013,7 @@ Negative: flat frontal light, milky low contrast, plastic glass, warped/wobbling
 
 ---
 
-### 2. 美食 hero — 逆光蒸氣 + 熔岩質感（**Kling 3.0**，液體黏稠 + 蒸氣物理較穩 ⚠️「O1／CoT 物理推理」為社群傳言未實測）
+### 2. 美食 hero — 逆光蒸氣 + 熔岩質感（**Kling 3.0**，液體黏稠 + 蒸氣物理較穩 WARNING:「O1／CoT 物理推理」為社群傳言未實測）
 ```
 [Shot 1 — 0-3s, hero establish] 45° push on a dark molten chocolate cake on warm slate, one thread of steam rising through raking side light. 100mm macro, T4, tabletop food cinematography.
 [Shot 2 — 3-6s, money shot] A spoon breaks the crust; molten ganache flows out in slow motion, glossy and viscous, catching a warm back-rim. Steam curls through the light beam. Micro-bubbles and sugar crackle on the crust.
@@ -1046,7 +1046,7 @@ Negative: plastic waxy skin, airbrushed poreless face, flat frontal beauty-dish 
 
 ---
 
-### 5. 時尚 runway / lookbook — 布料慣性 + 高調 editorial 光（**Seedance 2.0 pro** ⚠️版本／`@Model`·`@Look` reference 語法未實測，跨鏡鎖角色一致）
+### 5. 時尚 runway / lookbook — 布料慣性 + 高調 editorial 光（**Seedance 2.0 pro** WARNING:版本／`@Model`·`@Look` reference 語法未實測，跨鏡鎖角色一致）
 ```
 先鎖 @Model + @Look 再多鏡。
 [Shot 1 — walk] @Model walks toward camera down a concrete runway in a fluid silk-charmeuse slip dress; the bias-cut hem flows with real inertia and drape under a hard overhead key. 50mm, slight low angle, shallow DoF.
@@ -1070,13 +1070,13 @@ Negative: soft blurry facets, plastic glassy blob, rainbow smear, milky black, f
 
 ---
 
-### 7. 飲料 splash — 凍結物理 coronet（**Kling 3.0** 液體物理較穩；原生音改掛 **Veo 3.1** ⚠️「O1／CoT」未證實）
+### 7. 飲料 splash — 凍結物理 coronet（**Kling 3.0** 液體物理較穩；原生音改掛 **Veo 3.1** WARNING:「O1／CoT」未證實）
 ```
 Extreme high-speed macro of a single droplet striking the surface of a chilled sparkling beverage in a frosted glass. The impact throws a textbook Worthington crown — a coronet of liquid with satellite droplets pinching off the rim, frozen mid-air by an ultra-short strobe. Surface tension holds each bead as a taut sphere; rising CO2 bubbles cling to the frosted glass. Rim lighting outlines the splash against a deep teal-to-black gradient; a hard back-key makes the liquid glow.
-100mm macro, ~1/8000 motion freeze (⚠️ 數值未實測), amber-gold liquid, cool cyan rim, heavy condensation on glass. Material: real fluid dynamics, no jelly, taut surface tension.
+100mm macro, ~1/8000 motion freeze (WARNING: 數值未實測), amber-gold liquid, cool cyan rim, heavy condensation on glass. Material: real fluid dynamics, no jelly, taut surface tension.
 Negative: mushy blobby splash, water turning to CGI jelly, motion smear, gravity-defying floating liquid, flat front light, plastic bubbles, banding.
 ```
-*為何好：**Worthington crown / coronet + satellite droplets pinching off + surface-tension taut sphere** 是高速攝影的真物理語彙，逼模型算對液體而非糊成果凍；**ultra-short strobe（凍結）**；**rim light + hard back-key against dark** 是飲料把水花拉成 3D 的命門。⚠️ 未實測：1/8000 凍結 + 傳言的 O1 CoT 物理一致率為社群體感，OiiOii 實測為準。*
+*為何好：**Worthington crown / coronet + satellite droplets pinching off + surface-tension taut sphere** 是高速攝影的真物理語彙，逼模型算對液體而非糊成果凍；**ultra-short strobe（凍結）**；**rim light + hard back-key against dark** 是飲料把水花拉成 3D 的命門。WARNING: 未實測：1/8000 凍結 + 傳言的 O1 CoT 物理一致率為社群體感，OiiOii 實測為準。*
 
 ---
 

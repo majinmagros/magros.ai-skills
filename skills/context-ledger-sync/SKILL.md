@@ -54,8 +54,8 @@ Sincroniza os ativos finais do episódio no Ledger de Contexto local (SQLite + F
 
 Após sync, roda:
 ```sql
-SELECT numero, titulo FROM episodes_fts 
-WHERE episodes_fts MATCH 'Cloud Code' 
+SELECT numero, titulo FROM episodes_fts
+WHERE episodes_fts MATCH 'Cloud Code'
 ORDER BY bm25(episodes_fts) LIMIT 5;
 ```
 Deve retornar o episódio recém-adicionado no topo.
@@ -87,7 +87,7 @@ const roteiro = readFileSync(join(DIR, `../eps-${EPS}-roteiro.md`), 'utf8');
 const transcricao = readFileSync(join(DIR, 'transcricao.txt'), 'utf8');
 
 const info = db.prepare(`
-  INSERT OR REPLACE INTO episodes 
+  INSERT OR REPLACE INTO episodes
   (numero, titulo, data_gravacao, youtube_id, metadata_json, roteiro_md, transcricao_txt, created_at)
   VALUES (?, ?, ?, ?, ?, ?, ?, ?)
 `).run(

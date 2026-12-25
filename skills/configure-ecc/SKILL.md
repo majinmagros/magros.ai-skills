@@ -14,7 +14,7 @@ Route by harness: Claude wizard, Codex native lifecycle, or Kimi surface. Detalh
 - Installing ECC from inside Claude Code, Codex, or Kimi
 - Updating or reconfiguring ECC scope or hook mode
 - Migrating ECC scope (user/project/local) in Claude Code
-- Syncing ECC workspace between harnesses (Claude ↔ Codex)
+- Syncing ECC workspace between harnesses (Claude  Codex)
 - Verifying install state before rendering welcome
 
 ## Core Principles
