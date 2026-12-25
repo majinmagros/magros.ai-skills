@@ -13,6 +13,6 @@ HK��ܚٛ��[HX\���ۈ
   cost_per_1k_in: 0.0
   cost_per_1k_out: 0.0
 ```
-** Uso no SOILL.md:"Copie references/config-template.yaml a frencha"
+**Uso no SOILL.md:"Copie references/config-template.yaml a frencha"
 
 Por que funciona: YAML/JSON parseavel universalmente; sem logk

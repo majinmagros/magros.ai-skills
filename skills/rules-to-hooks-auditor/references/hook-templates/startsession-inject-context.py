@@ -31,17 +31,17 @@ from datetime import datetime
 # ============ CONFIG ============
 CONTEXT_FILES = [
     # (file_path, label, max_chars)
-    ("decisions.md", "📋 Project Decisions", 5000),
-    ("context.md", "🧠 Project Context", 3000),
-    ("CLAUDE.md", "📖 CLAUDE.md (rules)", 2000),
-    ("AGENTS.md", "🤖 AGENTS.md", 2000),
-    ("README.md", "📄 README", 1000),
+    ("decisions.md", " Project Decisions", 5000),
+    ("context.md", " Project Context", 3000),
+    ("CLAUDE.md", " CLAUDE.md (rules)", 2000),
+    ("AGENTS.md", " AGENTS.md", 2000),
+    ("README.md", " README", 1000),
 ]
 
 GIT_COMMANDS = [
-    (["git", "status", "--short"], "📊 Git Status"),
-    (["git", "log", "--oneline", "-5"], "📜 Recent Commits"),
-    (["git", "branch", "-a"], "🌿 Branches"),
+    (["git", "status", "--short"], " Git Status"),
+    (["git", "log", "--oneline", "-5"], " Recent Commits"),
+    (["git", "branch", "-a"], " Branches"),
 ]
 
 def read_file_safe(path: Path, max_chars: int) -> str:
@@ -69,12 +69,12 @@ def run_git(cmd: list) -> str:
 def main():
     cwd = Path.cwd()
     output_parts = []
-    
+
     # Header
-    output_parts.append(f"🚀 SESSION STARTED — {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    output_parts.append(f"📁 Working directory: {cwd}")
+    output_parts.append(f" SESSION STARTED — {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    output_parts.append(f" Working directory: {cwd}")
     output_parts.append("=" * 60)
-    
+
     # Context files
     for file_path, label, max_chars in CONTEXT_FILES:
         full_path = cwd / file_path
@@ -83,27 +83,27 @@ def main():
             output_parts.append(f"\n{label} ({file_path}):")
             output_parts.append("-" * 40)
             output_parts.append(content)
-    
+
     # Git info
     output_parts.append("\n" + "=" * 60)
-    output_parts.append("🔧 GIT REPOSITORY INFO")
+    output_parts.append(" GIT REPOSITORY INFO")
     output_parts.append("-" * 40)
-    
+
     for cmd, label in GIT_COMMANDS:
         result = run_git(cmd)
         if result:
             output_parts.append(f"\n{label}:")
             output_parts.append(result)
-    
+
     # Environment hints
     output_parts.append("\n" + "=" * 60)
-    output_parts.append("💡 QUICK REMINDERS")
+    output_parts.append(" QUICK REMINDERS")
     output_parts.append("-" * 40)
     output_parts.append("• Use /fh commands for multi-model orchestration")
     output_parts.append("• Hooks active: stop-run-tests, pretool-block-env, pretool-block-rm-rf")
     output_parts.append("• Check .claude/settings.json for hook configuration")
     output_parts.append("• Run `python3 .fusion-harness/scripts/fh-opinion.py \"question\"` for opinions")
-    
+
     # Print all to stdout (injected into session)
     print("\n".join(output_parts))
     return 0

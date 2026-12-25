@@ -1,7 +1,7 @@
 # Site Profile: Midjourney v7
 
 **URL:** `https://www.midjourney.com/imagine` (Web UI) / Discord `#newbies-N` 頻道
-**驗證狀態:** ⏳ 未驗證 (等使用者實際操作補)
+**驗證狀態:**  未驗證 (等使用者實際操作補)
 **平台類型:** AI 圖像生成 (2026-04 主力 v7)
 **Stack:** Web React / Discord bot
 
@@ -41,10 +41,10 @@
 ## 4. Phase-by-phase (TBD)
 
 ### Phase 1 — 登入
-⏳ Google / Discord / Apple
+ Google / Discord / Apple
 
 ### Phase 2 — prompt 輸入
-⏳ 大 prompt 框，text-based (可能支援 markdown)
+ 大 prompt 框，text-based (可能支援 markdown)
 **格式** (from [../../references/midjourney.md](../../references/midjourney.md))：
 ```
 [Subject], [environment], [style], [composition], [lighting], [mood/detail]
@@ -52,20 +52,20 @@
 ```
 
 ### Phase 3 — 進階 refs 欄位
-⏳ 需點某按鈕展開
+ 需點某按鈕展開
 - `--sref` 圖或 code
 - `--oref` 圖 + `--ow` 強度
 - `--profile` (personalization)
 
 ### Phase 4 — 送出
-⏳ Enter 或某 button
+ Enter 或某 button
 
 ### Phase 5 — 網格結果 (4 張)
-⏳ v7 預設輸出 4 張
+ v7 預設輸出 4 張
 - Upscale / Vary / Re-roll 選項
 
 ### Phase 6 — 下載 / 儲存
-⏳ 單張點擊開全尺寸，右鍵 / 下載按鈕
+ 單張點擊開全尺寸，右鍵 / 下載按鈕
 
 ---
 
@@ -102,7 +102,7 @@
 
 ---
 
-## 9. ⚡ Chain Speed Optimization (MJ 多 prompt 批次)
+## 9.  Chain Speed Optimization (MJ 多 prompt 批次)
 
 **MJ 強項：可並行送多 prompt，每個 4 張，速度極快。**
 
@@ -119,9 +119,9 @@
 ```
 
 **禁忌：**
-- ❌ 中間 screenshot — MJ UI 極穩
-- ❌ TodoWrite 每 prompt
-- ❌ 用 Draft Mode 然後再 upgrade — chain 應一次到位用 Quality
+- FAIL: 中間 screenshot — MJ UI 極穩
+- FAIL: TodoWrite 每 prompt
+- FAIL: 用 Draft Mode 然後再 upgrade — chain 應一次到位用 Quality
 
 **並行優勢：** MJ Pro/Mega 支援 12 jobs 並行 — 連送 12 個 prompt 後再 batch screenshot 看結果。
 

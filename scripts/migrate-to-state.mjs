@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
  * migrate-to-state.mjs — Migração read-only para estado centralizado.
- * 
+ *
  * Lê todas as fontes legadas (25 canais) e gera state/yt-control.json
  * SEM modificar arquivos originais.
- * 
+ *
  * Uso: node scripts/migrate-to-state.mjs
  */
 
@@ -61,9 +61,9 @@ async function main() {
     const handle = ch.handle;
     const name = ch.nome || handle.replace('@', '');
     const rawDir = localConfig.pastas?.[handle];
-    
+
     if (!rawDir || !existsSync(rawDir)) {
-      console.log(`  ⚠ ${handle}: pasta raw não encontrada (${rawDir})`);
+      console.log(`  WARNING: ${handle}: pasta raw não encontrada (${rawDir})`);
       continue;
     }
 
@@ -105,7 +105,7 @@ async function main() {
     for (const [id, meta] of videoMap) {
       const hasVtt = vttIds.includes(id);
       const isAnalyzed = analyzed.has(id);
-      
+
       let status;
       if (isAnalyzed) status = 'analyzed';
       else if (hasVtt) status = 'deduped'; // assumindo que dedup já foi rodado
@@ -146,7 +146,7 @@ async function main() {
 
   // 4. Salvar (dry-run: mostra preview, não escreve se --dry-run)
   const isDryRun = process.argv.includes('--dry-run');
-  
+
   if (isDryRun) {
     console.log('\n=== DRY-RUN: Preview do state (primeiros 3 canais) ===');
     console.log(JSON.stringify({
@@ -173,14 +173,14 @@ async function main() {
   const totalVideos = stateChannels.reduce((sum, c) => sum + c.videos.length, 0);
   const totalAnalyzed = stateChannels.reduce((sum, c) => sum + c.videos.filter(v => v.status === 'analyzed').length, 0);
   const totalPending = stateChannels.reduce((sum, c) => sum + c.videos.filter(v => v.status !== 'analyzed' && v.status !== 'skipped').length, 0);
-  
+
   console.log('\n=== RESUMO GERAL ===');
   console.log(`Canais processados: ${stateChannels.length}`);
   console.log(`Total de vídeos: ${totalVideos}`);
   console.log(`Analisados: ${totalAnalyzed}`);
   console.log(`Pendentes (deduped + pending): ${totalPending}`);
 }
- 
+
 main().catch(err => {
   console.error('Erro fatal:', err);
   process.exit(1);

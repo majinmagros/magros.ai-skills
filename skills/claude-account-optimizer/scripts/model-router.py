@@ -14,7 +14,7 @@ from enum import Enum
 
 class ModelTier(Enum):
     ECONOMY = "economy"
-    STANDARD = "standard" 
+    STANDARD = "standard"
     PREMIUM = "premium"
     REASONING = "reasoning"
 
@@ -33,7 +33,7 @@ class ModelRouter:
     def __init__(self, config_path: Optional[str] = None):
         self.models = self._load_models(config_path)
         self.usage_history = []
-    
+
     def _load_models(self, config_path: Optional[str]) -> Dict[str, ModelConfig]:
         """Carrega configuração de modelos do arquivo YAML ou usa defaults."""
         defaults = {
@@ -98,7 +98,7 @@ class ModelRouter:
                 best_for=["deep_thinking", "code_generation", "analysis"]
             )
         }
-        
+
         if config_path and os.path.exists(config_path):
             try:
                 import yaml
@@ -109,7 +109,7 @@ class ModelRouter:
             except:
                 pass
         return defaults
-    
+
     def estimate_complexity(self, task_description: str) -> float:
         """Estima complexidade da tarefa (0-10)."""
         keywords_complex = [
@@ -121,11 +121,11 @@ class ModelRouter:
             "write", "create", "add", "update", "fix", "refactor",
             "document", "test", "format", "lint", "rename"
         ]
-        
+
         text = task_description.lower()
         complex_score = sum(1 for k in keywords_complex if k in text)
         simple_score = sum(1 for k in keywords_simple if k in text)
-        
+
         # Heurística baseada em palavras-chave
         if complex_score > simple_score:
             return min(7 + complex_score, 10)
@@ -133,18 +133,18 @@ class ModelRouter:
             return max(3 - simple_score * 0.5, 1)
         else:
             return 5  # neutro
-    
+
     def estimate_tokens(self, task_description: str) -> int:
         """Estima tokens necessários baseado na descrição."""
         base = 1000
         words = len(task_description.split())
         return base + words * 50
-    
+
     def select_model(self, task_description: str, budget_usd: Optional[float] = None) -> Dict[str, Any]:
         """Seleciona melhor modelo baseado na tarefa e orçamento."""
         complexity = self.estimate_complexity(task_description)
         estimated_tokens = self.estimate_tokens(task_description)
-        
+
         # Filtra modelos por budget
         affordable_models = {}
         for name, model in self.models.items():
@@ -153,34 +153,34 @@ class ModelRouter:
             )
             if budget_usd is None or est_cost <= budget_usd:
                 affordable_models[name] = model
-        
+
         if not affordable_models:
             return {"error": "Nenhum modelo cabe no orçamento", "budget": budget_usd}
-        
+
         # Lógica de seleção por complexidade
         if complexity >= 8:
             # Tarefas muito complexas → PREMIUM/REASONING
-            candidates = [m for m in affordable_models.values() 
+            candidates = [m for m in affordable_models.values()
                          if m.tier in [ModelTier.PREMIUM, ModelTier.REASONING]]
         elif complexity >= 5:
             # Complexidade média → STANDARD
-            candidates = [m for m in affordable_models.values() 
+            candidates = [m for m in affordable_models.values()
                          if m.tier == ModelTier.STANDARD]
         else:
             # Tarefas simples → ECONOMY/STANDARD
-            candidates = [m for m in affordable_models.values() 
+            candidates = [m for m in affordable_models.values()
                          if m.tier in [ModelTier.ECONOMY, ModelTier.STANDARD]]
-        
+
         if not candidates:
             candidates = list(affordable_models.values())
-        
+
         # Escolhe o melhor custo-benefício
         best = min(candidates, key=lambda m: m.cost_per_1k_in + m.cost_per_1k_out)
-        
+
         # Calcula custo estimado
         est_tokens = self.estimate_tokens(task_description)
         est_cost = (est_tokens / 1000) * (best.cost_per_1k_in + best.cost_per_1k_out)
-        
+
         return {
             "selected_model": best.name,
             "alias": best.alias,
@@ -194,11 +194,11 @@ class ModelRouter:
                 for m in affordable_models.values() if m.name != best.name
             ][:3]
         }
-    
+
     def route_task(self, task: str, budget: Optional[float] = None) -> Dict[str, Any]:
         """Interface principal: roteia uma tarefa para o melhor modelo."""
         return self.select_model(task, budget)
-    
+
     def get_model_info(self, model_name: str) -> Optional[Dict]:
         """Retorna info detalhada de um modelo."""
         if model_name in self.models:
@@ -214,7 +214,7 @@ class ModelRouter:
                 "best_for": m.best_for
             }
         return None
-    
+
     def list_models(self) -> List[Dict]:
         """Lista todos modelos disponíveis."""
         return [
@@ -239,16 +239,16 @@ def main():
     parser.add_argument("--info", help="Info detalhada de um modelo")
     parser.add_argument("--json", action="store_true", help="Output JSON")
     args = parser.parse_args()
-    
+
     router = ModelRouter(args.config)
-    
+
     if args.list:
         models = router.list_models()
         print("Modelos Disponíveis:")
         for m in models:
             print(f"  {m['alias']} ({m['name']}) - {m['tier']} - ${m['cost_per_1k_in']:.4f}/${m['cost_per_1k_out']:.4f} per 1k")
         return
-    
+
     if args.info:
         info = router.get_model_info(args.info)
         if info:
@@ -256,26 +256,26 @@ def main():
         else:
             print(f"Modelo não encontrado: {args.info}")
         return
-    
+
     task = " ".join(args.task)
     budget = args.budget
-    
+
     result = router.route_task(task, budget)
-    
+
     if args.json:
         print(json.dumps(result, indent=2))
     else:
         if "error" in result:
-            print(f"❌ {result['error']}")
+            print(f"FAIL: {result['error']}")
             return
-        
-        print(f"🎯 Modelo Selecionado: {result['selected_model']} ({result['alias']})")
+
+        print(f" Modelo Selecionado: {result['selected_model']} ({result['alias']})")
         print(f"   Tier: {result['tier']}")
         print(f"   Complexidade: {result['complexity_score']}/10")
         print(f"   Tokens estimados: {result['estimated_tokens']:,}")
         print(f"   Custo estimado: ${result['estimated_cost_usd']:.6f}")
         print(f"   Reasoning: {result['reasoning']}")
-        print(f"\n🔄 Alternativas:")
+        print(f"\n Alternativas:")
         for alt in result['alternatives']:
             print(f"  - {alt['alias']} ({alt['model']}) - {alt['tier']}")
 

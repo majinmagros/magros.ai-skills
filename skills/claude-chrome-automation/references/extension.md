@@ -1,4 +1,4 @@
-# Chrome Extension — manifest.json + content.js (ponte extension ↔ agent)
+# Chrome Extension — manifest.json + content.js (ponte extension  agent)
 
 ```javascript
 // chrome-extension/manifest.json

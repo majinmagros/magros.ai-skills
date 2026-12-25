@@ -153,7 +153,7 @@ const vid = Video({ ..., duration: 5 })
 
 **Cause**: Not enough credits for the requested generation.
 
-**Fix**: 
+**Fix**:
 - Check balance: `GET https://api.varg.ai/v2/billing/balance` (the `available` field)
 - Estimate before running: `POST /v2/estimate` with the same body
 - Use cheaper models (see [models.md](models.md))

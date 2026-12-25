@@ -90,9 +90,9 @@ def generate_connectors_config() -> Dict[str, Any]:
     return {
         "connectors": {
             "enabled": [c["id"] for c in get_all_connectors() if c["priority"] in ["priority_1", "priority_2"]],
-            "available": {c["id"]: {"name": c["name"], "description": c["description"], "category": c["category"]} 
+            "available": {c["id"]: {"name": c["name"], "description": c["description"], "category": c["category"]}
                           for c in get_all_connectors()},
-            "mcp_servers": {c["id"]: {"name": c["name"], "description": c["description"]} 
+            "mcp_servers": {c["id"]: {"name": c["name"], "description": c["description"]}
                             for c in CONNECTORS["mcp_servers"]}
         }
     }
@@ -102,12 +102,12 @@ def print_connectors_table() -> None:
     print("\n=== CONECTORES RECOMENDADOS ===\n")
     for priority in ["priority_1", "priority_2", "priority_3"]:
         connectors = CONNECTORS[priority]
-        print(f"📌 {priority.replace('_', ' ').upper()}:")
+        print(f" {priority.replace('_', ' ').upper()}:")
         for c in connectors:
             print(f"  • {c['name']} ({c['id']}) - {c['description']}")
         print()
-    
-    print("🔧 MCP SERVERS:")
+
+    print(" MCP SERVERS:")
     for c in CONNECTORS["mcp_servers"]:
         print(f"  • {c['name']} ({c['id']}) - {c['description']}")
 
@@ -121,21 +121,21 @@ def setup_connectors_interactive() -> None:
     print("  3. Selecione os conectores desejados")
     print()
     print_connectors_table()
-    
-    print("\n📋 PRIORIDADE 1 (Configure primeiro):")
+
+    print("\n PRIORIDADE 1 (Configure primeiro):")
     print("  • gmail - Email triage, draft responses, search")
     print("  • google_calendar - Schedule optimization, conflict detection")
     print()
-    print("📌 PRIORIDADE 2:")
+    print(" PRIORIDADE 2:")
     print("  • google_drive - File access, folder org, sharing")
     print("  • notion - Knowledge base, project docs, wiki")
     print()
-    print("📌 PRIORIDADE 3:")
+    print(" PRIORIDADE 3:")
     print("  • github - Code access, PR reviews, issues")
     print("  • linear - Task management, sprint planning")
     print("  • slack - Notifications, team communication")
     print()
-    print("🔧 MCP SERVERS:")
+    print(" MCP SERVERS:")
     print("  • filesystem - Local file operations")
     print("  • postgres - Database queries")
     print("  • redis - Cache inspection")
@@ -185,21 +185,21 @@ def main():
     parser.add_argument("--apply", action="store_true", help="Aplica patch no settings.json (backup automático)")
     parser.add_argument("--output", help="Arquivo de saída para patch JSON")
     args = parser.parse_args()
-    
+
     if args.list:
         print_connectors_table()
         return
-    
+
     if args.generate_settings:
         patch = generate_settings_patch()
         if args.output:
             with open(args.output, 'w', encoding='utf-8') as f:
                 json.dump(patch, f, indent=2, ensure_ascii=False)
-            print(f"✅ Patch salvo em: {args.output}")
+            print(f"PASS: Patch salvo em: {args.output}")
         else:
             print(json.dumps(patch, indent=2, ensure_ascii=False))
         return
-    
+
     if args.apply:
         settings = load_settings()
         patch = generate_settings_patch()
@@ -214,17 +214,17 @@ def main():
             for hook in hooks:
                 if hook["command"] not in existing_commands:
                     settings["hooks"][event].append(hook)
-        
+
         # Backup
         backup_path = get_claude_settings_path().with_suffix(".json.backup")
         import shutil
         shutil.copy2(get_claude_settings_path(), backup_path)
-        print(f"📦 Backup salvo em: {backup_path}")
-        
+        print(f" Backup salvo em: {backup_path}")
+
         save_settings(settings)
-        print("✅ Settings.json atualizado com hooks recomendados")
+        print("PASS: Settings.json atualizado com hooks recomendados")
         return
-    
+
     # Default: mostra ajuda
     parser.print_help()
 

@@ -49,8 +49,8 @@ node scripts/cli.js fast-mode-check                     # guardrails do fast mod
 
 | Claim | Fonte | Status |
 |---|---|---|
-| Sub-agents 7x tokens / context isolation / multiplier | Anthropic Docs | ✅ |
-| Fast mode API credits / uncached penalty / cache rebuild | Simon Scrapes Video | ✅ |
+| Sub-agents 7x tokens / context isolation / multiplier | Anthropic Docs | PASS: |
+| Fast mode API credits / uncached penalty / cache rebuild | Simon Scrapes Video | PASS: |
 
 ## Checklist de Entrega
 

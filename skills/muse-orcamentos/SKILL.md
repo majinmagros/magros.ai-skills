@@ -56,7 +56,7 @@ Sem esses 4 itens o fornecedor não responde — ou responde pedindo tudo de nov
 - **Não compartilhe dados sensíveis**: endereço exato, CPF, dados
   bancários não vão no e-mail de cotação.
 - **Disponibilidade**: o envio via e-mail do próprio Muse (Muse Mail)
-  **não estava disponível no Brasil** na gravação do vídeo (2026-12-03).
+**não estava disponível no Brasil** na gravação do vídeo (2026-12-03).
   Se indisponível, envie da sua conta conectada e registre de onde saiu.
 
 ## Exemplo

@@ -3,10 +3,10 @@
 **定位：** Veo 3.1 與 Sora 2 起，AI 影片原生支援同步音訊。音效設計不再是後期事，而是 prompt 層級的決策。本檔教你寫出「有聲如見」的 prompt。
 
 **適用平台：**
-- ✅ **Veo 3.1** — 目前原生音訊最強 (對白 + SFX + 配樂同步)
-- ✅ **Sora 2** — 近年加入原生音訊，畫面一致性最好
-- ✅ **Vidu Q3** — 16 秒原生音視訊
-- ⚠️ **Kling / Seedance / Runway** — 尚無原生音訊 (要後期補)
+- PASS: **Veo 3.1** — 目前原生音訊最強 (對白 + SFX + 配樂同步)
+- PASS: **Sora 2** — 近年加入原生音訊，畫面一致性最好
+- PASS: **Vidu Q3** — 16 秒原生音視訊
+- WARNING: **Kling / Seedance / Runway** — 尚無原生音訊 (要後期補)
 
 ---
 
@@ -112,7 +112,7 @@ SFX: muffled footsteps approaching on wet pavement.
 
 ### SFX 分類詞庫
 
-#### 🌧️ 天氣 / 自然
+#### 天氣 / 自然
 | 聲音 | 寫法 |
 |---|---|
 | 雷 | `distant thunder`, `sudden thunderclap`, `rolling thunder` |
@@ -122,7 +122,7 @@ SFX: muffled footsteps approaching on wet pavement.
 | 火 | `crackling fire`, `roaring flames`, `ember popping` |
 | 雪 | `muffled silence of snow`, `crunching footsteps on fresh snow` |
 
-#### 🏙️ 城市
+#### 城市
 | 聲音 | 寫法 |
 |---|---|
 | 車流 | `distant traffic hum`, `passing car whoosh`, `honking horn in distance` |
@@ -132,7 +132,7 @@ SFX: muffled footsteps approaching on wet pavement.
 | 施工 | `jackhammer in distance`, `construction banging` |
 | 廣播 | `indistinct PA announcement echoes` |
 
-#### 🏠 室內 / 日常
+#### 室內 / 日常
 | 聲音 | 寫法 |
 |---|---|
 | 門 | `heavy wooden door creaking open`, `modern door click shut`, `glass door swish` |
@@ -142,7 +142,7 @@ SFX: muffled footsteps approaching on wet pavement.
 | 紙 | `paper rustling`, `page turn`, `paper being torn` |
 | 杯碗 | `glass clinking`, `ceramic cup set on wood`, `liquid pouring into a glass` |
 
-#### 🔫 武器 / 戰鬥
+#### 武器 / 戰鬥
 | 聲音 | 寫法 |
 |---|---|
 | 槍 | `single gunshot echo`, `rapid gunfire`, `bullet whizzing past` |
@@ -150,7 +150,7 @@ SFX: muffled footsteps approaching on wet pavement.
 | 爆炸 | `distant explosion rumble`, `close-up detonation boom` |
 | 拳腳 | `solid punch impact with breath out`, `sneaker squeak on mat` |
 
-#### 🐾 動物
+#### 動物
 | 聲音 | 寫法 |
 |---|---|
 | 狗 | `distant dog bark`, `puppy whimpering`, `large dog growling` |
@@ -158,7 +158,7 @@ SFX: muffled footsteps approaching on wet pavement.
 | 鳥 | `dawn chorus`, `single crow call`, `owl hoot` |
 | 蟲 | `crickets chirping at night`, `cicadas buzzing`, `buzzing fly` |
 
-#### 🎬 電影感 SFX
+#### 電影感 SFX
 | 聲音 | 寫法 |
 |---|---|
 | Whoosh 轉場 | `sudden whoosh pass` |
@@ -222,9 +222,9 @@ full orchestral swell on the reveal (6-9s), then sudden drop to silence
 
 ### 配樂版權注意
 
-**⚠️ 不要寫具體曲名或藝人名：**
-- ❌ `Soundtrack: Radiohead's "Creep"` (侵權風險)
-- ✅ `Soundtrack: melancholic alternative rock in the spirit of 1990s Radiohead`
+**WARNING: 不要寫具體曲名或藝人名：**
+- FAIL: `Soundtrack: Radiohead's "Creep"` (侵權風險)
+- PASS: `Soundtrack: melancholic alternative rock in the spirit of 1990s Radiohead`
 
 AI 模型理解「風格」而不需要「真歌」。寫風格安全又有效。
 
@@ -357,12 +357,12 @@ shallow depth of field isolating Chef Lin's hands.
 
 | 平台 | 音訊支援 | Prompt 做法 |
 |---|---|---|
-| Veo 3.1 | ✅ 完整 (對白/SFX/BGM) | 全寫在 prompt，模型自動合成 |
-| Sora 2 | ✅ 完整，對白稍弱於 Veo | 同上，對白關鍵場景多跑幾次 |
-| Vidu Q3 | ✅ 環境音 + 物件音效 (對白弱) | SFX 寫詳細，對白去 Veo |
-| Kling 2.6 Pro | ⚠️ 部分 (lipsync 要上傳音訊) | 視覺 prompt only，後期補音 |
-| Seedance 1.0 Pro | ❌ 無原生音訊 | 後期用 Suno 配樂 + freesound 補 SFX |
-| Runway Gen-4 | ❌ 無原生音訊 | 同上 |
+| Veo 3.1 | PASS: 完整 (對白/SFX/BGM) | 全寫在 prompt，模型自動合成 |
+| Sora 2 | PASS: 完整，對白稍弱於 Veo | 同上，對白關鍵場景多跑幾次 |
+| Vidu Q3 | PASS: 環境音 + 物件音效 (對白弱) | SFX 寫詳細，對白去 Veo |
+| Kling 2.6 Pro | WARNING: 部分 (lipsync 要上傳音訊) | 視覺 prompt only，後期補音 |
+| Seedance 1.0 Pro | FAIL: 無原生音訊 | 後期用 Suno 配樂 + freesound 補 SFX |
+| Runway Gen-4 | FAIL: 無原生音訊 | 同上 |
 
 ### 後期補音訊的替代路徑
 

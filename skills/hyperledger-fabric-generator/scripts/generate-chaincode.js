@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * generate-chaincode.js — Generate chaincode templates (Go/Node.js).
- * 
+ *
  * Uso: node scripts/generate-chaincode.js --name assettransfer --lang golang
  */
 
@@ -78,7 +78,7 @@ func main() {
 function generateJSChaincode(config) {
     const methods = config.functions.map(f => {
         const camel = f.charAt(0).toLowerCase() + f.slice(1);
-        const params = f.includes('Create') || f.includes('Update') 
+        const params = f.includes('Create') || f.includes('Update')
             ? 'id, color, size, owner, appraisedValue'
             : f.includes('Read') || f.includes('Delete') || f.includes('Transfer')
             ? 'id' + (f === 'TransferAsset' ? ', newOwner' : '')
@@ -132,27 +132,27 @@ function generateCollectionsConfig(config) {
 
 function main() {
     const config = parseArgs();
-    
+
     console.log(`Generating chaincode: ${config.name} (${config.lang})`);
-    
+
     if (config.lang === 'golang' || config.lang === 'go') {
         const content = generateGoChaincode(config);
         fs.writeFileSync(`${config.name}.go`, content, 'utf8');
-        console.log(`✅ Generated ${config.name}.go`);
+        console.log(`PASS: Generated ${config.name}.go`);
     } else if (config.lang === 'javascript' || config.lang === 'node' || config.lang === 'js') {
         const content = generateJSChaincode(config);
         fs.writeFileSync(`${config.name}.js`, content, 'utf8');
-        console.log(`✅ Generated ${config.name}.js`);
+        console.log(`PASS: Generated ${config.name}.js`);
     } else {
         console.error('Unsupported language:', config.lang);
         process.exit(1);
     }
-    
+
     // Generate collections config if needed
     if (config.privateData) {
         const collections = generateCollectionsConfig(config);
         fs.writeFileSync('collections_config.json', collections, 'utf8');
-        console.log('✅ Generated collections_config.json');
+        console.log('PASS: Generated collections_config.json');
     }
 }
 

@@ -1,7 +1,7 @@
 # Site Profile: Suno v5
 
 **URL:** `https://suno.com/`
-**驗證狀態:** ✅ 2026-04-20 Phase 1-6 實測 (免費 hao0321 帳號 50 credits，跑《夜貓》10 credits/2 songs，v4.5-all model)
+**驗證狀態:** PASS: 2026-04-20 Phase 1-6 實測 (免費 hao0321 帳號 50 credits，跑《夜貓》10 credits/2 songs，v4.5-all model)
 **平台類型:** AI 音樂生成 (2026-04 主力 v5)
 **Stack:** React，Style / Lyrics 兩個獨立欄位
 
@@ -64,14 +64,14 @@ https://suno.com/        ← 對話模式
 
 **專業音樂人級寫法** (實測有效)：
 ```
-Intimate lo-fi bedroom pop ballad in C minor, 68 BPM, melancholic yet 
-hopeful, dual-tracked breathy female lead with subtle male harmony on 
-chorus, muted Rhodes MK II electric piano, fingerpicked nylon-string 
-acoustic guitar, analog tape saturation with subtle vinyl crackle, 
-brushed kit with ghost snares only on chorus, upright double bass with 
-audible fret noise, ambient city night field recording, warm saturated 
-tube compression, wide stereo field with mono bass, side-chained pad 
-swells on chorus, midnight blue tonal mood, late-night radio aesthetic, 
+Intimate lo-fi bedroom pop ballad in C minor, 68 BPM, melancholic yet
+hopeful, dual-tracked breathy female lead with subtle male harmony on
+chorus, muted Rhodes MK II electric piano, fingerpicked nylon-string
+acoustic guitar, analog tape saturation with subtle vinyl crackle,
+brushed kit with ghost snares only on chorus, upright double bass with
+audible fret noise, ambient city night field recording, warm saturated
+tube compression, wide stereo field with mono bass, side-chained pad
+swells on chorus, midnight blue tonal mood, late-night radio aesthetic,
 no auto-tune, no 808 drums, no EDM drops
 ```
 
@@ -84,17 +84,17 @@ no auto-tune, no 808 drums, no EDM drops
 - 可填中文 (實測「夜貓」✓)
 
 ### Phase 6 — More Options (未展開詳測)
-- ⏳ 展開後預計可設 Instrumental / Persona / Weirdness / Exclude styles 等
+- 展開後預計可設 Instrumental / Persona / Weirdness / Exclude styles 等
 
 ### Phase 7 — Create 送出
 **按鈕：** 底部大 Create 按鈕 (紫紅 gradient)，座標 ~(371, 585)
 **下方文字：** "This will use **10 credits** to generate **2 songs**" (v4.5-all 免費 tier)
-**送出後：** 按鈕變旋轉圖示 🔄，Suno 開始生成 2 版
+**送出後：** 按鈕變旋轉圖示 ，Suno 開始生成 2 版
 **等待：** v4.5-all 約 30-90 秒
 
 ### Phase 8 — 成品 + 試聽 + 下載 (2026-04-20 實測中)
 
-**🎁 免費 tier 行銷機制 (發現)：** 送出 `v4.5-all` 生 2 首後，Suno **額外附贈 2 首 `v5.5 Preview`** 同 prompt 的試聽片段 (1:08 秒)。這些 v5.5 Preview 旁有 `Upgrade for full song` 按鈕 — **只能試聽，要升級 Pro 才能下載完整版**。意義：免費帳號能**即刻感受** v5.5 品質，是 Suno 的 upsell 策略。
+**免費 tier 行銷機制 (發現)：** 送出 `v4.5-all` 生 2 首後，Suno **額外附贈 2 首 `v5.5 Preview`** 同 prompt 的試聽片段 (1:08 秒)。這些 v5.5 Preview 旁有 `Upgrade for full song` 按鈕 — **只能試聽，要升級 Pro 才能下載完整版**。意義：免費帳號能**即刻感受** v5.5 品質，是 Suno 的 upsell 策略。
 
 **Workspaces 列表：**
 - 新作品插在列表最頂 (Newest 排序)
@@ -102,22 +102,22 @@ no auto-tune, no 808 drums, no EDM drops
   - 左側封面 (loading 狀態是動畫圈)
   - 歌名 + model tag (v4.5-all / v5.5 Preview)
   - Style prompt 片段 (description 列)
-  - 🖤 愛心 / 👎 / 📤 分享 icons
+  -  愛心 /  /  分享 icons
   - ⋯ 更多選項按鈕 (右側)
 - 列表每 4-5 秒自動 refresh (生成完進度 icon 會變封面)
 
 **試聽 (實測)：** 點封面圖 → 底部固定播放器出現：
 - 左下：封面縮圖 + 歌名「夜貓」+ 作者「Hao0321」
-- 中央：🔀 shuffle / ⏮ prev / **⏸ play/pause (粉色 active)** / ⏭ next / 🔁 repeat
+- 中央： shuffle /  prev / ** play/pause (粉色 active)** / SKIPPED: next /  repeat
 - 進度條：當前時間 / 總長 (例 0:59 / 5:17)
-- 右下：📝 lyrics / 👍 / 👎 / 💬 / 📤 share / ⋯ / 🔊 volume
+- 右下： lyrics /  /  /  /  share / ⋯ /  volume
 
 **⋯ 選單 (row 右側 ~1513, 145) 展開完整選項：**
 | 選項 | 免費可用？ |
 |---|---|
 | Remix/Edit (submenu) | ✓ |
 | Create (submenu) | ✓ |
-| **Get Stems** | ⛔ **Pro 專屬** (v4.5-all 免費無分軌) |
+| **Get Stems** |  **Pro 專屬** (v4.5-all 免費無分軌) |
 | Add to Queue | ✓ |
 | Add to Playlist | ✓ |
 | Move to Workspace | ✓ |
@@ -133,9 +133,9 @@ no auto-tune, no 808 drums, no EDM drops
 **Download submenu：**
 | 格式 | 可用性 |
 |---|---|
-| 🎵 **MP3 Audio** | ✅ 免費可下 |
-| 🎵 **WAV Audio** | ⛔ **Pro 專屬** (無損音訊) |
-| 🎬 **Video** | ⛔ **Pro 專屬** (Suno 自動生成配圖/動畫) |
+|  **MP3 Audio** | PASS: 免費可下 |
+|  **WAV Audio** |  **Pro 專屬** (無損音訊) |
+|  **Video** |  **Pro 專屬** (Suno 自動生成配圖/動畫) |
 
 **免費 tier 實際可拿到：** MP3 音檔 (完整歌曲長度 4-5 分鐘)。要 stems / WAV / video → 升級 Pro。
 
@@ -157,7 +157,7 @@ no auto-tune, no 808 drums, no EDM drops
 | 頂部 Simple / Advanced 切換 | (304, 27) / (356, 27) |
 | 右上 Model 下拉 (v4.5-all ▾) | (480, 27) |
 | Lyrics textbox | ref_93 (動態) — 中央上方 |
-| Lyrics 清空按鈕 (🗑 icon) | 標題列右側 |
+| Lyrics 清空按鈕 ( icon) | 標題列右側 |
 | Styles textbox | ref_102 (動態) — Lyrics 下方 |
 | Song Title textbox | ref_166 (底部) |
 | More Options 折疊按鈕 | ~(342, 437) |
@@ -175,7 +175,7 @@ no auto-tune, no 808 drums, no EDM drops
 - 作品：《夜貓》— 深夜鳥 IP 的主題曲
 - Prompt：見 Memory `asset-library.md` 的 @深夜鳥-少女 配套
 - 消耗：10 credits / 2 songs
-- 結果：⏳ 待 Phase 8 驗證
+- 結果： 待 Phase 8 驗證
 
 ---
 
@@ -209,7 +209,7 @@ no auto-tune, no 808 drums, no EDM drops
 
 ---
 
-## 6. 🔥 SPEED OPTIMIZATION (2026-04-20 慘痛教訓)
+## 6.  SPEED OPTIMIZATION (2026-04-20 慘痛教訓)
 
 **痛點：** 5 首歌跑 15 分鐘 + 3.9k token，user 罵「垃圾」。
 
@@ -225,8 +225,8 @@ no auto-tune, no 808 drums, no EDM drops
 
 **每首 7 calls：**
 ```
-1. left_click (437, 156)    → 點 Lyrics 區的 🗑 icon (清空)
-2. left_click (437, 327)    → 點 Styles 區的 🗑 icon (清空)
+1. left_click (437, 156)    → 點 Lyrics 區的  icon (清空)
+2. left_click (437, 327)    → 點 Styles 區的  icon (清空)
 3. left_click (340, 380)    → focus Style textarea
 4. type <style prompt>       → 一次貼完 (含 BPM/Key/樂器/negative)
 5. left_click (340, 220)    → focus Lyrics textarea
@@ -235,10 +235,10 @@ no auto-tune, no 808 drums, no EDM drops
 ```
 
 **禁忌：**
-- ❌ 中間不要 screenshot — Suno UI 座標穩定 (1568×708)，不用驗證
-- ❌ 不要 TodoWrite 每首 — 5 首是 chain，跑完一次更新就好
-- ❌ 不要寫 50 行歌詞 — 流行歌標準 = Intro + V1 + PC + C + V2 + C + Bridge + Final C + Outro = ~25 行
-- ❌ 不要 triple_click + Ctrl+A + Delete — 直接點 🗑 icon 一鍵清空
+- FAIL: 中間不要 screenshot — Suno UI 座標穩定 (1568×708)，不用驗證
+- FAIL: 不要 TodoWrite 每首 — 5 首是 chain，跑完一次更新就好
+- FAIL: 不要寫 50 行歌詞 — 流行歌標準 = Intro + V1 + PC + C + V2 + C + Bridge + Final C + Outro = ~25 行
+- FAIL: 不要 triple_click + Ctrl+A + Delete — 直接點  icon 一鍵清空
 
 **驗證點 (僅 2 次)：**
 - 第 1 首送出後 1 張 screenshot 確認 credits 扣了 + 新 entry 出現
@@ -246,7 +246,7 @@ no auto-tune, no 808 drums, no EDM drops
 
 **預期效能：** 5 首歌 < 5 分鐘 + < 1.5k token (節省 70%)
 
-**陷阱：** Style/Lyrics 欄左上有 ↩(undo) / 📌 (pin) / 🗑 (trash) / 🪄 (magic) icons
-- Lyrics 🗑 icon 約 (437, 156)
-- Styles 🗑 icon 約 (437, 327)
+**陷阱：** Style/Lyrics 欄左上有 (undo) /  (pin) /  (trash) /  (magic) icons
+- Lyrics  icon 約 (437, 156)
+- Styles  icon 約 (437, 327)
 - 點下去會立刻清空整個欄位，不彈確認 (✓ 安全)

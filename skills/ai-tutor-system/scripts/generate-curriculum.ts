@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * generate-curriculum.ts — Gera currículo adaptativo a partir de fontes confiáveis.
- * 
+ *
  * Uso: npx ts-node scripts/generate-curriculum.ts <domain>
  */
 
@@ -38,8 +38,8 @@ interface Curriculum {
 }
 
 async function generateCurriculum(domain: string): Promise<Curriculum> {
-  console.log(`🔍 Gerando currículo para: ${domain}`);
-  
+  console.log(` Gerando currículo para: ${domain}`);
+
   // Fontes base por domínio (em produção, buscar via web_search)
   const domainSources: Record<string, string[]> = {
     cybersecurity: [
@@ -187,7 +187,7 @@ async function main() {
   const domainDir = join(homedir(), 'ai-tutors', domain);
 
   if (!existsSync(join(domainDir, 'config.json'))) {
-    console.error(`❌ Domínio "${domain}" não configurado. Rode setup-tutor primeiro.`);
+    console.error(`FAIL: Domínio "${domain}" não configurado. Rode setup-tutor primeiro.`);
     process.exit(1);
   }
 
@@ -195,9 +195,9 @@ async function main() {
   const outputPath = join(domainDir, 'curriculum.json');
   writeFileSync(outputPath, JSON.stringify(curriculum, null, 2), 'utf8');
 
-  console.log(`✅ Currículo salvo: ${outputPath}`);
-  console.log(`📚 ${curriculum.phases.length} fases, ${curriculum.totalEstimatedHours}h estimadas`);
-  console.log(`📖 Fontes: ${curriculum.sources.length}`);
+  console.log(`PASS: Currículo salvo: ${outputPath}`);
+  console.log(` ${curriculum.phases.length} fases, ${curriculum.totalEstimatedHours}h estimadas`);
+  console.log(` Fontes: ${curriculum.sources.length}`);
 }
 
 main().catch(err => {

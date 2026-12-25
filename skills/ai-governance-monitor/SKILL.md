@@ -38,11 +38,11 @@ Monitora **governança de IA**: **UN Human Rights** (existential risk), **regula
 
 | Claim | Status | Fonte |
 |---|---|---|
-| Volker Türk (UN): "existential risk" statement | ✅ | UN Human Rights Council, jul/2026 |
-| Harmonized regulations push | ✅ | UN AI Advisory Body |
-| Supply chain red lines | ✅ | Volker Türk statement |
-| Corporate pressure: Anthropic, OpenAI, Google | ✅ | Video + UN statements |
-| Mistral €3B raise, sovereignty argument | ✅ | Mistral press release |
+| Volker Türk (UN): "existential risk" statement | PASS: | UN Human Rights Council, jul/2026 |
+| Harmonized regulations push | PASS: | UN AI Advisory Body |
+| Supply chain red lines | PASS: | Volker Türk statement |
+| Corporate pressure: Anthropic, OpenAI, Google | PASS: | Video + UN statements |
+| Mistral €3B raise, sovereignty argument | PASS: | Mistral press release |
 
 ---
 

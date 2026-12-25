@@ -166,8 +166,8 @@ eval_suite = client.evals.create(name="pre-migration-baseline")
 
 # 2. Avoid hyper-optimization per model family
 # 3. Hedge NEW FAILURE MODES per family:
-#    - GPT-5 series: mais "AI telltale signs" (em dashes, sentence structures)
-#    - Nova família: testar gotchas específicos antes de otimizar prompts
+# - GPT-5 series: mais "AI telltale signs" (em dashes, sentence structures)
+# - Nova família: testar gotchas específicos antes de otimizar prompts
 
 # 4. Cost attribution: fine-grained telemetry
 cost_breakdown = client.usage.breakdown(

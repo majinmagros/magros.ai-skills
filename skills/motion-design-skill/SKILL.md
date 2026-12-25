@@ -58,7 +58,7 @@ import Lottie from 'lottie-react';
 
 ## Regras de ouro (anti-patterns a evitar)
 
-| ❌ Erro comum | ✅ Padrão correto |
+| FAIL: Erro comum | PASS: Padrão correto |
 |---|---|
 | `renderer: 'canvas'` sem necessidade | `renderer: 'svg'` (vetorial, acessível, escalável) |
 | Sem `animation.destroy()` no unmount | Cleanup obrigatório no `useEffect` return / `beforeunload` |

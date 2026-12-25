@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * setup-tutor.ts — Wizard interativo para configurar novo tutor IA.
- * 
+ *
  * Uso: npx ts-node scripts/setup-tutor.ts
  *      ou: node scripts/setup-tutor.js (após build)
  */
@@ -152,9 +152,9 @@ async function main() {
   // 11. Criar agent template para o harness
   await createAgentTemplate(domain, harness, profile);
 
-  console.log('\n✅ Configuração salva!');
-  console.log(`📁 Diretório: ${domainDir}`);
-  console.log(`📄 Config: ${configPath}`);
+  console.log('\nPASS: Configuração salva!');
+  console.log(` Diretório: ${domainDir}`);
+  console.log(` Config: ${configPath}`);
   console.log('\nPróximos passos:');
   console.log('  1. npx ai-tutor curriculum   # Gerar roadmap');
   console.log('  2. npx ai-tutor next         # Próxima aula');
@@ -173,7 +173,7 @@ async function createAgentTemplate(domain: string, harness: string, profile: Stu
 
   const fullPath = join(process.cwd(), templatePath);
   if (existsSync(fullPath)) {
-    console.log(`  ⚠ ${templatePath} já existe, pulando`);
+    console.log(`  WARNING: ${templatePath} já existe, pulando`);
     return;
   }
 
@@ -217,12 +217,12 @@ tools:
   - bash
   - web_search
 system_prompt: |
-  You are an expert tutor for ${domain}. 
+  You are an expert tutor for ${domain}.
   Student: level=${profile.level}, goal=${profile.goal}, daily_minutes=${profile.dailyMinutes}.
-  
+
   Pipeline:
   1. Assess → 2. Curriculum → 3. Lessons → 4. Feynman → 5. Flashcards (FSRS) → 6. Tracking
-  
+
   Rules:
   - Concrete before abstract
   - Feynman validation required before flashcards
@@ -237,7 +237,7 @@ system_prompt: |
     mkdirSync(templateDir, { recursive: true });
   }
   writeFileSync(fullPath, content, 'utf8');
-  console.log(`  ✅ Template criado: ${templatePath}`);
+  console.log(`  PASS: Template criado: ${templatePath}`);
 }
 
 main().catch(err => {

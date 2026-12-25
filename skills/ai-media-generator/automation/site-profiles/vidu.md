@@ -1,9 +1,9 @@
 # Site Profile: Vidu
 
 **URL:** `https://www.vidu.com/` (國際) / `https://www.vidu.studio/` (中國)
-**驗證狀態:** ⏳ 未驗證 (stub — 操作時請邊做邊補)
+**驗證狀態:**  未驗證 (stub — 操作時請邊做邊補)
 **平台類型:** 生影片 (生數科技 ShengShu，多 reference 強)
-**Stack:** ⏳ 待確認 (可能 React + 中國區優化)
+**Stack:**  待確認 (可能 React + 中國區優化)
 
 ---
 
@@ -29,24 +29,24 @@
 ## 2. 主流程 Phase-by-phase (待實際操作補)
 
 ### Phase 0 — 登入 / 首頁
-- ⏳ 國際版 vs 中國版 (vidu.com / vidu.studio)
-- ⏳ 中國區登入可能需手機號 + 簡訊
-- ⏳ 代幣顯示位置
+- 國際版 vs 中國版 (vidu.com / vidu.studio)
+- 中國區登入可能需手機號 + 簡訊
+- 代幣顯示位置
 
 ### Phase 1 — Q3 Reference-to-Video
-- ⏳ 上傳 1-7 張 ref (角色 / 場景 / 物件 / 風格)
-- ⏳ 每張 ref 是否能 tag 角色 (`@A` / `@B`)
-- ⏳ Prompt textbox 位置
-- ⏳ Duration: 16s 固定？還是可選
+- 上傳 1-7 張 ref (角色 / 場景 / 物件 / 風格)
+- 每張 ref 是否能 tag 角色 (`@A` / `@B`)
+- Prompt textbox 位置
+- Duration: 16s 固定？還是可選
 
 ### Phase 2 — Q3 Multi-Entity
-- ⏳ 多 character 一起入鏡的設定
-- ⏳ 角色互動描述
+- 多 character 一起入鏡的設定
+- 角色互動描述
 
 ### Phase 3 — 等待 + 下載
-- ⏳ 16s 含音訊的 generation 時長
-- ⏳ 結果預覽 + 下載
-- ⏳ 是否能 Extend
+- 16s 含音訊的 generation 時長
+- 結果預覽 + 下載
+- 是否能 Extend
 
 ---
 
@@ -54,18 +54,18 @@
 
 | 階段 / 功能 | 成本 | 驗證 |
 |---|---|---|
-| Q3 16s 含音 | ? credits | ⏳ |
-| Q3 Multi-Entity | ? credits | ⏳ |
-| 1.5 短片 | ? credits | ⏳ |
-| 月訂閱 | ? | ⏳ |
+| Q3 16s 含音 | ? credits |  |
+| Q3 Multi-Entity | ? credits |  |
+| 1.5 短片 | ? credits |  |
+| 月訂閱 | ? |  |
 
 ---
 
 ## 4. Click 策略備註 (待補)
 
-- ⏳ ref 穩定度
-- ⏳ 中國區 UI 可能不同
-- ⏳ Selected state 視覺
+- ref 穩定度
+- 中國區 UI 可能不同
+- Selected state 視覺
 
 ---
 
@@ -73,9 +73,9 @@
 
 | Toast / Modal | 意義 | 對策 |
 |---|---|---|
-| ⏳ 配額用完 | 付費牆 | 停手提示 |
-| ⏳ Ref 圖太多 (>7) | 上限 | 減少 |
-| ⏳ Content moderation | 中國區 | 改 prompt |
+|  配額用完 | 付費牆 | 停手提示 |
+|  Ref 圖太多 (>7) | 上限 | 減少 |
+|  Content moderation | 中國區 | 改 prompt |
 
 ---
 
@@ -93,22 +93,22 @@
 
 ## 7. Workspace / 檔案保存機制 (待補)
 
-- ⏳ Library 永久保存？
-- ⏳ 公開 / 私人切換
-- ⏳ 下載格式
+- Library 永久保存？
+- 公開 / 私人切換
+- 下載格式
 
 ---
 
 ## 8. 未驗證但值得注意 (下次操作補)
 
-- ⏳ Q3 16s 是否真含原生音訊 (對話 / 音效 / BGM)
-- ⏳ Multi-Entity 上限幾人
-- ⏳ Reference 圖是否能控制每張的影響權重
-- ⏳ 中國區與國際區帳號是否互通
+- Q3 16s 是否真含原生音訊 (對話 / 音效 / BGM)
+- Multi-Entity 上限幾人
+- Reference 圖是否能控制每張的影響權重
+- 中國區與國際區帳號是否互通
 
 ---
 
-## 9. ⚡ Chain Speed Optimization
+## 9.  Chain Speed Optimization
 
 ### 通用最佳 SOP
 
@@ -125,9 +125,9 @@
 ```
 
 **禁忌：**
-- ❌ 中間每生成後 screenshot
-- ❌ TodoWrite 每生成
-- ❌ 重複上傳同一張 ref (Library 應可重用)
+- FAIL: 中間每生成後 screenshot
+- FAIL: TodoWrite 每生成
+- FAIL: 重複上傳同一張 ref (Library 應可重用)
 
 **驗證點 (僅 2 次)：**
 - 第 1 生成後 1 screenshot 校準

@@ -56,7 +56,7 @@ falar com outro agente. MCP não substitui A2A e vice-versa.
 ## Passo a passo para expor/consumir A2A
 
 1. **Decida se A2A é o certo** — dois agentes independentes precisando
-   colaborar. Se é agente↔tool, use MCP. Se é sub-agente interno, use o
+   colaborar. Se é agentetool, use MCP. Se é sub-agente interno, use o
    framework nativo.
 2. **Escolha o SDK** oficial (Python, JavaScript, Java, C#/.NET, Go, Rust —
    repos `a2aproject/a2a-*`).
@@ -70,5 +70,5 @@ falar com outro agente. MCP não substitui A2A e vice-versa.
 Agente A (CRM) delega ao Agente B (faturamento, outro vendor):
 A → B: Task(submit, "emitir NF-e pedido #1234") → working (SSE) → completed
 B → A: Artifact(NF-e PDF + chave de acesso)
-Decisão: agente↔agente = A2A; se A precisasse só de uma API de NF-e = MCP
+Decisão: agenteagente = A2A; se A precisasse só de uma API de NF-e = MCP
 ```

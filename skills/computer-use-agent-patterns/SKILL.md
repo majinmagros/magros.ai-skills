@@ -40,10 +40,10 @@ Padrões **Computer Use API**: **OS World 72.6%** (vs 65.7%), screen reading, mo
 
 | Claim | Status | Fonte |
 |---|---|---|
-| OS World 2.0: 72.6% Astra vs 65.7% anterior | ✅ | OS World leaderboard |
-| 40min/task; 150k context window | ✅ | Benchmark + API docs |
-| Screen, mouse, keyboard, slide, drag-drop, function keys | ✅ | API capabilities |
-| Self-correction; 48 níveis "I'm Not a Robot" | ✅ | Video |
+| OS World 2.0: 72.6% Astra vs 65.7% anterior | PASS: | OS World leaderboard |
+| 40min/task; 150k context window | PASS: | Benchmark + API docs |
+| Screen, mouse, keyboard, slide, drag-drop, function keys | PASS: | API capabilities |
+| Self-correction; 48 níveis "I'm Not a Robot" | PASS: | Video |
 
 ---
 

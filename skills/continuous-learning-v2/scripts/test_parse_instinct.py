@@ -1150,8 +1150,8 @@ def test_remove_project_storage_blocks_root_itself(patch_globals):
 
 # ─────────────────────────────────────────────
 # Issue #2302 coverage:
-#   _normalize_remote_url, _promote_specific dry-run,
-#   projects delete/gc/merge, cmd_prune
+# _normalize_remote_url, _promote_specific dry-run,
+# projects delete/gc/merge, cmd_prune
 # ─────────────────────────────────────────────
 
 _normalize_remote_url = _mod._normalize_remote_url

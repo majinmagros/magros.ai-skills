@@ -44,12 +44,12 @@ def main():
     except Exception as e:
         print(f"Hook error: {e}", file=sys.stderr)
         return 1
-    
+
     # Extract relevant fields
     tool_name = data.get("tool", "")
     tool_input = data.get("tool_input", {})
     tool_result = data.get("tool_result", {})
-    
+
     # Build log entry
     entry = {
         "timestamp": datetime.utcnow().isoformat() + "Z",
@@ -62,17 +62,17 @@ def main():
             "output_preview": str(tool_result.get("output", ""))[:200] if tool_result.get("output") else None
         }
     }
-    
+
     # Add context
     if "session_id" in data:
         entry["session_id"] = data["session_id"]
     if "request_id" in data:
         entry["request_id"] = data["request_id"]
-    
+
     # Ensure log dir
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     rotate_log()
-    
+
     # Append JSONL
     try:
         with open(LOG_FILE, "a", encoding="utf-8") as f:
@@ -80,7 +80,7 @@ def main():
     except Exception as e:
         print(f"Log write error: {e}", file=sys.stderr)
         return 1
-    
+
     return 0
 
 if __name__ == "__main__":

@@ -86,9 +86,9 @@ def parse_test_output(desc: str, stdout: str, stderr: str) -> Tuple[int, int, Li
     """Parse test output for summary. Returns (passed, failed, failure_details)."""
     passed = failed = 0
     failures = []
-    
+
     output = stdout + "\n" + stderr
-    
+
     # Pytest
     if "pytest" in desc:
         for line in output.splitlines():
@@ -100,7 +100,7 @@ def parse_test_output(desc: str, stdout: str, stderr: str) -> Tuple[int, int, Li
                 if m: failed = int(m.group(1))
             if "FAILED" in line and "::" in line:
                 failures.append(line.strip())
-    
+
     # Jest/Vitest
     elif "jest" in desc or "vitest" in desc:
         for line in output.splitlines():
@@ -110,7 +110,7 @@ def parse_test_output(desc: str, stdout: str, stderr: str) -> Tuple[int, int, Li
                 if m: passed = int(m.group(1))
                 m = re.search(r"(\d+)\s+failed", line)
                 if m: failed = int(m.group(1))
-    
+
     # Go test
     elif "go test" in desc:
         for line in output.splitlines():
@@ -119,7 +119,7 @@ def parse_test_output(desc: str, stdout: str, stderr: str) -> Tuple[int, int, Li
             elif line.startswith("--- FAIL:"):
                 failed += 1
                 failures.append(line.strip())
-    
+
     # Cargo test
     elif "cargo test" in desc:
         for line in output.splitlines():
@@ -129,7 +129,7 @@ def parse_test_output(desc: str, stdout: str, stderr: str) -> Tuple[int, int, Li
                 if m: passed = int(m.group(1))
                 m = re.search(r"(\d+)\s+failed", line)
                 if m: failed = int(m.group(1))
-    
+
     # Generic fallback
     if passed == 0 and failed == 0:
         if "error" in output.lower() or "fail" in output.lower() or "FAIL" in output:
@@ -137,40 +137,40 @@ def parse_test_output(desc: str, stdout: str, stderr: str) -> Tuple[int, int, Li
             failures.append("Test output indicates failure (generic detection)")
         else:
             passed = 1
-    
+
     return passed, failed, failures
 
 def main():
     cwd = Path.cwd()
-    
+
     # Detect test runner
     cmd, desc = detect_test_runner(cwd)
     if not cmd:
-        print("⚠️  No test runner detected (no pytest.ini, package.json, Cargo.toml, go.mod, etc.)", file=sys.stderr)
+        print("WARNING:  No test runner detected (no pytest.ini, package.json, Cargo.toml, go.mod, etc.)", file=sys.stderr)
         print("   Skipping test enforcement. Add test config or create .claude/hooks/stop-run-tests.py custom.", file=sys.stderr)
         return 0  # PASS - no tests to run
-    
-    print(f"🧪 Running tests ({desc})...", file=sys.stderr)
-    
+
+    print(f" Running tests ({desc})...", file=sys.stderr)
+
     # Run tests
     exit_code, stdout, stderr = run_tests(cmd, cwd)
-    
+
     # Parse results
     passed, failed, failures = parse_test_output(desc, stdout, stderr)
-    
+
     if failed == 0 and exit_code == 0:
-        print(f"✅ All {passed} tests passed ({desc})", file=sys.stderr)
+        print(f"PASS: All {passed} tests passed ({desc})", file=sys.stderr)
         return 0  # PASS
-    
+
     # FAILURE - block conversation
-    print(f"❌ TESTS FAILED: {failed} failed, {passed} passed ({desc})", file=sys.stderr)
+    print(f"FAIL: TESTS FAILED: {failed} failed, {passed} passed ({desc})", file=sys.stderr)
     if failures:
         print("   Failures:", file=sys.stderr)
         for f in failures[:10]:  # Limit output
             print(f"     - {f}", file=sys.stderr)
         if len(failures) > 10:
             print(f"     ... and {len(failures) - 10} more", file=sys.stderr)
-    
+
     # Show relevant output
     if stdout:
         print("   STDOUT:", file=sys.stderr)
@@ -180,7 +180,7 @@ def main():
         print("   STDERR:", file=sys.stderr)
         for line in stderr.splitlines()[-20:]:
             print(f"     {line}", file=sys.stderr)
-    
+
     return 2  # BLOCK - force agent to fix
 
 if __name__ == "__main__":

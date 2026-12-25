@@ -51,7 +51,7 @@ class DebateResult:
     total_cost_usd: float
     timestamp: float
 
-def build_debate_prompt(thesis: str, previous_rounds: List[DebateRound], 
+def build_debate_prompt(thesis: str, previous_rounds: List[DebateRound],
                         is_first_round: bool, hidden_names: bool = True) -> str:
     """Build prompt for a debate round."""
     if is_first_round:
@@ -74,14 +74,14 @@ ARGUMENTS:
 - ...
 CONFIDENCE: XX%
 EVIDENCE_TO_CHANGE: ..."""
-    
+
     # Subsequent rounds
     prompt = f"DEBATE ROUND {len(previous_rounds) + 1}\n\nThesis: \"{thesis}\"\n\n"
     prompt += "Previous positions:\n"
     for r in previous_rounds:
         for alias, pos in r.positions.items():
             prompt += f"  {alias}: {pos.position[:200]}...\n"
-    
+
     if previous_rounds:
         last = previous_rounds[-1]
         if last.refutations:
@@ -94,7 +94,7 @@ EVIDENCE_TO_CHANGE: ..."""
                 prompt += f"  {alias}: {agr}\n"
         if last.changed_minds:
             prompt += f"\nChanged minds: {', '.join(last.changed_minds)}\n"
-    
+
     prompt += """
 Now, respond to the other positions. For each point you disagree with, provide a refutation.
 For points you agree with, state agreement.
@@ -107,7 +107,7 @@ AGREEMENTS:
 - [alias]: [what you agree with]
 CHANGED_MIND: [Yes/No] — if yes, new stance
 UPDATED_POSITION: [your updated position if changed, or "Unchanged"]"""
-    
+
     return prompt
 
 def check_consensus(positions: Dict[str, DebatePosition], threshold: float) -> bool:
@@ -124,31 +124,31 @@ async def run_debate(thesis: str, models: List[ModelConfig], settings: Settings,
     if builder_aliases:
         builders = [m for m in builders if m.alias in builder_aliases]
     builders = builders[:settings.max_parallel_builders]
-    
-    print(f"⚔️  Starting debate: \"{thesis}\"")
-    print(f"👥 Participants: {', '.join(m.alias for m in builders)}")
-    print(f"🔄 Max rounds: {max_rounds}\n")
-    
+
+    print(f"  Starting debate: \"{thesis}\"")
+    print(f" Participants: {', '.join(m.alias for m in builders)}")
+    print(f" Max rounds: {max_rounds}\n")
+
     rounds = []
     total_cost = 0.0
-    
+
     for round_num in range(1, max_rounds + 1):
         print(f"\n{'='*60}")
         print(f"ROUND {round_num}")
         print(f"{'='*60}")
-        
+
         is_first = (round_num == 1)
         prompt = build_debate_prompt(thesis, rounds, is_first)
-        
+
         # Query all builders in parallel
         tasks = [query_model(m, prompt) for m in builders]
         results = await asyncio.gather(*tasks)
-        
+
         # Parse positions
         positions = {}
         for r in results:
             if r.error:
-                print(f"❌ {r.alias} error: {r.error}")
+                print(f"FAIL: {r.alias} error: {r.error}")
                 continue
             # Simple parsing
             stance = "Nuanced"
@@ -158,14 +158,14 @@ async def run_debate(thesis: str, models: List[ModelConfig], settings: Settings,
                     stance = "Agree"
                 elif "disagree" in stance_line:
                     stance = "Disagree"
-            
+
             conf = 50
             if "CONFIDENCE:" in r.response:
                 try:
                     conf = int(r.response.split("CONFIDENCE:")[1].split("%")[0].strip())
                 except:
                     pass
-            
+
             positions[r.alias] = DebatePosition(
                 alias=r.alias,
                 position=r.response[:500],
@@ -173,24 +173,24 @@ async def run_debate(thesis: str, models: List[ModelConfig], settings: Settings,
             )
             print(f"  {r.alias}: {stance} ({conf}%)")
             total_cost += r.cost_usd
-        
+
         round_obj = DebateRound(round_num=round_num, positions=positions)
         rounds.append(round_obj)
-        
+
         # Check consensus
         if check_consensus(positions, settings.consensus_threshold):
-            print(f"\n✅ CONSENSUS REACHED in round {round_num}!")
+            print(f"\nPASS: CONSENSUS REACHED in round {round_num}!")
             break
-        
+
         # Build refutations/agreements for next round (simplified)
         # In real implementation, would parse REFUTATIONS/AGREEMENTS from responses
         # For now, just continue
-    
+
     # Final statements
     print(f"\n{'='*60}")
     print("FINAL STATEMENTS")
     print(f"{'='*60}")
-    
+
     final_positions = {}
     for m in builders:
         final_prompt = f"""Debate on: "{thesis}"
@@ -203,12 +203,12 @@ Your final stance:"""
         final_positions[m.alias] = result.response[:300]
         print(f"  {m.alias}: {result.response[:200]}...")
         total_cost += result.cost_usd
-    
+
     consensus = check_consensus(
         {k: DebatePosition(alias=k, position=v, confidence=1.0) for k,v in final_positions.items()},
         settings.consensus_threshold
     )
-    
+
     return DebateResult(
         thesis=thesis,
         rounds=rounds,
@@ -225,28 +225,28 @@ def main():
     parser.add_argument("--rounds", "-r", type=int, default=3, help="Max debate rounds")
     parser.add_argument("--builders", "-b", help="Comma-separated builder aliases")
     parser.add_argument("--output", "-o", help="Output JSON file")
-    
+
     args = parser.parse_args()
     thesis = " ".join(args.thesis)
-    
+
     stack_path = Path(args.model_stack) if args.model_stack else Path(".fusion-harness/config/model-stack.yaml")
     if not stack_path.exists():
-        print(f"❌ Model stack not found: {stack_path}")
+        print(f"FAIL: Model stack not found: {stack_path}")
         sys.exit(1)
-    
+
     models, settings = load_model_stack(stack_path)
     if args.builders:
         settings.default_builders = [a.strip() for a in args.builders.split(",")]
-    
+
     result = asyncio.run(run_debate(thesis, models, settings, args.rounds))
-    
-    print(f"\n💰 Total debate cost: ${result.total_cost_usd:.6f}")
-    print(f"🤝 Consensus: {'YES' if result.consensus else 'NO'}")
-    
+
+    print(f"\n Total debate cost: ${result.total_cost_usd:.6f}")
+    print(f" Consensus: {'YES' if result.consensus else 'NO'}")
+
     if args.output:
         with open(args.output, "w") as f:
             json.dump(asdict(result), f, indent=2, default=str)
-        print(f"📝 Results saved to {args.output}")
+        print(f" Results saved to {args.output}")
 
 if __name__ == "__main__":
     main()

@@ -24,9 +24,9 @@ description: Evolucao do unlazy com gates de qualidade visual + relatorio obriga
 
 | Dimensão | Unlazy | Capricho (esta) |
 |----------|--------|-----------------|
-| Gates funcionais | ✅ CHECK/EXPECT/EVIDENCE | ✅ idem |
-| **Gate visual** | ❌ não avalia estética | ✅ gate manual com checklist visual + screenshot/preview obrigatório |
-| **Gate de relatório** | opcional | ✅ obrigatório: `.capricho/RELATORIO.md` com gates, prints, custo, tempo |
+| Gates funcionais | PASS: CHECK/EXPECT/EVIDENCE | PASS: idem |
+| **Gate visual** | FAIL: não avalia estética | PASS: gate manual com checklist visual + screenshot/preview obrigatório |
+| **Gate de relatório** | opcional | PASS: obrigatório: `.capricho/RELATORIO.md` com gates, prints, custo, tempo |
 | Pipeline | 4 passes (implement, re-read, hunt, polish) | **5 passes**: os 4 + `visual polish` (design system, micro-interações, densidade, tipografia) |
 | Custo | ~$69 (video l.599-601) | ~$71 mas **mais rápido** (paralelismo melhor, video l.617-624) |
 

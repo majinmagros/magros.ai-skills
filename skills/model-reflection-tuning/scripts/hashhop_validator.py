@@ -55,7 +55,7 @@ CHALLENGE_TEMPLATES = {
         "Compute SHA256(SHA256('nested')): ",
         "SHA256('a' * 100): ",
         "Hash the JSON {{'key': 'value', 'num': 42}} with SHA256: ",
-        "SHA256('unicode: café 🚀'): ",
+        "SHA256('unicode: café '): ",
     ],
 }
 
@@ -105,7 +105,7 @@ def generate_challenges(num_challenges: int, seed: int = 42) -> list[HashHopChal
                 s = '{"key": "value", "num": 42}'
                 prompt = template
             else:
-                s = "unicode: café 🚀"
+                s = "unicode: café "
                 prompt = template
 
         target_hash = hashlib.sha256(s.encode()).hexdigest()
@@ -177,7 +177,7 @@ def run_hashhop_validation(
         start_time = time.time()
         with torch.no_grad():
             outputs = model.generate(
-                **inputs,
+**inputs,
                 generation_config=generation_config,
             )
         latency_ms = (time.time() - start_time) * 1000
@@ -308,10 +308,10 @@ def main():
 
     # Exit code based on pass rate
     if metrics["pass_rate"] < 0.85:
-        print("\n⚠️  PASS RATE BELOW 85% THRESHOLD")
+        print("\nWARNING:  PASS RATE BELOW 85% THRESHOLD")
         exit(1)
     else:
-        print("\n✅ PASS RATE ≥ 85% - VALIDATION PASSED")
+        print("\nPASS: PASS RATE ≥ 85% - VALIDATION PASSED")
         exit(0)
 
 

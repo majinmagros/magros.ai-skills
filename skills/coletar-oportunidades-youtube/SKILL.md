@@ -43,13 +43,13 @@ Catálogo considerado completo (500+ skills). A partir de agora a coleta é
   sem repetição se pedir cedo.
 - **Fase 1 — listagem existente primeiro:** roda `diff-all --since <hoje-7d>`
   só nos canais de `manifests/canais-vigilados.json`. Foco em
-  **atualização/melhoria**, não em criar por criar.
+**atualização/melhoria**, não em criar por criar.
 - **Fase 2 — outros canais depois:** pesquisa YouTube fora da lista, só
   checagem de **novas citadas** na mesma janela de 7 dias. Se o canal novo
   se repetir, propõe inclusão como `tier: radar`; senão só loga e descarta.
 - **Anti-obsolescência (definição vigente):** obsoleta = skill que **pode
   evoluir e a gente ficar com versão antiga**. Por isso toda captura nova
-  **compara** com a skill existente correspondente antes de decidir:
+**compara** com a skill existente correspondente antes de decidir:
   `manter / atualizar / fundir / arquivar`. Nunca criar duplicata ou
   redundância — cruzar SEMPRE com o inventário (`skills/*/SKILL.md`).
 - **Verificação contínua:** manter atualizadas, aprimorando, comparando e

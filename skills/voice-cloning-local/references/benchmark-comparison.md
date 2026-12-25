@@ -80,23 +80,23 @@ Fonte: TamilTech (2026-04-19), LocalAIMaster (2026-08-16), Qwen Blog (2025-12-22
 
 | Critério | Qwen3-TTS | ElevenLabs | MiniMax |
 |---|---|---|---|
-| Naturalidade | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ |
-| Controle de emoção | ⭐⭐⭐⭐ (VoiceDesign) | ⭐⭐⭐ | ⭐⭐⭐ |
-| Consistência cross-lingual | ⭐⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ |
-| Facilidade de uso (local) | ⭐⭐⭐ (precisa setup) | ⭐⭐⭐⭐⭐ (API) | ⭐⭐⭐⭐ (API) |
-| Latência (local GPU) | ⭐⭐⭐⭐⭐ (<1s) | ⭐⭐⭐ (rede) | ⭐⭐⭐ (rede) |
-| Custo marginal | ⭐⭐⭐⭐⭐ ($0) | ⭐⭐ | ⭐⭐⭐ |
+| Naturalidade |  |  |  |
+| Controle de emoção |  (VoiceDesign) |  |  |
+| Consistência cross-lingual |  |  |  |
+| Facilidade de uso (local) |  (precisa setup) |  (API) |  (API) |
+| Latência (local GPU) |  (<1s) |  (rede) |  (rede) |
+| Custo marginal |  ($0) |  |  |
 
 ---
 
 ## Conclusão para DJ/Content Creator
 
 **Qwen3-TTS vence para:**
-- ✅ Custo zero marginal (rode quantos clips quiser)
-- ✅ Privacidade total (dados não saem da máquina)
-- ✅ Qualidade speaker similarity líder (0.789)
-- ✅ Voice design via linguagem natural (único no open source)
-- ✅ Offline total (shows, estúdios sem internet)
+- PASS: Custo zero marginal (rode quantos clips quiser)
+- PASS: Privacidade total (dados não saem da máquina)
+- PASS: Qualidade speaker similarity líder (0.789)
+- PASS: Voice design via linguagem natural (único no open source)
+- PASS: Offline total (shows, estúdios sem internet)
 
 **Considere ElevenLabs/MiniMax se:**
 - Precisa de 50+ idiomas (Qwen só tem 10)

@@ -23,7 +23,7 @@ Ativo: dataset X | Licença: CC-BY-NC-4.0 | Comercial: NÃO | Risco: ALTO
 → substituir por alternativa CC-BY-4.0 ou solicitar licença
 ```
 
-> ✅ **VERIFICADO (2026-08-26):** identificadores e fontes confirmados nesta sessão.
+> PASS: **VERIFICADO (2026-08-26):** identificadores e fontes confirmados nesta sessão.
 
 ## Pipeline
 

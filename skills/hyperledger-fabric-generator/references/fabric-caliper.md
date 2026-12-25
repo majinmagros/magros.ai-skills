@@ -12,18 +12,18 @@ caliper:
 fabric:
   # Network configuration
   fabricNetwork: ./connection-profile/org1-network.json
-  
+
   # Chaincode
   contractID: assettransfer
   contractVersion: "1.0"
-  
+
   # Transaction settings
   txDuration: 60
   rateControl:
     type: fixed-rate
     opts:
       tps: 100
-  
+
   # Workload
   workload:
     module: ./workload/assettransfer.js
@@ -70,7 +70,7 @@ let bc, contx;
 module.exports.init = async (blockchain, context, args) => {
     bc = blockchain;
     contx = context;
-    
+
     // Create initial assets
     for (let i = 0; i < args.initialAssets; i++) {
         await bc.invokeSmartContract(contx, 'assettransfer', 'v1', 'CreateAsset', [`asset${i}`, 'blue', 5, 'Org1', 300]);
@@ -115,7 +115,7 @@ const OPERATIONS = [
 module.exports.init = async (blockchain, context, args) => {
     bc = blockchain;
     contx = context;
-    
+
     // Initialize assets
     for (let i = 0; i < args.initialAssets; i++) {
         await bc.invokeSmartContract(contx, 'assettransfer', 'v1', 'CreateAsset', [`asset${i}`, 'blue', 5, 'Org1', 300]);
@@ -126,7 +126,7 @@ module.exports.run = async () => {
     // Weighted random operation
     const totalWeight = OPERATIONS.reduce((sum, op) => sum + op.weight, 0);
     let rand = Math.random() * totalWeight;
-    
+
     for (const op of OPERATIONS) {
         rand -= op.weight;
         if (rand <= 0) {
@@ -169,14 +169,14 @@ fabric:
   admin:
     id: admin
     password: adminpw
-  
+
   # Connection profile
   networkConfig: ./connection-profile/org1-network.json
-  
+
   # Channels
   channels:
     - mychannel
-  
+
   # Organizations
   organizations:
     Org1:
@@ -233,7 +233,7 @@ module.exports = {
             const idx = Math.floor(sorted.length * 0.99);
             return sorted[idx];
         },
-        
+
         throughput: (txCount, durationMs) => {
             return (txCount / durationMs) * 1000; // TPS
         }
@@ -256,9 +256,9 @@ services:
       - ./connection-profile:/workspace/connection-profile
     working_dir: /workspace
     command: >
-      sh -c "npx caliper launch manager 
-        --caliper-workspace /workspace 
-        --caliper-benchconfig caliper-config.yaml 
+      sh -c "npx caliper launch manager
+        --caliper-workspace /workspace
+        --caliper-benchconfig caliper-config.yaml
         --caliper-networkconfig network-config.yaml"
     networks:
       - fabric_network

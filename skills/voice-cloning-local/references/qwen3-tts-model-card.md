@@ -26,11 +26,11 @@ Data de acesso: 2026-08-22
 
 | Model ID | Description | Voice Clone | Voice Design | Languages |
 |---|---|---|---|---|
-| `Qwen/Qwen3-TTS-12Hz-1.7B-Base` | Base model, 3s rapid voice clone, fine-tunable | ✅ | ❌ | 10 |
-| `Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice` | 9 premium timbres, instruction control | ❌ | ✅ | 10 |
-| `Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign` | Voice design via natural language | ❌ | ✅ | 10 |
-| `Qwen/Qwen3-TTS-12Hz-0.6B-Base` | Lighter clone model | ✅ | ❌ | 10 |
-| `Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice` | Lighter speakers model | ❌ | ✅ | 10 |
+| `Qwen/Qwen3-TTS-12Hz-1.7B-Base` | Base model, 3s rapid voice clone, fine-tunable | PASS: | FAIL: | 10 |
+| `Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice` | 9 premium timbres, instruction control | FAIL: | PASS: | 10 |
+| `Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign` | Voice design via natural language | FAIL: | PASS: | 10 |
+| `Qwen/Qwen3-TTS-12Hz-0.6B-Base` | Lighter clone model | PASS: | FAIL: | 10 |
+| `Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice` | Lighter speakers model | FAIL: | PASS: | 10 |
 | `Qwen/Qwen3-TTS-Tokenizer-12Hz` | Speech codec (REQUIRED by all above) | N/A | N/A | N/A |
 
 **Architecture:** Qwen3-TTS-Tokenizer-12Hz (12.5 frames/sec, 24kHz output)

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * create-flashcards.ts — Cria flashcards no Anki via Anki-Connect + inicializa FSRS.
- * 
+ *
  * Uso: npx ts-node scripts/create-flashcards.ts <domain> <lessonId> <concepts.json>
  */
 
@@ -64,14 +64,14 @@ async function main() {
   const domainDir = join(homedir(), 'ai-tutors', domain);
 
   if (!existsSync(join(domainDir, 'config.json'))) {
-    console.error(`❌ Domínio "${domain}" não configurado.`);
+    console.error(`FAIL: Domínio "${domain}" não configurado.`);
     process.exit(1);
   }
 
   // Ler conceitos
   const concepts: Concept[] = JSON.parse(readFileSync(conceptsFile, 'utf8'));
   if (!concepts.length) {
-    console.error('❌ Nenhum conceito no arquivo.');
+    console.error('FAIL: Nenhum conceito no arquivo.');
     process.exit(1);
   }
 
@@ -88,7 +88,7 @@ async function main() {
 
   // Garantir deck
   await ensureDeck(deckName);
-  console.log(`📁 Deck: ${deckName}`);
+  console.log(` Deck: ${deckName}`);
 
   // Preparar notas para Anki
   const ankiNotes = concepts.map(concept => {
@@ -106,26 +106,26 @@ async function main() {
   });
 
   // Enviar para Anki
-  console.log(`📤 Enviando ${ankiNotes.length} flashcards para Anki...`);
+  console.log(` Enviando ${ankiNotes.length} flashcards para Anki...`);
   const noteIds = await addNotes(ankiNotes);
-  
+
   const successCount = noteIds.filter(id => id !== null).length;
-  console.log(`✅ ${successCount}/${ankiNotes.length} cards criados no Anki`);
+  console.log(`PASS: ${successCount}/${ankiNotes.length} cards criados no Anki`);
 
   // Inicializar FSRS para cada conceito
-  console.log('🧠 Inicializando FSRS...');
+  console.log(' Inicializando FSRS...');
   for (let i = 0; i < concepts.length; i++) {
     const concept = concepts[i];
     const noteId = noteIds[i];
-    
+
     if (noteId === null) {
-      console.log(`  ⚠ ${concept.id}: falha ao criar no Anki, pulando FSRS`);
+      console.log(`  WARNING: ${concept.id}: falha ao criar no Anki, pulando FSRS`);
       continue;
     }
 
     // Verificar se já existe
     if (fsrsState[concept.id]) {
-      console.log(`  ⏭ ${concept.id}: já existe no FSRS`);
+      console.log(`  SKIPPED: ${concept.id}: já existe no FSRS`);
       continue;
     }
 
@@ -140,15 +140,15 @@ async function main() {
       state: card.state,
       last_review: null
     };
-    console.log(`  🆕 ${concept.id}: FSRS inicializado (due: ${card.due.toISOString().split('T')[0]})`);
+    console.log(`   ${concept.id}: FSRS inicializado (due: ${card.due.toISOString().split('T')[0]})`);
   }
 
   // Salvar estado FSRS
   writeFileSync(fsrsPath, JSON.stringify(fsrsState, null, 2), 'utf8');
-  console.log(`💾 Estado FSRS salvo: ${fsrsPath}`);
+  console.log(` Estado FSRS salvo: ${fsrsPath}`);
 
   // Resumo
-  console.log('\n📊 Resumo:');
+  console.log('\n Resumo:');
   console.log(`  Domínio: ${domain}`);
   console.log(`  Aula: ${lessonId}`);
   console.log(`  Conceitos: ${concepts.length}`);

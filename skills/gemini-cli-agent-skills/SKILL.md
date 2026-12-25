@@ -15,7 +15,7 @@ Spark** (Gemini Apps). Diferenciais: **Gemini Notebook** (ex-NotebookLM) e
 
 ## Quando usar
 
-- Paridade de recursos entre harnesses (Claude Code ↔ Gemini CLI/Spark).
+- Paridade de recursos entre harnesses (Claude Code  Gemini CLI/Spark).
 - Criar/instalar skills do Gemini.
 - Conectar apps externos (MCP/extensões) ao Gemini.
 - Publicar app/demo sem custo de hosting via AI Studio.
@@ -56,7 +56,7 @@ Spark** (Gemini Apps). Diferenciais: **Gemini Notebook** (ex-NotebookLM) e
 
 ### 6. AI Studio (publicação grátis)
 - **Build** importa projeto do GitHub (desde jul/2026) e publica com
-  **subdomínio grátis `*.ai.studio`** no Starter Tier (até 2 apps, sem
+**subdomínio grátis `*.ai.studio`** no Starter Tier (até 2 apps, sem
   cartão/Cloud project).
 - Domínio próprio de verdade ainda passa por Cloud Run domain mapping ou
   Firebase Hosting (fora do grátis).

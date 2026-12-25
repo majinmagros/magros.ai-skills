@@ -4,7 +4,7 @@ Thanks for considering a contribution! This skill is evidence-driven — every c
 
 ## What's most valuable to add
 
-1. **New `automation/site-profiles/<platform>.md`** — for platforms currently marked ⏳ (unverified)
+1. **New `automation/site-profiles/<platform>.md`** — for platforms currently marked  (unverified)
 2. **Model-version updates** — when a platform ships a new version, the signature token list often shifts
 3. **Better presets** in `templates/preset-packs.md`
 4. **Counter-examples** — if a "rule" in this skill produces bad output on your task, file an issue with the prompt + screenshot

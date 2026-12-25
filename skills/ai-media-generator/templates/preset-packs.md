@@ -17,7 +17,7 @@
 
 ---
 
-## 📽️ 電影感 Presets (Cinematic)
+## 電影感 Presets (Cinematic)
 
 ### 1. Blade Runner 2049 Rainy Cyberpunk (10s)
 
@@ -284,7 +284,7 @@ bright
 
 ---
 
-## 🎬 廣告 Presets (Commercial)
+## 廣告 Presets (Commercial)
 
 ### 11. Apple Product Hero (15s)
 
@@ -460,7 +460,7 @@ hand-crafted
 
 ---
 
-## 🎼 MV Presets (Music Video)
+## MV Presets (Music Video)
 
 ### 17. Hiro Murai Surreal Lowlight (20s)
 
@@ -568,7 +568,7 @@ moody, horror, serious dramatic
 
 ---
 
-## 🎨 時尚 / 美妝 Presets
+## 時尚 / 美妝 Presets
 
 ### 21. Vogue Italia Editorial (15s)
 
@@ -576,7 +576,7 @@ moody, horror, serious dramatic
 **Target:** Flux 1.1 Pro / Midjourney v7 `--s 400 --raw`
 
 ```
-Vogue Italia editorial fashion photography. Medium 3/4 shot of {SUBJECT: 
+Vogue Italia editorial fashion photography. Medium 3/4 shot of {SUBJECT:
 a model in avant-garde couture} against a deep saturated emerald green
 backdrop. Steven Meisel theatrical lighting, single hard key from camera-
 right, deep shadow side. Face turned in 3/4 profile, intense gaze.
@@ -624,7 +624,7 @@ dark moody, orange tan fake, over-filtered
 
 ---
 
-## 🌌 VFX 情境 Presets
+## VFX 情境 Presets
 
 ### 23. Wuxia Bamboo Duel Slow Motion (10s)
 
@@ -760,7 +760,7 @@ happy, cartoon, stylized anime
 
 ---
 
-### 27a. 純抽象 VFX — 時空裂縫 / 維度突破 (15s, OiiOii-safe) ⭐ v1.4.4
+### 27a. 純抽象 VFX — 時空裂縫 / 維度突破 (15s, OiiOii-safe)  v1.4.4
 
 **Use case:** 想做 dramatic VFX 但避開所有版權 / IP / 高風險視覺類別 (機甲/超英/光劍/怪獸 都會被擋)。純抽象幾何 + 粒子 + 光線 = OiiOii copyright filter 完全友善 + 仍極致電影感。
 
@@ -814,12 +814,12 @@ happy, cartoon, stylized anime
 6. **光譜萬花筒**：白光分裂 → 萬花筒幾何 → 鑽石折射
 
 **禁忌（OiiOii copyright filter 會擋）：**
-- ❌ 巨型機甲 / 鋼鐵巨人 → 撞 Pacific Rim / Transformers / Gundam
-- ❌ 超英雄飛行戰鬥 → 撞 Marvel / DC
-- ❌ 光劍 / 絕地武士 → 撞 Star Wars
-- ❌ 巨型怪獸破壞城市 → 撞 Godzilla / Pacific Rim Kaiju
-- ❌ 動漫熱血少年 → 撞 Naruto / DBZ / One Piece
-- ❌ 賽博龐克偵探 + trench coat → 撞 Blade Runner
+- FAIL: 巨型機甲 / 鋼鐵巨人 → 撞 Pacific Rim / Transformers / Gundam
+- FAIL: 超英雄飛行戰鬥 → 撞 Marvel / DC
+- FAIL: 光劍 / 絕地武士 → 撞 Star Wars
+- FAIL: 巨型怪獸破壞城市 → 撞 Godzilla / Pacific Rim Kaiju
+- FAIL: 動漫熱血少年 → 撞 Naruto / DBZ / One Piece
+- FAIL: 賽博龐克偵探 + trench coat → 撞 Blade Runner
 
 實測 2026-05-21 連續兩次 「巨型機甲」prompt 都觸發攔截（即使第 2 次完全沒寫 IP 名稱），所以**整個視覺類別**都要避開，不只 IP 名稱。
 
@@ -852,7 +852,7 @@ film look, documentary realism
 
 ---
 
-## 📱 9:16 短影音 Presets
+## 9:16 短影音 Presets
 
 ### 29. TikTok UGC Authentic (9:16, 10s)
 
@@ -907,11 +907,11 @@ saturated, dry not glistening, dusty
 
 ---
 
-## 🏆 產品廣告 / 物理材質 Presets（反瑕疵實戰）
+## 產品廣告 / 物理材質 Presets（反瑕疵實戰）
 
 > 搭配 [quality-control.md](../references/quality-control.md)。產品廣告兩大殺手：**主體變形** + **物理動得很假**。這兩個 preset 直接內建鎖形狀 + 分材質物理 token。
 
-### 31. 產品 Hero i2v（鎖形狀，廣告最可靠路徑）⭐
+### 31. 產品 Hero i2v（鎖形狀，廣告最可靠路徑）
 
 **Use case:** 任何實體產品（瓶/罐/鞋/錶/3C/包）要動畫化但**絕不能變形**。
 **Target:** 先用 Seedream 5.0 / Nano Pro / Ideogram（含字）定死 hero 圖 → i2v（OiiOii Seedance 2.0 pro / Kling 3.0 Start Frame）
@@ -933,7 +933,7 @@ saturated, dry not glistening, dusty
 ```
 
 **Why 鎖形狀有效：** 圖把「產品類型 + 質感 + 構圖 + 打光」鎖得很牢，i2v 主要負責「動」→ 變形機率比 t2v 驟降。**t2v 產品三次還變形 → 必切此流程。**
-**⚠️ 實測校準（2026-06-05）：** Seedance i2v 不是像素級凍結，瓶身比例仍可能中度漂移。要更硬的凍結 → hero 圖背景極簡 + 運鏡越小越好 + 或改 **Kling 3.0 Start Frame + Motion Brush**（產品本體不刷 = 幾乎不動）。
+**WARNING: 實測校準（2026-06-05）：** Seedance i2v 不是像素級凍結，瓶身比例仍可能中度漂移。要更硬的凍結 → hero 圖背景極簡 + 運鏡越小越好 + 或改 **Kling 3.0 Start Frame + Motion Brush**（產品本體不刷 = 幾乎不動）。
 
 **Swap：** `{PRODUCT}` / `{SURFACE}` / `{COLOR}` / orbit 角度（產品鏡頭最多 180°，別 360°）
 
@@ -986,13 +986,13 @@ extreme slow motion high-speed camera capture
 
 ---
 
-## 🎬 Seedance 2.0 Community Featured (2026-05-18)
+## Seedance 2.0 Community Featured (2026-05-18)
 
 **Source:** [YouMind-OpenLab/awesome-seedance-2-prompts](https://github.com/YouMind-OpenLab/awesome-seedance-2-prompts) (CC BY 4.0, attribution required)
 
 6 hand-picked prompts from community + 4 best-pattern examples. Each has demonstrated outstanding Seedance 2.0 output.
 
-> ⚠️ All prompts below are reproduced under CC BY 4.0. Original authors credited per-preset.
+> WARNING: All prompts below are reproduced under CC BY 4.0. Original authors credited per-preset.
 
 ### S1. 日系青春純愛 15s 多鏡（中文）— Featured #1
 
@@ -1401,7 +1401,7 @@ Dragon flies above erupting volcano while entire mountain collapses into flames 
 
 **定位：** Gemini Omni 的招牌能力是「**對話式編輯**」—— 每個 turn 都在前幾 turn 的脈絡下理解指令（第 3 turn 改機位，模型記得第 1-2 turn 的角色/光線/場景）。五個 preset 示範如何利用這點做「基礎層 → 第一次修改 → 第二次修改」的無縫迭代，最後產出廣告級成品。
 
-> **使用方式：** 
+> **使用方式：**
 > 1. 把「基礎層」prompt 貼進 Gemini Omni（Flow PRO 或 Gemini app）
 > 2. 等出第一版影片或截圖
 > 3. 依「Edit Round 1」修改指令，Omni 會記得所有前文背景
@@ -1430,9 +1430,9 @@ editorial aesthetic. No motion — just static hold on the product.
 #### 【Edit Round 1 — 打光改進】
 ```
 Keep everything identical (same product, same angle, same framing, same background).
-Now change the lighting: replace the left 45° key light with a DRAMATIC single 
-overhead spotlight, creating a strong rim light on the left edge of the bottle 
-and the dropper cap. The lighting should feel more luxe, more theatrical — like 
+Now change the lighting: replace the left 45° key light with a DRAMATIC single
+overhead spotlight, creating a strong rim light on the left edge of the bottle
+and the dropper cap. The lighting should feel more luxe, more theatrical — like
 a jewelry commercial. The amber liquid inside should glow with the top highlight.
 ```
 
@@ -1440,11 +1440,11 @@ a jewelry commercial. The amber liquid inside should glow with the top highlight
 
 #### 【Edit Round 2 — 機位改變】
 ```
-Keep the same lighting setup from the previous version (overhead spotlight with 
-dramatic rim light). Now change only the camera: perform a very slow, gentle 
-dolly-in from the current wide view, zooming in 15% toward the bottle center 
-over the full 5 seconds. The product shape and bottle position should remain 
-identical, only the camera pushes in. End frame is a medium close-up of the 
+Keep the same lighting setup from the previous version (overhead spotlight with
+dramatic rim light). Now change only the camera: perform a very slow, gentle
+dolly-in from the current wide view, zooming in 15% toward the bottle center
+over the full 5 seconds. The product shape and bottle position should remain
+identical, only the camera pushes in. End frame is a medium close-up of the
 dropper cap catching the highlight.
 ```
 
@@ -1461,32 +1461,32 @@ dropper cap catching the highlight.
 
 #### 【Base Prompt】
 ```
-Create a 6-second fashion commercial. A young woman in her 20s, wearing an 
-elegant ivory silk slip dress, stands facing the camera in a high-end minimalist 
-apartment. Warm golden afternoon light spills from a large window on the left, 
-creating soft shadows. She has a neutral, composed expression. The camera is 
-static, medium shot framed at eye level. Her posture is upright, arms relaxed at 
-her sides. Soft background bokeh (apartment interior blurred). Cinematic, 
+Create a 6-second fashion commercial. A young woman in her 20s, wearing an
+elegant ivory silk slip dress, stands facing the camera in a high-end minimalist
+apartment. Warm golden afternoon light spills from a large window on the left,
+creating soft shadows. She has a neutral, composed expression. The camera is
+static, medium shot framed at eye level. Her posture is upright, arms relaxed at
+her sides. Soft background bokeh (apartment interior blurred). Cinematic,
 editorial, luxury fashion aesthetic. No motion of the character yet.
 ```
 
 #### 【Edit Round 1 — 表情改進】
 ```
-Keep the entire scene identical (same woman, same dress, same lighting, same 
-apartment, same camera angle). Change ONLY her expression and eye direction: 
-she should now turn her gaze slightly to camera-left (her left), as if looking 
-at something just off-frame. A subtle smile, confident and contemplative. Her 
-face should show more presence and emotion while the body remains in the same 
+Keep the entire scene identical (same woman, same dress, same lighting, same
+apartment, same camera angle). Change ONLY her expression and eye direction:
+she should now turn her gaze slightly to camera-left (her left), as if looking
+at something just off-frame. A subtle smile, confident and contemplative. Her
+face should show more presence and emotion while the body remains in the same
 pose. The moment should feel more intimate and intentional.
 ```
 
 #### 【Edit Round 2 — 肢體動作】
 ```
-Keep the expression and gaze from the previous version (looking off-frame with 
-subtle smile). Now add subtle body movement: her right hand should slowly rise to 
-rest gently on her collarbone, a graceful gesture over 3 seconds. The dress fabric 
-should catch light as her arm moves. Her body remains otherwise still. The 
-movement should feel natural and unhurried — like a fashion editorial moment. No 
+Keep the expression and gaze from the previous version (looking off-frame with
+subtle smile). Now add subtle body movement: her right hand should slowly rise to
+rest gently on her collarbone, a graceful gesture over 3 seconds. The dress fabric
+should catch light as her arm moves. Her body remains otherwise still. The
+movement should feel natural and unhurried — like a fashion editorial moment. No
 abrupt transitions.
 ```
 
@@ -1503,32 +1503,32 @@ abrupt transitions.
 
 #### 【Base Prompt】
 ```
-Create an 8-second narrative video. A barista in a light linen shirt is 
-concentrating on hand-pouring water over coffee grounds in a glass dripper. 
-Close-up of hands, steam rising. The café is minimalist: white walls, natural 
-wood counter, soft diffused north-facing window light. Shallow depth of field. 
-No background music, no dialogue. The sound is ambient café atmosphere — just 
-the quiet pour of water, slight steam sound. The barista's expression is focused, 
+Create an 8-second narrative video. A barista in a light linen shirt is
+concentrating on hand-pouring water over coffee grounds in a glass dripper.
+Close-up of hands, steam rising. The café is minimalist: white walls, natural
+wood counter, soft diffused north-facing window light. Shallow depth of field.
+No background music, no dialogue. The sound is ambient café atmosphere — just
+the quiet pour of water, slight steam sound. The barista's expression is focused,
 almost meditative. Warm, intimate, educational vibe.
 ```
 
 #### 【Edit Round 1 — 加台詞層】
 ```
-Keep the scene, barista, lighting, and visual composition identical. Add audio: 
-the barista should speak a brief, quiet line (in a natural, conversational tone) 
-while pouring, something like "The water temperature matters most." The voice 
-should be male, calm, educational but not stiff. The line should sync with the 
+Keep the scene, barista, lighting, and visual composition identical. Add audio:
+the barista should speak a brief, quiet line (in a natural, conversational tone)
+while pouring, something like "The water temperature matters most." The voice
+should be male, calm, educational but not stiff. The line should sync with the
 pour action around second 4. Keep all the ambient café sounds (pour, steam).
 ```
 
 #### 【Edit Round 2 — 配樂與情緒】
 ```
-Keep the barista's spoken line and all visual elements from the previous version. 
-Now add subtle background music: a gentle, minimalist piano or acoustic guitar 
-piece that complements the meditative mood. The music should enter softly around 
-second 2, rise very slightly during the pour (where the dialogue happens), then 
-fade gently to silence by second 8. The overall feeling should shift from purely 
-instructional to contemplative — still intimate, still coffee-focused, but with 
+Keep the barista's spoken line and all visual elements from the previous version.
+Now add subtle background music: a gentle, minimalist piano or acoustic guitar
+piece that complements the meditative mood. The music should enter softly around
+second 2, rise very slightly during the pour (where the dialogue happens), then
+fade gently to silence by second 8. The overall feeling should shift from purely
+instructional to contemplative — still intimate, still coffee-focused, but with
 more emotional resonance.
 ```
 
@@ -1545,33 +1545,33 @@ more emotional resonance.
 
 #### 【Base Prompt】
 ```
-Create a 7-second food video. A ceramic bowl filled with steaming hot dumpling 
-soup — clear broth, delicate wontons, fresh green onion garnish, soft tofu. The 
-bowl sits on a light wood table with wooden chopsticks beside it. Warm golden 
-hour light from a window on the left. Camera: static, slightly elevated angle 
-(30° down-looking). Shallow depth of field, soft bokeh background (out-of-focus 
-restaurant interior). Warm, comforting, appetite-inducing. The soup is still 
+Create a 7-second food video. A ceramic bowl filled with steaming hot dumpling
+soup — clear broth, delicate wontons, fresh green onion garnish, soft tofu. The
+bowl sits on a light wood table with wooden chopsticks beside it. Warm golden
+hour light from a window on the left. Camera: static, slightly elevated angle
+(30° down-looking). Shallow depth of field, soft bokeh background (out-of-focus
+restaurant interior). Warm, comforting, appetite-inducing. The soup is still
 steaming but no movement yet — pure product showcase.
 ```
 
 #### 【Edit Round 1 — 蒸氣動態】
 ```
-Keep the bowl, broth, garnish, table, and lighting identical. Add subtle motion: 
-wisps of steam should rise continuously from the surface of the broth over the 
-7 seconds. The steam should move naturally with gentle air currents — rising, 
-curling, dispersing. It should look organic, not mechanical. Capture the 
-sensory moment of hot soup reaching your senses. No other movement — the bowl, 
+Keep the bowl, broth, garnish, table, and lighting identical. Add subtle motion:
+wisps of steam should rise continuously from the surface of the broth over the
+7 seconds. The steam should move naturally with gentle air currents — rising,
+curling, dispersing. It should look organic, not mechanical. Capture the
+sensory moment of hot soup reaching your senses. No other movement — the bowl,
 chopsticks, and background stay static.
 ```
 
 #### 【Edit Round 2 — 餐廳故事感】
 ```
-Keep the bowl, broth, steam motion from the previous version. Now expand the 
-background: as the camera slowly pulls back (a gentle 8% zoom-out over 7 
-seconds), reveal more context — the hands of someone reaching for the chopsticks 
-(just hands, arms visible at frame edge, not distracting). A second bowl being 
-placed by a server in soft motion at far left of frame (depth blur). Warm 
-restaurant ambient light on wood tables. The feel should shift from "food 
+Keep the bowl, broth, steam motion from the previous version. Now expand the
+background: as the camera slowly pulls back (a gentle 8% zoom-out over 7
+seconds), reveal more context — the hands of someone reaching for the chopsticks
+(just hands, arms visible at frame edge, not distracting). A second bowl being
+placed by a server in soft motion at far left of frame (depth blur). Warm
+restaurant ambient light on wood tables. The feel should shift from "food
 product" to "dining experience story" while keeping the hero soup as focus.
 ```
 
@@ -1588,34 +1588,34 @@ product" to "dining experience story" while keeping the hero soup as focus.
 
 #### 【Base Prompt】
 ```
-Create a 10-second luxury fragrance product reveal. A cut-crystal glass 
-perfume bottle (Art Deco geometric facets) sits centered on a black marble 
-pedestal. The bottle contains deep amber liquid. Initial framing: wide 
-establishment shot showing the full pedestal and background (dark charcoal 
-cyclorama), the bottle in center with significant negative space. Camera: 
-locked-off static. Lighting: cool 5500K practical overhead spotlight creating 
-a single sharp highlight on the bottle's top facet. Minimal shadows, clean and 
+Create a 10-second luxury fragrance product reveal. A cut-crystal glass
+perfume bottle (Art Deco geometric facets) sits centered on a black marble
+pedestal. The bottle contains deep amber liquid. Initial framing: wide
+establishment shot showing the full pedestal and background (dark charcoal
+cyclorama), the bottle in center with significant negative space. Camera:
+locked-off static. Lighting: cool 5500K practical overhead spotlight creating
+a single sharp highlight on the bottle's top facet. Minimal shadows, clean and
 architectural. No motion. Premium, sculptural, precious object reveal aesthetic.
 ```
 
 #### 【Edit Round 1 — Chiaroscuro 打光改進】
 ```
-Keep the bottle form, marble pedestal, dark background, and camera framing 
-identical. Change ONLY the lighting approach: introduce a second light source 
-(dramatic side light from camera-left, warm golden 2700K) creating strong 
-Chiaroscuro contrast — half the bottle catches warm light with deep amber glow, 
-the other half falls into cool shadow. This should feel more cinematic, more 
+Keep the bottle form, marble pedestal, dark background, and camera framing
+identical. Change ONLY the lighting approach: introduce a second light source
+(dramatic side light from camera-left, warm golden 2700K) creating strong
+Chiaroscuro contrast — half the bottle catches warm light with deep amber glow,
+the other half falls into cool shadow. This should feel more cinematic, more
 luxe, like a jewel commercial. The overhead cool light remains as secondary rim.
 ```
 
 #### 【Edit Round 2 — 旋轉揭幕視角】
 ```
-Keep the Chiaroscuro lighting from the previous version (warm side light + cool 
-overhead rim). Now add camera motion: a slow 90° clockwise orbit around the 
-pedestal over 10 seconds, beginning from the wide establishment view and 
-tightening slightly as it rotates. During the rotation, let viewers see the 
-bottle's facet geometry catch both the warm and cool lights differently from 
-each angle. End frame: bottle in 3/4 profile, catching maximum Chiaroscuro 
+Keep the Chiaroscuro lighting from the previous version (warm side light + cool
+overhead rim). Now add camera motion: a slow 90° clockwise orbit around the
+pedestal over 10 seconds, beginning from the wide establishment view and
+tightening slightly as it rotates. During the rotation, let viewers see the
+bottle's facet geometry catch both the warm and cool lights differently from
+each angle. End frame: bottle in 3/4 profile, catching maximum Chiaroscuro
 contrast. Smooth, no jitter, one fluid motion.
 ```
 
@@ -1625,7 +1625,7 @@ contrast. Smooth, no jitter, one fluid motion.
 
 ---
 
-## 🔑 Gemini Omni 多輪編輯黃金法則
+## Gemini Omni 多輪編輯黃金法則
 
 1. **每 turn 只改一個變數** — 打光 XOR 機位 XOR 動作 XOR 配樂，別同時改多個（無法歸因，Omni 容易混亂）
 2. **明確寫「Keep」語句** — 例 `Keep the lighting from the previous version` 防止 Omni 誤重做

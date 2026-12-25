@@ -11,7 +11,7 @@
 | Seedream 5.0 / 4.0 | ✓ | 明顯 |
 | Vidu Q3 | ✓ | 中等 |
 | Runway Gen-4.5 | ✗ 官方無 | 用 "avoid..." 寫進 prompt 尾，或正向改寫 |
-| ~~Sora 2~~ | 🔴 平台已停運 (2026-04) | 勿用 |
+| ~~Sora 2~~ |  平台已停運 (2026-04) | 勿用 |
 | Veo 3.1 | 輕 | 寫進 prompt 尾 |
 | Midjourney V8.1 | `--no X, Y` | 官方方式 |
 | Flux 1.1 Pro | 輕支援 | 重寫 prompt 更有效 |
@@ -90,7 +90,7 @@ fingerprints, dust, shadows on label, warped text, bad reflection,
 plastic look, oversaturated, harsh flat lighting, distorted product shape
 ```
 
-### 產品廣告（影片）⭐ 最致命：主體變形
+### 產品廣告（影片） 最致命：主體變形
 
 產品在動畫中變形是廣告級 killer。**先看 [quality-control.md §1 主體完整性](../references/quality-control.md)**，這裡是配套 negative：
 ```

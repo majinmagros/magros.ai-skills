@@ -1,7 +1,7 @@
 # Site Profile: Runway
 
 **URL:** `https://app.runwayml.com/`
-**驗證狀態:** ⏳ 未驗證 (stub — 操作時請邊做邊補)
+**驗證狀態:**  未驗證 (stub — 操作時請邊做邊補)
 **平台類型:** 生影片 + 編輯 (多功能 AI video studio)
 **Stack:** React-based studio，左 panel + 中央 canvas + 右屬性
 
@@ -31,31 +31,31 @@
 ## 2. 主流程 Phase-by-phase (待實際操作補)
 
 ### Phase 0 — 登入 / 首頁
-- ⏳ 確認 SSO 入口
-- ⏳ 代幣顯示位置
-- ⏳ 各模式入口 (Gen-4 / Aleph / Act-Two)
+- 確認 SSO 入口
+- 代幣顯示位置
+- 各模式入口 (Gen-4 / Aleph / Act-Two)
 
 ### Phase 1 — Gen-4 文生影片
-- ⏳ Prompt textbox 位置
-- ⏳ Duration 選項 (5s / 10s)
-- ⏳ Aspect ratio 選項
-- ⏳ Generate 按鈕
+- Prompt textbox 位置
+- Duration 選項 (5s / 10s)
+- Aspect ratio 選項
+- Generate 按鈕
 
 ### Phase 2 — Gen-4 References (一致性)
-- ⏳ 上傳 3 張 reference 圖入口
-- ⏳ 每張 ref 的 weight / role 設定
-- ⏳ Prompt 怎麼引用 ref (`@ref1`?)
+- 上傳 3 張 reference 圖入口
+- 每張 ref 的 weight / role 設定
+- Prompt 怎麼引用 ref (`@ref1`?)
 
 ### Phase 3 — Act-Two (Motion Capture)
-- ⏳ 上傳 driver video (你的動作)
-- ⏳ 上傳 character (要套動作的角色)
-- ⏳ 是否需 face mesh / body pose 校準
-- ⏳ 輸出長度上限
+- 上傳 driver video (你的動作)
+- 上傳 character (要套動作的角色)
+- 是否需 face mesh / body pose 校準
+- 輸出長度上限
 
 ### Phase 4 — 等待 + 下載
-- ⏳ Generation 時長 (Gen-4 Turbo ~30s? Aleph ~2 min?)
-- ⏳ 結果預覽位置
-- ⏳ 下載格式選項 (MP4 / ProRes?)
+- Generation 時長 (Gen-4 Turbo ~30s? Aleph ~2 min?)
+- 結果預覽位置
+- 下載格式選項 (MP4 / ProRes?)
 
 ---
 
@@ -63,20 +63,20 @@
 
 | 階段 / 功能 | 成本 | 驗證 |
 |---|---|---|
-| Gen-4 Turbo 5s | ? credits | ⏳ |
-| Gen-4 References | ? credits | ⏳ |
-| Aleph V2V | ? credits | ⏳ |
-| Act-Two (高級) | ? credits | ⏳ |
-| 月訂閱 Pro | $35? | ⏳ |
-| 月訂閱 Unlimited | $95? | ⏳ |
+| Gen-4 Turbo 5s | ? credits |  |
+| Gen-4 References | ? credits |  |
+| Aleph V2V | ? credits |  |
+| Act-Two (高級) | ? credits |  |
+| 月訂閱 Pro | $35? |  |
+| 月訂閱 Unlimited | $95? |  |
 
 ---
 
 ## 4. Click 策略備註 (待補)
 
-- ⏳ ref 穩定度
-- ⏳ Selected state 視覺
-- ⏳ 已知 hit area 小的按鈕
+- ref 穩定度
+- Selected state 視覺
+- 已知 hit area 小的按鈕
 
 ---
 
@@ -84,8 +84,8 @@
 
 | Toast / Modal | 意義 | 對策 |
 |---|---|---|
-| ⏳ Out of credits | 付費牆 | 停手提示用戶 |
-| ⏳ Generation queued | 排隊 | 等待 |
+|  Out of credits | 付費牆 | 停手提示用戶 |
+|  Generation queued | 排隊 | 等待 |
 
 ---
 
@@ -104,22 +104,22 @@
 
 ## 7. Workspace / 檔案保存機制 (待補)
 
-- ⏳ Generations 是否永久保存？
-- ⏳ 下載格式
-- ⏳ 是否能從 URL 直接返回某個生成
+- Generations 是否永久保存？
+- 下載格式
+- 是否能從 URL 直接返回某個生成
 
 ---
 
 ## 8. 未驗證但值得注意 (下次操作補)
 
-- ⏳ Gen-4 References 的 3 張 ref 上限 (Vidu Q3 是 4 張)
-- ⏳ Act-Two 是否需 consent 流程
-- ⏳ Aleph 結果是否能餵回 Gen-4 做下游處理
-- ⏳ 是否有 Multi-Shot 一次出多鏡 (節省 chain)
+- Gen-4 References 的 3 張 ref 上限 (Vidu Q3 是 4 張)
+- Act-Two 是否需 consent 流程
+- Aleph 結果是否能餵回 Gen-4 做下游處理
+- 是否有 Multi-Shot 一次出多鏡 (節省 chain)
 
 ---
 
-## 9. ⚡ Chain Speed Optimization
+## 9.  Chain Speed Optimization
 
 ### 通用最佳 SOP
 
@@ -136,9 +136,9 @@
 ```
 
 **禁忌：**
-- ❌ 中間每生成後 screenshot — 浪費 1.5k token/張
-- ❌ TodoWrite 每生成 — chain 完成後一次性更新
-- ❌ 多步 clear — 用 1 步
+- FAIL: 中間每生成後 screenshot — 浪費 1.5k token/張
+- FAIL: TodoWrite 每生成 — chain 完成後一次性更新
+- FAIL: 多步 clear — 用 1 步
 
 **驗證點 (僅 2 次)：**
 - 第 1 生成後 1 screenshot 校準
@@ -148,7 +148,7 @@
 
 **並行 / 內建批次替代 chain？**
 - **Gen-4 References 一次 3 張 ref** → 比 3 次 chain 省 60%
-- ⏳ 是否有 batch generate 多個 prompt 一次 (待驗證)
+- 是否有 batch generate 多個 prompt 一次 (待驗證)
 
 **預期效能：** 5 生成 < 5 分鐘 + < 1.5k token
 

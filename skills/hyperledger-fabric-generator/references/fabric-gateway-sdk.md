@@ -21,22 +21,22 @@ async function getGateway(userId) {
     const connectionProfile = JSON.parse(
         fs.readFileSync('./connection-profile/org1-network.json', 'utf8')
     );
-    
+
     // Load wallet
     const walletPath = path.join(__dirname, 'wallet');
     const wallet = await Wallets.newFileSystemWallet(walletPath);
-    
+
     // Connect
     const gateway = new Gateway();
     await gateway.connect(connectionProfile, {
         wallet,
         identity: userId,
-        discovery: { 
-            enabled: true, 
-            asLocalhost: true 
+        discovery: {
+            enabled: true,
+            asLocalhost: true
         }
     });
-    
+
     return gateway;
 }
 ```
@@ -46,14 +46,14 @@ async function getGateway(userId) {
 ```javascript
 async function submitTransaction(userId, chaincode, functionName, ...args) {
     const gateway = await getGateway(userId);
-    
+
     try {
         const network = await gateway.getNetwork('mychannel');
         const contract = network.getContract('assettransfer');
-        
+
         // Submit transaction (writes to ledger)
         const result = await contract.submitTransaction(functionName, ...args);
-        
+
         return result.toString();
     } finally {
         gateway.disconnect();
@@ -70,14 +70,14 @@ await submitTransaction('admin', 'assettransfer', 'TransferAsset', 'asset1', 'Or
 ```javascript
 async function evaluateTransaction(userId, chaincode, functionName, ...args) {
     const gateway = await getGateway(userId);
-    
+
     try {
         const network = await gateway.getNetwork('mychannel');
         const contract = network.getContract('assettransfer');
-        
+
         // Evaluate transaction (read-only, no ledger write)
         const result = await contract.evaluateTransaction(functionName, ...args);
-        
+
         return JSON.parse(result.toString());
     } finally {
         gateway.disconnect();
@@ -106,16 +106,16 @@ async function enrollAdmin(wallet) {
     // Check if already enrolled
     const adminExists = await wallet.exists('admin');
     if (adminExists) return;
-    
+
     // Enroll via Fabric CA
     const { FabricCAServices } = require('fabric-ca-client');
     const ca = new FabricCAServices('https://localhost:7054');
-    
+
     const enrollment = await ca.enroll({
         enrollmentID: 'admin',
         enrollmentSecret: 'adminpw'
     });
-    
+
     const identity = {
         credentials: {
             certificate: enrollment.certificate,
@@ -124,7 +124,7 @@ async function enrollAdmin(wallet) {
         mspId: 'Org1MSP',
         type: 'X.509'
     };
-    
+
     await wallet.put('admin', identity);
 }
 
@@ -132,12 +132,12 @@ async function registerAndEnrollUser(wallet, userId, orgName, role = 'client') {
     // Connect to CA
     const { FabricCAServices } = require('fabric-ca-client');
     const ca = new FabricCAServices('https://localhost:7054');
-    
+
     // Register
     const adminIdentity = await wallet.get('admin');
     const provider = wallet.getProviderRegistry().getProvider('X.509');
     const adminUser = await provider.getUserContext(adminIdentity, 'admin');
-    
+
     const registration = await ca.register({
         enrollmentID: userId,
         role: role,
@@ -146,13 +146,13 @@ async function registerAndEnrollUser(wallet, userId, orgName, role = 'client') {
             { name: 'role', value: role, ecert: true }
         ]
     }, adminUser);
-    
+
     // Enroll
     const enrollment = await ca.enroll({
         enrollmentID: userId,
         enrollmentSecret: registration.secret
     });
-    
+
     // Store in wallet
     const identity = {
         credentials: {
@@ -162,7 +162,7 @@ async function registerAndEnrollUser(wallet, userId, orgName, role = 'client') {
         mspId: 'Org1MSP',
         type: 'X.509'
     };
-    
+
     await wallet.put(userId, identity);
 }
 ```
@@ -174,16 +174,16 @@ async function listenToEvents(userId, chaincode, eventName) {
     const gateway = await getGateway(userId);
     const network = await gateway.getNetwork('mychannel');
     const contract = network.getContract('assettransfer');
-    
+
     const listener = async (event) => {
         console.log(`Event: ${event.eventName}`, event.payload.toString());
     };
-    
+
     await contract.addContractEventListener(listener, eventName);
-    
+
     // To remove listener later:
     // contract.removeContractEventListener(listener);
-    
+
     return gateway; // Keep reference to disconnect later
 }
 
@@ -198,17 +198,17 @@ gateway.disconnect();
 ```javascript
 async function getPrivateData(userId, collection, key) {
     const gateway = await getGateway('admin');
-    
+
     try {
         const network = await gateway.getNetwork('mychannel');
         const contract = network.getContract('assettransfer');
-        
+
         const result = await contract.evaluateTransaction(
-            'GetPrivateData', 
-            'Org1PrivateDetails', 
+            'GetPrivateData',
+            'Org1PrivateDetails',
             key
         );
-        
+
         return result.toString();
     } finally {
         gateway.disconnect();
@@ -294,11 +294,11 @@ const wallet = await Wallets.newCouchDBWallet('http://admin:password@localhost:5
 ```javascript
 async function safeSubmit(userId, chaincode, functionName, ...args) {
     const gateway = await getGateway(userId);
-    
+
     try {
         const network = await gateway.getNetwork('mychannel');
         const contract = network.getContract('assettransfer');
-        
+
         const result = await contract.submitTransaction(functionName, ...args);
         return { success: true, data: result.toString() };
     } catch (error) {
@@ -312,7 +312,7 @@ async function safeSubmit(userId, chaincode, functionName, ...args) {
         if (error.message.includes('CHAINCODE_NOT_FOUND')) {
             return { success: false, error: 'CHAINCODE_NOT_FOUND' };
         }
-        
+
         return { success: false, error: error.message };
     } finally {
         gateway.disconnect();
@@ -326,13 +326,13 @@ async function safeSubmit(userId, chaincode, functionName, ...args) {
 async function submitWithRetry(userId, chaincode, functionName, ...args) {
     const maxRetries = 3;
     let lastError;
-    
+
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
         try {
             return await submitTransaction(userId, chaincode, functionName, ...args);
         } catch (error) {
             lastError = error;
-            
+
             if (error.message.includes('MVCC_READ_CONFLICT') && attempt < maxRetries) {
                 // Exponential backoff
                 await new Promise(resolve => setTimeout(resolve, Math.pow(2, attempt) * 100));
@@ -341,7 +341,7 @@ async function submitWithRetry(userId, chaincode, functionName, ...args) {
             throw error;
         }
     }
-    
+
     throw lastError;
 }
 ```

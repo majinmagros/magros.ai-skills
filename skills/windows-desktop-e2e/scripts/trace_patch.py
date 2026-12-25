@@ -5,8 +5,8 @@
 # Extraído de SKILL.md (2026-09-09).
 #
 # Enable:
-#   E2E_TRACE=1 pytest tests/test_login.py -v
-#   E2E_TRACE=1 E2E_TRACE_INCLUDE_TEXT=1 pytest ...   # text included (no secrets!)
+# E2E_TRACE=1 pytest tests/test_login.py -v
+# E2E_TRACE=1 E2E_TRACE_INCLUDE_TEXT=1 pytest ...   # text included (no secrets!)
 import os, json, time
 
 TRACE_ENABLED      = os.environ.get("E2E_TRACE") == "1"

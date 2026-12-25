@@ -276,7 +276,7 @@ Single source of truth for design system. Consumed by:
   --color-error: #EF4444;
   --color-success: #10B981;
   --color-warning: #F59E0B;
-  
+
   /* Semantic */
   --color-bg-primary: var(--color-surface);
   --color-bg-secondary: var(--color-surface-elevated);
@@ -289,7 +289,7 @@ Single source of truth for design system. Consumed by:
   --color-status-success: var(--color-success);
   --color-status-warning: var(--color-warning);
   --color-status-error: var(--color-error);
-  
+
   /* Typography */
   --font-heading-xl: clamp(3rem, 6vw, 5rem);
   --font-heading-lg: clamp(2.25rem, 4vw, 3.5rem);
@@ -300,7 +300,7 @@ Single source of truth for design system. Consumed by:
   --font-body-sm: 0.875rem;
   --font-caption: 0.75rem;
   --font-mono: JetBrains Mono;
-  
+
   /* Spacing */
   --space-base: 8px;
   --space-1: calc(var(--space-base) * 0.5);
@@ -313,7 +313,7 @@ Single source of truth for design system. Consumed by:
   --space-10: calc(var(--space-base) * 5);
   --space-12: calc(var(--space-base) * 6);
   --space-16: calc(var(--space-base) * 8);
-  
+
   /* Radius */
   --radius-none: 0;
   --radius-sm: 4px;
@@ -322,7 +322,7 @@ Single source of truth for design system. Consumed by:
   --radius-xl: 16px;
   --radius-2xl: 24px;
   --radius-full: 9999px;
-  
+
   /* Shadows */
   --shadow-xs: 0 1px 2px rgba(0,0,0,0.03);
   --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
@@ -330,7 +330,7 @@ Single source of truth for design system. Consumed by:
   --shadow-lg: 0 10px 15px rgba(0,0,0,0.08);
   --shadow-xl: 0 20px 25px rgba(0,0,0,0.1);
   --shadow-focus: 0 0 0 3px var(--color-focus);
-  
+
   /* Breakpoints */
   --bp-xs: 320px;
   --bp-sm: 640px;
@@ -338,7 +338,7 @@ Single source of truth for design system. Consumed by:
   --bp-lg: 1024px;
   --bp-xl: 1280px;
   --bp-2xl: 1536px;
-  
+
   /* Z-Index */
   --z-base: 0;
   --z-dropdown: 100;

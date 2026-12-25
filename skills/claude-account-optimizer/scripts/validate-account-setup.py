@@ -31,7 +31,7 @@ def check_memory_import() -> Dict[str, Any]:
         Path.home() / ".claude" / "memory.json",
         Path.cwd() / ".claude" / "memory.json",
     ]
-    
+
     for path in memory_paths:
         if path.exists():
             try:
@@ -49,7 +49,7 @@ def check_memory_import() -> Dict[str, Any]:
                 }
             except:
                 pass
-    
+
     return {
         "check": "memory_import",
         "passed": False,
@@ -68,7 +68,7 @@ def check_model_routing() -> Dict[str, Any]:
         Path.cwd() / ".claude" / "model-routing.yaml",
         Path.home() / ".claude" / "model-routing.yaml",
     ]
-    
+
     for path in config_paths:
         if path.exists():
             try:
@@ -84,7 +84,7 @@ def check_model_routing() -> Dict[str, Any]:
                 }
             except:
                 pass
-    
+
     return {
         "check": "model_routing",
         "passed": False,
@@ -109,7 +109,7 @@ def check_project_templates() -> Dict[str, Any]:
                 "Crie templates para: course, client-project, automation, product, research"
             ]
         }
-    
+
     return {
         "check": "project_templates",
         "passed": False,
@@ -148,7 +148,7 @@ def check_skills() -> Dict[str, Any]:
                 "Instale skills base: meeting-notes-to-notion, weekly-report-generator, code-review-automation, email-triage, calendar-optimizer, file-organizer, research-synthesis, code-review-checklist, deploy-checklist, security-audit"
             ]
         }
-    
+
     return {
         "check": "skills",
         "passed": False,
@@ -163,7 +163,7 @@ def check_settings_hooks() -> Dict[str, Any]:
     settings_path = Path.home() / ".claude" / "settings.json"
     if not settings_path.exists():
         settings_path = Path.cwd() / ".claude" / "settings.json"
-    
+
     if not settings_path.exists():
         return {
             "check": "settings_hooks",
@@ -174,7 +174,7 @@ def check_settings_hooks() -> Dict[str, Any]:
                 "Adicione hooks: PreToolUse (block-env, block-rm-rf), PostToolUse (cost-tracker), Stop (run-tests), StartSession (inject-context)"
             ]
         }
-    
+
     try:
         with open(settings_path, 'r') as f:
             settings = json.load(f)
@@ -185,7 +185,7 @@ def check_settings_hooks() -> Dict[str, Any]:
             "details": "settings.json inválido",
             "recommendations": ["Corrija JSON do settings.json"]
         }
-    
+
     hooks = settings.get("hooks", {})
     required_hooks = {
         "PreToolUse": ["pretool-block-env", "pretool-block-rm-rf"],
@@ -193,7 +193,7 @@ def check_settings_hooks() -> Dict[str, Any]:
         "Stop": ["stop-run-tests"],
         "StartSession": ["startsession-inject-context"]
     }
-    
+
     missing = []
     for event, required in required_hooks.items():
         event_hooks = hooks.get(event, [])
@@ -201,7 +201,7 @@ def check_settings_hooks() -> Dict[str, Any]:
         for req in required:
             if not any(req in name for name in hook_names):
                 missing.append(f"{event}: {required}")
-    
+
     return {
         "check": "settings_hooks",
         "passed": len(missing) == 0,
@@ -248,7 +248,7 @@ def run_all_checks() -> Dict[str, Any]:
         check_vps_setup,
         check_cloud_code,
     ]
-    
+
     results = {
         "total_checks": len(checks),
         "passed": 0,
@@ -257,7 +257,7 @@ def run_all_checks() -> Dict[str, Any]:
         "checks": [],
         "summary": {}
     }
-    
+
     for check_fn in checks:
         try:
             result = check_fn()
@@ -278,7 +278,7 @@ def run_all_checks() -> Dict[str, Any]:
                 "error": str(e)
             })
             results["failed"] += 1
-    
+
     # Summary
     results["summary"] = {
         "total": results["total_checks"],
@@ -287,7 +287,7 @@ def run_all_checks() -> Dict[str, Any]:
         "warnings": results["warnings"],
         "score": f"{results['passed']}/{results['total_checks'] - results['warnings']} obrigatorios OK"
     }
-    
+
     return results
 
 def main():
@@ -297,9 +297,9 @@ def main():
     parser.add_argument("--output", help="Arquivo de saida")
     parser.add_argument("--fix", action="store_true", help="Tenta corrigir automaticamente (parcial)")
     args = parser.parse_args()
-    
+
     results = run_all_checks()
-    
+
     if args.json:
         output = json.dumps(results, indent=2, ensure_ascii=False)
         if not args.output:
@@ -308,9 +308,9 @@ def main():
         print("\n=== VALIDAÇÃO SETUP CLAUDE ===\n")
         print(f"Total: {results['total_checks']} | [OK] {results['passed']} | [FAIL] {results['failed']} | [WARN] {results['warnings']}")
         print(f"Score: {results['summary']['score']}\n")
-        
+
         for check in results["checks"]:
-            status = "✅" if check["passed"] else ("⚠️" if check["check"] in ["vps_setup", "cloud_code"] else "❌")
+            status = "PASS:" if check["passed"] else ("WARNING:" if check["check"] in ["vps_setup", "cloud_code"] else "FAIL:")
             print(f"\n{status} {check['check'].upper()}")
             print(f"   {check['details']}")
             if check.get("recommendations"):
@@ -318,13 +318,13 @@ def main():
                     print(f"   [TIP] {rec}")
             if check.get("missing_hooks"):
                 for m in check["missing_hooks"]:
-                    print(f"   🔧 Hook faltando: {m}")
-    
+                    print(f"    Hook faltando: {m}")
+
     if args.output:
         with open(args.output, 'w', encoding='utf-8') as f:
             json.dump(results, f, indent=2, ensure_ascii=False)
         print(f"\n[SAVE] Relatorio salvo em: {args.output}")
-    
+
     # Exit code
     if results["failed"] > 0:
         sys.exit(1)

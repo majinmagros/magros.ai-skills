@@ -39,12 +39,12 @@ Pipeline end-to-end: **target ID** → **molecule generation** → **clinical tr
 
 | Claim | Status | Fonte |
 |---|---|---|
-| In Silico: 28+ candidatos, rentocertibe fase 3 | ✅ | In Silico + ClinicalTrials.gov |
-| 18 meses target-to-candidate (vs anos) | ✅ | Nature Biotechnology |
-| 6 clocks independentes em consenso | ✅ | Nature Biotech 2026 |
-| Redução 3-6 anos idade biológica em 4 semanas | ✅ | Paper data |
-| Dose dissociation: 30mg 2x/dia ≠ 60mg 1x/dia | ✅ | Paper data |
-| UK Biobank 55k: reversão proteica específica | ✅ | Paper claim |
+| In Silico: 28+ candidatos, rentocertibe fase 3 | PASS: | In Silico + ClinicalTrials.gov |
+| 18 meses target-to-candidate (vs anos) | PASS: | Nature Biotechnology |
+| 6 clocks independentes em consenso | PASS: | Nature Biotech 2026 |
+| Redução 3-6 anos idade biológica em 4 semanas | PASS: | Paper data |
+| Dose dissociation: 30mg 2x/dia ≠ 60mg 1x/dia | PASS: | Paper data |
+| UK Biobank 55k: reversão proteica específica | PASS: | Paper claim |
 
 ---
 

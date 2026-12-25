@@ -9,7 +9,7 @@ Este documento condensa os aprendizados, padrões e oportunidades identificados 
 1. **Claude Skills Tutorial 2026 (Kevin Stratvert / AI Foundations)**
    - **Tópico**: Três pilares para construção de skills (Pastas, Arquivos, Instruções).
    - **Conceito Chave**: Automações agendadas (`routines`) e divisão em "Departamentos" (sistemas empresariais completos).
-   
+
 2. **Claude Code / Skills em Português (Ruan Braz)**
    - **Tópico**: Criação prática de agentes e skills para desenvolvedores brasileiros.
    - **Conceito Chave**: Integração de workflows locais usando OpenCode e Claude Code em paralelo.

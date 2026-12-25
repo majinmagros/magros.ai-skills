@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * generate-explorer.js — Generate Fabric Explorer configuration.
- * 
+ *
  * Uso: node scripts/generate-explorer.js --orgCount 2
  */
 
@@ -184,24 +184,24 @@ networks:
 
 function main() {
     const config = parseArgs();
-    
+
     console.log('Generating Fabric Explorer config...');
-    
+
     const outputDir = path.resolve('generated-fabric-network/explorer');
     if (!fs.existsSync(outputDir)) {
         fs.mkdirSync(outputDir, { recursive: true });
     }
-    
+
     if (!fs.existsSync(path.join(outputDir, 'connection-profile'))) {
         fs.mkdirSync(path.join(outputDir, 'connection-profile'), { recursive: true });
     }
-    
+
     fs.writeFileSync(path.join(outputDir, 'config.json'), generateExplorerConfig(config), 'utf8');
     fs.writeFileSync(path.join(outputDir, 'connection-profile', 'org1-network.json'), generateConnectionProfile(config), 'utf8');
     fs.writeFileSync(path.join(outputDir, 'docker-compose-explorer.yaml'), generateDockerComposeExplorer(config), 'utf8');
-    
-    console.log('✅ Explorer config generated');
-    console.log('📁 Files:');
+
+    console.log('PASS: Explorer config generated');
+    console.log(' Files:');
     console.log('  - config.json');
     console.log('  - connection-profile/org1-network.json');
     console.log('  - docker-compose-explorer.yaml');

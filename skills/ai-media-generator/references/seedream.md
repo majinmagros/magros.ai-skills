@@ -13,11 +13,11 @@
 | 最大解析度 | 2K | **4K (4096)** | **4K** | **4K (~3s 出圖)** |
 | 推理速度 | 基準 | **比 3.0 快 10×+** | 比 4.0 再快 30–40% | 同級快 |
 | 文字渲染 (中英) | 已強 | 強 | **更精 + dense text 版面穩** | **雙語再強** |
-| 生成 + 編輯統一架構 | 部分 | ✅ | ✅ | ✅ (native edit) |
+| 生成 + 編輯統一架構 | 部分 | PASS: | PASS: | PASS: (native edit) |
 | 多圖參考上限 | 少 | 多圖 + batch | **up to 14 refs** | **up to 14 refs** |
-| Sequential / batch 系列圖 | ✗ | ✅ batch | ✅ 主題一致系列 | ✅ |
-| Chain-of-Thought 視覺推理 | ✗ | ✗ | ✗ | **✅ (新)** |
-| 內建 live web search | ✗ | ✗ | ✗ | **✅ (新)** |
+| Sequential / batch 系列圖 | ✗ | PASS: batch | PASS: 主題一致系列 | PASS: |
+| Chain-of-Thought 視覺推理 | ✗ | ✗ | ✗ | **PASS: (新)** |
+| 內建 live web search | ✗ | ✗ | ✗ | **PASS: (新)** |
 | 約略單張價 (官方/第三方) | — | ~$0.03–0.04 | **~$0.035–0.04** | **~$0.035 (比 4.5 省 ~22%)** |
 
 **選版建議：**
@@ -116,7 +116,7 @@ Edit / multi-image 模式可上傳 **最多 14 張參考圖**，Seedream 融合�
 ### Sequential Batch / 系列圖模式
 - 一次 prompt 生多張**主題一致**系列圖（繪本分鏡 / 系列廣告 / 品牌視覺包）。
 - Theme consistency 自動維持，**不必每張重述視覺錨**。
-- ⚡ 若需求是「同風格 N 張」，**用系列/batch 一次出**，比 N 次獨立生成省時且更一致（見 site-profile chain SOP）。
+- 若需求是「同風格 N 張」，**用系列/batch 一次出**，比 N 次獨立生成省時且更一致（見 site-profile chain SOP）。
 
 ---
 
@@ -143,7 +143,7 @@ Edit / multi-image 模式可上傳 **最多 14 張參考圖**，Seedream 融合�
 - Aspect：任意（1:1, 16:9, 9:16, 3:4, 4:3, 21:9）。
 - **小字 / 細節密集** → 直接生 2048+ 或 4K，不要先小圖再放大（原生高解析的文字邊緣更乾淨）。
 - Negative prompt：支援；Seed：可固定（系列圖鎖 seed 維持一致）。
-- ⚠️ **4.0+ 不吃 `(word:1.3)` 權重語法** — 自然語言描述即可，寫權重無效。
+- WARNING: **4.0+ 不吃 `(word:1.3)` 權重語法** — 自然語言描述即可，寫權重無效。
 
 ---
 

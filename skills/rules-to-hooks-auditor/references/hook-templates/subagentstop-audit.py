@@ -93,23 +93,23 @@ def main():
     except Exception as e:
         print(f"Hook error: {e}", file=sys.stderr)
         return 1
-    
+
     # SubAgentStop data structure
     agent_name = data.get("agent_name", "unknown")
     agent_output = data.get("output", "")
     agent_result = data.get("result", {})
-    
+
     all_issues = []
-    
+
     # Run checks
     all_issues.extend(check_hallucination(agent_output))
     all_issues.extend(check_secrets(agent_output))
     all_issues.extend(check_incomplete(agent_output))
-    
+
     # Check if task actually completed
     if agent_result.get("success") is False:
         all_issues.append("Sub-agent reported failure")
-    
+
     # Log audit entry
     AUDIT_LOG.parent.mkdir(parents=True, exist_ok=True)
     audit_entry = {
@@ -120,27 +120,27 @@ def main():
         "output_length": len(agent_output),
         "success": agent_result.get("success", True)
     }
-    
+
     try:
         with open(AUDIT_LOG, "a") as f:
             f.write(json.dumps(audit_entry) + "\n")
     except Exception:
         pass
-    
+
     # Report
     if all_issues:
-        print(f"⚠️  SUB-AGENT AUDIT: {agent_name} — {len(all_issues)} issue(s)", file=sys.stderr)
+        print(f"WARNING:  SUB-AGENT AUDIT: {agent_name} — {len(all_issues)} issue(s)", file=sys.stderr)
         for issue in all_issues[:5]:
             print(f"   - {issue}", file=sys.stderr)
         if len(all_issues) > 5:
             print(f"   ... and {len(all_issues) - 5} more", file=sys.stderr)
-        
+
         # Block if secrets leaked or critical failure
         secret_leaks = [i for i in all_issues if "SECRET LEAK" in i]
         if secret_leaks or agent_result.get("success") is False:
-            print("🛑 BLOCKING: Critical issue requires human review", file=sys.stderr)
+            print(" BLOCKING: Critical issue requires human review", file=sys.stderr)
             return 2  # BLOCK parent
-    
+
     return 0  # OK
 
 if __name__ == "__main__":

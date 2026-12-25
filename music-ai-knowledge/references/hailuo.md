@@ -22,7 +22,7 @@
 | **Hailuo 2.3 Std** | 6s / 10s | 720p | CP 值、多秒數、動作戲 | 動作序列、佛系便宜跑 |
 | **Hailuo 2.2** | 5s / 10s | 720p | 舊版，漸棄（仍可用，不推） | — |
 
-⚠️ **OiiOii 上 Hailuo 時長數字待驗 —— 首次用以站內 UI 實測為準。**
+WARNING: **OiiOii 上 Hailuo 時長數字待驗 —— 首次用以站內 UI 實測為準。**
 
 ---
 
@@ -47,7 +47,7 @@ A woman gazes out a rain-soaked window, sadness in her eyes, rain streaking the 
 ```
 
 **Hailuo 獨家重點：**
-- **用現在式動詞**（`walks / turns / reaches / closes`），避免摘要式形容（❌ `confident stride` → ✅ `walks forward, shoulders back, eyes fixed`）
+- **用現在式動詞**（`walks / turns / reaches / closes`），避免摘要式形容（FAIL: `confident stride` → PASS: `walks forward, shoulders back, eyes fixed`）
 - **只寫「變化的部分」** —— 起始姿態 + 結束動作，中間過渡讓模型補。
 - **微表情是主力 token** —— `subtle lip quiver / eyebrow furrow / slight head tilt / tear forming` 生效率極高。
 - **不要堆疊數量詞彙**（避 `8k masterpiece high quality`），改用**情感節奏** + **自然敘事**。
@@ -108,7 +108,7 @@ A young man in a grey hoodie sits alone in a dim bedroom. He slowly reaches for 
 
 ## 強項 / 弱項
 
-### ✅ Hailuo 最強的場景
+### PASS: Hailuo 最強的場景
 
 1. **人物微表情** — 眼神變化、淚水、嘴角弧度、呼吸可見，對標 Runway Act-Two 級
 2. **角色情緒戲** — 獨白、凝視、內心獨白型動作（思考、掙扎、頓悟）
@@ -116,11 +116,11 @@ A young man in a grey hoodie sits alone in a dim bedroom. He slowly reaches for 
 4. **動作層級** — 武打招式、舞蹈、精確身體動作（不及 Kling CoT 物理但穩定）
 5. **短鏡頭密度** — 5s 內故事感濃、節奏緊
 
-### ❌ Hailuo 弱項
+### FAIL: Hailuo 弱項
 
 1. **複雜多主體場景** — 3+ 人同時動作會變形或互相干擾
 2. **複雜環境物理** — 液體、布料、碎屑動態不如 Veo 3.1 / Runway
-3. **寬景深敘事** — 開始圖偏 close-up（i2v 輸入若是寬景 Hailuo 可能縮變遠）⚠️ **不要餵 wide shot 當首幀**
+3. **寬景深敘事** — 開始圖偏 close-up（i2v 輸入若是寬景 Hailuo 可能縮變遠）WARNING: **不要餵 wide shot 當首幀**
 4. **密集英文詞彙** — 中文 prompt 出片率仍略高（多語模型不夠純化）
 5. **10s 長鏡** — Std 雖支援但穩定度下降；Pro 上限 5s 本身就設計短精
 
@@ -144,10 +144,10 @@ A young man in a grey hoodie sits alone in a dim bedroom. He slowly reaches for 
 ### 1. 演員特寫 — 淚水與凝視
 
 ```
-A woman in her 30s sits in soft golden afternoon light, gazing out a window. 
-Her eyes slowly widen as realization dawns. A tear forms at the corner of her 
-right eye, then slides down her cheek. Her hand rises to her face, fingers 
-gently touching her jawline. Slow dolly-in on her face. Intimate, film grain, 
+A woman in her 30s sits in soft golden afternoon light, gazing out a window.
+Her eyes slowly widen as realization dawns. A tear forms at the corner of her
+right eye, then slides down her cheek. Her hand rises to her face, fingers
+gently touching her jawline. Slow dolly-in on her face. Intimate, film grain,
 warm amber light, quiet moment of vulnerability.
 ```
 
@@ -156,11 +156,11 @@ warm amber light, quiet moment of vulnerability.
 ### 2. 動作戲 — 格鬥對峙
 
 ```
-A martial artist in black stands in a martial arts training hall. 
-Her opponent charges forward. She pivots left, her long braid swinging sharply 
-as her body rotates. She extends her palm in a controlled strike, held steady 
-for a beat. The impact reverberates through her arm. Her breathing is visible. 
-Static wide shot transitioning to slow tracking shot following her movement. 
+A martial artist in black stands in a martial arts training hall.
+Her opponent charges forward. She pivots left, her long braid swinging sharply
+as her body rotates. She extends her palm in a controlled strike, held steady
+for a beat. The impact reverberates through her arm. Her breathing is visible.
+Static wide shot transitioning to slow tracking shot following her movement.
 Cinematic, dappled window light, dramatic contrast.
 ```
 
@@ -169,11 +169,11 @@ Cinematic, dappled window light, dramatic contrast.
 ### 3. 內心獨白型 — 思考的瞬間
 
 ```
-A man in a coffee shop holds an old handwritten letter. He unfolds it slowly, 
-studying the words. His eyes scan line by line. Eyebrows furrow. He closes his 
-eyes, and a subtle smile emerges—bittersweet. He folds the letter back carefully, 
-holding it to his chest for a moment before placing it on the table. Warm cafe 
-lighting, shallow depth of field. Slow push-in on his face. Contemplative, 
+A man in a coffee shop holds an old handwritten letter. He unfolds it slowly,
+studying the words. His eyes scan line by line. Eyebrows furrow. He closes his
+eyes, and a subtle smile emerges—bittersweet. He folds the letter back carefully,
+holding it to his chest for a moment before placing it on the table. Warm cafe
+lighting, shallow depth of field. Slow push-in on his face. Contemplative,
 intimate, film noir.
 ```
 

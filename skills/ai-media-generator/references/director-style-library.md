@@ -1,17 +1,17 @@
 # Director Style Library — 31 World-Class Filmmakers
 
-**Source attribution：** Distilled from [`xjpp22/awesome--sora-prompts`](https://github.com/xjpp22/awesome--sora-prompts) (open source, 102⭐). Each director entry maps to a **Visual Style Prompt** + **Editing Style Prompt** based on their signature masterpiece.
+**Source attribution：** Distilled from [`xjpp22/awesome--sora-prompts`](https://github.com/xjpp22/awesome--sora-prompts) (open source, 102). Each director entry maps to a **Visual Style Prompt** + **Editing Style Prompt** based on their signature masterpiece.
 
 **用法：** 寫 prompt 時，**用導演姓名 + 「style」**（適用 MJ / Sora 2 / Veo 3.1 / Kling — 見 [community-prompt-patterns.md](community-prompt-patterns.md) 的「導演名分裂」META rule）。或直接挑 director 對應的 Visual / Editing prompt tokens 嵌入你的 prompt。
 
-**⚠️ 平台分流（再次強調）：**
-- ✅ MJ v7 / Sora 2 / Veo 3.1 / SDXL：直接用 `in the style of {Director Name}` 有效
-- ❌ Flux / Nano Banana Pro：訓練時被 scrub，改用具體 Visual Style Prompt 描述
-- ⚠️ Seedance / Wan / Hailuo（中文影片模型）：個別 DP 名弱證據，**改用 Visual Style 具體 token**
+**WARNING: 平台分流（再次強調）：**
+- PASS: MJ v7 / Sora 2 / Veo 3.1 / SDXL：直接用 `in the style of {Director Name}` 有效
+- FAIL: Flux / Nano Banana Pro：訓練時被 scrub，改用具體 Visual Style Prompt 描述
+- WARNING: Seedance / Wan / Hailuo（中文影片模型）：個別 DP 名弱證據，**改用 Visual Style 具體 token**
 
 ---
 
-## 🎬 大師索引（31 位）
+## 大師索引（31 位）
 
 | # | 導演 | 代表作 | 風格速覽 |
 |---|---|---|---|
@@ -49,7 +49,7 @@
 
 ---
 
-## 🎨 完整風格描述（Visual + Editing Style Prompts）
+## 完整風格描述（Visual + Editing Style Prompts）
 
 ### 1. Wes Anderson — *The Grand Budapest Hotel*
 - **Visual：** Meticulously symmetrical compositions, pastel color palettes, dollhouse-like miniatures, quirky camera angles, tracking shots
@@ -177,7 +177,7 @@
 
 ---
 
-## 🎯 用法範例
+## 用法範例
 
 ### Pattern A：直接用導演名（MJ / Sora 2 / Veo 3.1）
 
@@ -230,7 +230,7 @@ shadows, magical realism.
 
 ---
 
-## 📚 延伸學習
+## 延伸學習
 
 - 完整 source：[`xjpp22/awesome--sora-prompts`](https://github.com/xjpp22/awesome--sora-prompts)（每位導演附參考圖）
 - 跨平台分流：[community-prompt-patterns.md §導演名分裂](community-prompt-patterns.md)

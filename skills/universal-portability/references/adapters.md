@@ -36,14 +36,14 @@ Use `references/adapter-checklist.md` ao criar adapters (se existir no repo; aba
 
 | Skill | Core Portável | Hooks | Commands | MCP | Settings | Adapters Prontos |
 |---|---|---|---|---|---|---|
-| fusion-harness | ✅ | ⚠️ | ⚠️ | ⚠️ | ⚠️ | opencode, cursor, codex (parcial) |
-| rules-to-hooks-auditor | ✅ | ⚠️ | — | — | ⚠️ | opencode, cursor (parcial) |
-| gsap-skills | ✅ | — | — | — | — | — (core only) |
-| img2threejs | ✅ | — | — | — | — | — (core only) |
-| motion-design-skill | ✅ | — | — | — | — | — (core only) |
-| buzz-workspace-teaming | ✅ | ⚠️ | ⚠️ | ⚠️ | — | pendente |
-| autonomous-agent-harness | ✅ | ⚠️ | ⚠️ | ⚠️ | — | pendente |
-| mcp-server-patterns | ✅ | — | — | ⚠️ | — | pendente |
-| agent-guardrails | ✅ | — | — | — | — | — (core only) |
+| fusion-harness | PASS: | WARNING: | WARNING: | WARNING: | WARNING: | opencode, cursor, codex (parcial) |
+| rules-to-hooks-auditor | PASS: | WARNING: | — | — | WARNING: | opencode, cursor (parcial) |
+| gsap-skills | PASS: | — | — | — | — | — (core only) |
+| img2threejs | PASS: | — | — | — | — | — (core only) |
+| motion-design-skill | PASS: | — | — | — | — | — (core only) |
+| buzz-workspace-teaming | PASS: | WARNING: | WARNING: | WARNING: | — | pendente |
+| autonomous-agent-harness | PASS: | WARNING: | WARNING: | WARNING: | — | pendente |
+| mcp-server-patterns | PASS: | — | — | WARNING: | — | pendente |
+| agent-guardrails | PASS: | — | — | — | — | — (core only) |
 
-**Legenda:** ✅ = pronto | ⚠️ = tem integração nativa, precisa adapter | — = não se aplica
+**Legenda:** PASS: = pronto | WARNING: = tem integração nativa, precisa adapter | — = não se aplica

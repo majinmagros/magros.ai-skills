@@ -30,10 +30,10 @@ Qwen3-TTS (Alibaba, Apache 2.0): **voice cloning** (3s de referência → qualqu
 ### Validação Oficial (2026-08-22)
 | Claim | Status | Fonte |
 |---|---|---|
-| Apache 2.0 | ✅ | HF model cards, GitHub LICENSE |
-| Clone 3s / roda local (`pip install qwen-tts`) | ✅ | Base models, vLLM-Omni, ComfyUI |
-| 10 idiomas | ✅ | Model card |
-| Similarity 0.789 vs ElevenLabs 0.75/MiniMax 0.72 | ✅ | Benchmark (`references/benchmark-comparison.md`) |
+| Apache 2.0 | PASS: | HF model cards, GitHub LICENSE |
+| Clone 3s / roda local (`pip install qwen-tts`) | PASS: | Base models, vLLM-Omni, ComfyUI |
+| 10 idiomas | PASS: | Model card |
+| Similarity 0.789 vs ElevenLabs 0.75/MiniMax 0.72 | PASS: | Benchmark (`references/benchmark-comparison.md`) |
 
 ---
 

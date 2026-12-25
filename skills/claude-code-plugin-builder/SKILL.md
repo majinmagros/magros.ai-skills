@@ -147,7 +147,7 @@ Descreva o que você quer em uma frase e passe pela tabela acima.
 Exemplos:
 
 - "Sempre que eu abrir um PDF, quero o procedimento de extração" →
-  **skill** (know-how, ativação automática).
+**skill** (know-how, ativação automática).
 - "Quero pesquisar três áreas do repo ao mesmo tempo sem sujar meu
   contexto" → **subagents** (isolamento + paralelismo).
 - "Nunca, em hipótese alguma, o agente pode rodar `rm -rf` fora do
@@ -195,7 +195,7 @@ plugin descreve o pacote e suas peças.
   do plugin antes de usar num repo real.
 - **Teste cada compartimento separadamente:** a skill é invocada
   sozinha? O subagent isola o contexto? O hook barra a chamada ruim
-  **toda vez** (rode o caso ruim de propósito)? O plugin instala e
+**toda vez** (rode o caso ruim de propósito)? O plugin instala e
   desinstala limpo?
 
 ### Passo 5. Versione e compartilhe
@@ -278,7 +278,7 @@ devem ser conferidos na documentação oficial.)
 ## Related skills
 
 - `claude-code-mods` — Mods são middleware de eventos que rodam
-  **dentro** do Claude Code (código carregado na sessão), não plugins:
+**dentro** do Claude Code (código carregado na sessão), não plugins:
   outro mecanismo de extensão, não confunda com este
 - `criar-skill` — como escrever uma boa `SKILL.md` (processo de
   autoria, estrutura em camadas, validação)

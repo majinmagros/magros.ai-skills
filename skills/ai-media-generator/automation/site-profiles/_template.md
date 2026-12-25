@@ -1,11 +1,11 @@
 # Site Profile: [網站名]
 
 **URL:** `https://...`
-**驗證狀態:** ⏳ 未驗證 / ✅ 已驗證 YYYY-MM-DD / ⚠️ 部分驗證
+**驗證狀態:**  未驗證 / PASS: 已驗證 YYYY-MM-DD / WARNING: 部分驗證
 **平台類型:** (生圖 / 生影片 / 生音樂 / 多功能 / 編輯)
 **Stack:** (若已知：React / Vue / plain / canvas-based 等，影響 ref 穩定度)
 
-> 這是一個 site profile 的模板。複製一份改名為 `<platform>.md`，填入實際觀察。未驗證的區塊寫 `⏳ TBD`。
+> 這是一個 site profile 的模板。複製一份改名為 `<platform>.md`，填入實際觀察。未驗證的區塊寫 ` TBD`。
 
 ---
 
@@ -57,9 +57,9 @@
 
 | 階段 / 功能 | 成本 | 驗證 |
 |---|---|---|
-| 生成一張圖 | ? | ⏳ |
-| 生成一段影片 | ? | ⏳ |
-| 訂閱 / 月費 | ? | ⏳ |
+| 生成一張圖 | ? |  |
+| 生成一段影片 | ? |  |
+| 訂閱 / 月費 | ? |  |
 
 ---
 
@@ -103,12 +103,12 @@
 
 (下次操作時檢查並補進來)
 
-- ⏳ ...
-- ⏳ ...
+- ...
+- ...
 
 ---
 
-## 9. ⚡ Chain Speed Optimization (必填)
+## 9.  Chain Speed Optimization (必填)
 
 > **強制：** 所有 site profile 都必須有這節。chain workflow (連跑多任務) 不照辦會浪費 70% token。
 
@@ -126,9 +126,9 @@
 ```
 
 **禁忌：**
-- ❌ 中間每 task 後 screenshot — 浪費 1.5k token/張
-- ❌ TodoWrite 每 task — chain 完成後一次性更新即可
-- ❌ 多步 clear (triple_click + Ctrl+A + Delete) — 用 1 步
+- FAIL: 中間每 task 後 screenshot — 浪費 1.5k token/張
+- FAIL: TodoWrite 每 task — chain 完成後一次性更新即可
+- FAIL: 多步 clear (triple_click + Ctrl+A + Delete) — 用 1 步
 
 **驗證點 (僅 2 次)：**
 - 第 1 task 後 1 screenshot 校準

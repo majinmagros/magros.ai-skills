@@ -172,13 +172,13 @@ limitations under the License.
 
 ## Implicações para Uso Comercial
 
-✅ **Permitido**: Uso comercial livre, modificação, distribuição, sublicenciamento
-✅ **Permitido**: Incorporar em produtos proprietários
-✅ **Permitido**: Oferecer como serviço (SaaS)
-⚠️ **Obrigatório**: Manter avisos de copyright, patente, marca, atribuição
-⚠️ **Obrigatório**: Incluir cópia da licença em redistribuições
-❌ **Não permitido**: Usar marcas "Qwen" / "Alibaba" para endossar seu produto
-❌ **Não há garantia**: Software fornecido "AS IS"
+PASS: **Permitido**: Uso comercial livre, modificação, distribuição, sublicenciamento
+PASS: **Permitido**: Incorporar em produtos proprietários
+PASS: **Permitido**: Oferecer como serviço (SaaS)
+WARNING: **Obrigatório**: Manter avisos de copyright, patente, marca, atribuição
+WARNING: **Obrigatório**: Incluir cópia da licença em redistribuições
+FAIL: **Não permitido**: Usar marcas "Qwen" / "Alibaba" para endossar seu produto
+FAIL: **Não há garantia**: Software fornecido "AS IS"
 
 ## Aviso Legal Importante (Voice Cloning)
 

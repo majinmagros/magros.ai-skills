@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * generate-network.js — Main generator for Hyperledger Fabric network.
- * 
+ *
  * Uso: node scripts/generate-network.js --orgCount 2 --peerPerOrg 1 --channelName mychannel
  */
 
@@ -90,7 +90,7 @@ function parseArgs() {
 
 async function main() {
     const config = parseArgs();
-    
+
     console.log('╔═══════════════════════════════════════════════╗');
     console.log('║     HYPERLEDGER FABRIC NETWORK GENERATOR      ║');
     console.log('╚═══════════════════════════════════════════════╝');
@@ -128,7 +128,7 @@ async function main() {
         fileCount++;
     }
 
-    console.log(`\n✅ Generated ${fileCount} files in: ${outputDir}`);
+    console.log(`\nPASS: Generated ${fileCount} files in: ${outputDir}`);
     console.log('\nNext steps:');
     console.log('  1. cd generated-fabric-network');
     console.log('  2. chmod +x scripts/deploy.sh');

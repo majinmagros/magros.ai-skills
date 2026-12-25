@@ -14,14 +14,14 @@ Monitora rankings de LLM de forma **reprodutível e histórica** (não opinião 
 - Alertar quando modelo cruza limiar (top-N, score X)
 - Não use para: rodar modelo local; escolha pontual sem histórico (isso é roteamento-modelos-baratos)
 
-> ✅ **VERIFICADO (2026-08-26):** fontes oficiais confirmadas nesta sessão.
+> PASS: **VERIFICADO (2026-08-26):** fontes oficiais confirmadas nesta sessão.
 
 ## Pipeline
 
 ### 1. Definir fontes de ranking (verificadas)
 - **LMArena** — preferência humana em pareado. Oficial: `arena.ai/leaderboard`;
   espelho Hugging Face: `lmarena-ai/arena-leaderboard`.
-- **Hugging Face Open LLM Leaderboard** — ⚠️ **aposentado/arquivado em 2025**
+- **Hugging Face Open LLM Leaderboard** — WARNING: **aposentado/arquivado em 2025**
   (não usar como fonte agregada). Use no lugar: leaderboards comunitários via
   OpenEvals (`find-a-leaderboard`) e leaderboards por tarefa (código, matemática, etc.).
 - Leaderboards específicos por tarefa (código, math, vision) conforme o interesse.

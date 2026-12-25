@@ -4,12 +4,12 @@
 
 | Claim | Status | Fonte |
 |---|---|---|
-| Cloud Design `/design` command: canvas artboards, interactive edit | ✅ Video Gustavo Campelo (M7ie0MRsmsk) + docs oficiais Week 34 (research preview, CLI+Desktop, Pro/Max/Team/Enterprise, built on artifacts, v2.1.233+) | https://code.claude.com/docs/en/whats-new/2026-w34 + transcrição analisada; re-validado via AI Code King `6m1vJqdsanQ` (2026-09-06) |
-| Artifact sharing (shareable links) | ✅ Video + Anthropic Artifacts API | `platform.claude.com/docs/en/api/admin/analytics/artifacts` |
-| Mobile/desktop preview | ✅ Video demonstration | Transcrição |
-| Open Design: local-first, BYOK, 5 directions, DESIGN.md | ✅ GitHub nexu-io/open-design | Context7 `/nexu-io/open-design` |
-| Export: HTML/CSS, PPTX, PDF, MP4 | ✅ Open Design README | Handoff workflow |
-| DESIGN.md from Figma/screenshot | ✅ Open Design brand extraction | Brand extraction pipeline |
+| Cloud Design `/design` command: canvas artboards, interactive edit | PASS: Video Gustavo Campelo (M7ie0MRsmsk) + docs oficiais Week 34 (research preview, CLI+Desktop, Pro/Max/Team/Enterprise, built on artifacts, v2.1.233+) | https://code.claude.com/docs/en/whats-new/2026-w34 + transcrição analisada; re-validado via AI Code King `6m1vJqdsanQ` (2026-09-06) |
+| Artifact sharing (shareable links) | PASS: Video + Anthropic Artifacts API | `platform.claude.com/docs/en/api/admin/analytics/artifacts` |
+| Mobile/desktop preview | PASS: Video demonstration | Transcrição |
+| Open Design: local-first, BYOK, 5 directions, DESIGN.md | PASS: GitHub nexu-io/open-design | Context7 `/nexu-io/open-design` |
+| Export: HTML/CSS, PPTX, PDF, MP4 | PASS: Open Design README | Handoff workflow |
+| DESIGN.md from Figma/screenshot | PASS: Open Design brand extraction | Brand extraction pipeline |
 
 Baseado no vídeo do Gustavo Campelo "O comando /design do Cloud Code" + Open Design (nexu-io/open-design, open-source alternative).
 
@@ -17,7 +17,7 @@ Baseado no vídeo do Gustavo Campelo "O comando /design do Cloud Code" + Open De
 
 ```
 ┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐
-│ 1. BRIEF    │───▶│ 2. DIRECTION│───▶│ 3. DESIGN   │───▶│ 4. ARTIFACT │───▶│ 5. HANDOFF  │
+│ 1. BRIEF    │───│ 2. DIRECTION│───│ 3. DESIGN   │───│ 4. ARTIFACT │───│ 5. HANDOFF  │
 │ PM submete  │    │ Lock visual │    │ Skill +     │    │ HTML/CSS    │    │ Engenharia  │
 │ brief       │    │ (5 opts ou  │    │ DESIGN.md   │    │ real        │    │ Cursor/     │
 │             │    │ brand extract)│   │ bound       │    │ preview     │    │ Codex/Code  │
@@ -102,7 +102,7 @@ Plugin (tipo) + Skill (funcional) + DESIGN.md (tokens) → Agent escreve arquivo
 - **Edição dual:**
   - Manual: clique no texto → edite direto no canvas
   - Prompt: "mude o hero para fundo escuro, aumente o CTA"
-- **Preview dual:** Mobile (375px) ↔ Desktop (1440px) toggle
+- **Preview dual:** Mobile (375px)  Desktop (1440px) toggle
 - **Artifact sharing:** Link compartilhável (Anthropic Artifacts API)
 
 **Open Design (local-first):**

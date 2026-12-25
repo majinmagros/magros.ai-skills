@@ -45,19 +45,7 @@ const writableExtensions = new Set([
   '.md',
   '.mdx',
   '.txt',
-  '.js',
-  '.cjs',
-  '.mjs',
-  '.ts',
-  '.tsx',
-  '.jsx',
   '.json',
-  '.py',
-  '.sh',
-  '.bash',
-  '.zsh',
-  '.ps1',
-  '.rs',
 ]);
 
 const writeModeSkip = new Set([

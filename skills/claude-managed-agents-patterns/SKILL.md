@@ -39,13 +39,13 @@ Padrões validados do **Claude Managed Agents SDK** (produto Anthropic) para age
 
 | Claim | Status | Fonte |
 |---|---|---|
-| Managed Agents SDK: Outcomes, Memory, Sandboxing, Briefs | ✅ | https://docs.anthropic.com/en/docs/managed-agents |
-| Outcomes: rubric-driven iteration, independent verifier | ✅ | https://docs.anthropic.com/en/docs/managed-agents/outcomes |
-| Memory: 3 tiers (account, cross-account, user/org) | ✅ | https://docs.anthropic.com/en/docs/managed-agents/memory |
-| Sandboxing: snapshots, PR generation, UX review | ✅ | https://docs.anthropic.com/en/docs/managed-agents/sandboxing |
-| Briefs: pre-context, choose-not-to-show se falhar | ✅ | https://docs.anthropic.com/en/docs/managed-agents/briefs |
-| Batch mode: 50-75% savings rodando 24h antes | ✅ | https://docs.anthropic.com/en/docs/managed-agents/batch |
-| Build vs Buy: harness não é core competency → buy | ✅ | Video + docs |
+| Managed Agents SDK: Outcomes, Memory, Sandboxing, Briefs | PASS: | https://docs.anthropic.com/en/docs/managed-agents |
+| Outcomes: rubric-driven iteration, independent verifier | PASS: | https://docs.anthropic.com/en/docs/managed-agents/outcomes |
+| Memory: 3 tiers (account, cross-account, user/org) | PASS: | https://docs.anthropic.com/en/docs/managed-agents/memory |
+| Sandboxing: snapshots, PR generation, UX review | PASS: | https://docs.anthropic.com/en/docs/managed-agents/sandboxing |
+| Briefs: pre-context, choose-not-to-show se falhar | PASS: | https://docs.anthropic.com/en/docs/managed-agents/briefs |
+| Batch mode: 50-75% savings rodando 24h antes | PASS: | https://docs.anthropic.com/en/docs/managed-agents/batch |
+| Build vs Buy: harness não é core competency → buy | PASS: | Video + docs |
 
 ---
 

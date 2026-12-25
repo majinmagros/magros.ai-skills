@@ -61,7 +61,7 @@
 Você está continuando o Rank Spot Marketing Homepage Redesign.
 Aqui estão os arquivos e pastas exatos. Estas são as tarefas e breakdown.
 - files: src/pages/Home.tsx, src/components/Hero.tsx
-- tasks: 
+- tasks:
   - Fix hero section responsive bug
   - Update CTA button styling
 - Next: Start with Hero.tsx responsive fix

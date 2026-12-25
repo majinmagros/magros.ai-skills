@@ -235,7 +235,7 @@ Em **Project Settings → API** do projeto Supabase, copie:
 
 - a **chave secreta** (API key) — cole como credencial no n8n;
 - a **API URL** (ex.: `https://<projeto>.supabase.co/rest/v1`) — use
-  **só até `https://<projeto>.supabase.co`**, sem o sufixo `/rest/v1`,
+**só até `https://<projeto>.supabase.co`**, sem o sufixo `/rest/v1`,
   como host no n8n.
 
 O autor do vídeo mostra as credenciais na tela e pede explicitamente

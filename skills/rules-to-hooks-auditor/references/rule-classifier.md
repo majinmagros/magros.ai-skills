@@ -14,7 +14,7 @@ Reference for `rules-to-hooks-auditor` skill. Used to classify each rule in CLAU
 
 ## Classification Patterns
 
-### ✅ PROCESS/EVENT → HOOK
+### PASS: PROCESS/EVENT → HOOK
 
 | Rule Pattern | Hook Type | Example |
 |---|---|---|
@@ -31,7 +31,7 @@ Reference for `rules-to-hooks-auditor` skill. Used to classify each rule in CLAU
 - run, execute, check, validate, verify
 - log, record, audit, track
 
-### ✅ JUDGMENT/CONVENTION → RULE (KEEP)
+### PASS: JUDGMENT/CONVENTION → RULE (KEEP)
 
 | Rule Pattern | Keep as Rule | Example |
 |---|---|---|
@@ -48,7 +48,7 @@ Reference for `rules-to-hooks-auditor` skill. Used to classify each rule in CLAU
 - architecture, design, principle
 - best practice, idiomatic
 
-### 🗑️ VAGUE/REDUNDANT → DELETE
+### VAGUE/REDUNDANT → DELETE
 
 | Rule Pattern | Action | Example |
 |---|---|---|

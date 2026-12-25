@@ -310,7 +310,7 @@ cityscape, lens flare. High contrast, urban cinematic grade.
 
 ---
 
-## 🆕 2026 Kling 3.0 / 3.0 Omni / Motion Control 3.0 完整升級
+## 2026 Kling 3.0 / 3.0 Omni / Motion Control 3.0 完整升級
 
 **重要：** 2026-02-05 發布 Kling 3.0，2026-03-04 Motion Control 3.0。舊 2.1/2.6 Pro 仍可用但 3.0 是主力。
 

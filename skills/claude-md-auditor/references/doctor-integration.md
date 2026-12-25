@@ -6,7 +6,7 @@
 // doctor-integration.js
 export async function runDoctorChecks() {
   const auditor = new ClaudeMdAuditor();
-  
+
   const checks = [
     {
       name: 'CLAUDE.md Length',
@@ -80,13 +80,13 @@ export async function runDoctorChecks() {
         }
       }
     ];
-    
+
     const results = [];
     for (const check of checks) {
       const result = await check.check();
       results.push({ name: check.name, ...result });
     }
-    
+
     return results;
   }
 ```
@@ -111,13 +111,13 @@ export async function runDoctorChecks() {
 
 | Claim | Fonte | Status |
 |-------|-------|--------|
-| CLAUDE.md ideal: 200 lines | Anthropic Docs | ✅ Confirmado |
-| CLAUDE.md ideal: 5000 words | Anthropic Docs | ✅ Confirmado |
-| Models follow 150-200 instructions | Anthropic Docs | ✅ Confirmado |
-| Path-specific rules lazy load | Anthropic Docs | ✅ Confirmado |
-| HTML comments ignored by Claude | Simon Scrapes | ✅ Confirmado |
-| Prompt for next session | Paul's Programming Notes | ✅ Confirmado |
-| Process rules → hooks | Cole Medin video | ✅ Confirmado |
-| Vague rules hurt performance | Simon Scrapes | ✅ Confirmado |
+| CLAUDE.md ideal: 200 lines | Anthropic Docs | PASS: Confirmado |
+| CLAUDE.md ideal: 5000 words | Anthropic Docs | PASS: Confirmado |
+| Models follow 150-200 instructions | Anthropic Docs | PASS: Confirmado |
+| Path-specific rules lazy load | Anthropic Docs | PASS: Confirmado |
+| HTML comments ignored by Claude | Simon Scrapes | PASS: Confirmado |
+| Prompt for next session | Paul's Programming Notes | PASS: Confirmado |
+| Process rules → hooks | Cole Medin video | PASS: Confirmado |
+| Vague rules hurt performance | Simon Scrapes | PASS: Confirmado |
 
 ---

@@ -20,11 +20,11 @@ dos vídeos Ratos de IA (`Ji_E_Y92hmE`, `BuNVNP7FZUo`, `eavvcO-90Hk`, `5LyNOEOsV
 
 | Claim | Status | Fonte |
 |---|---|---|
-| Google Ads MCP oficial, Python, **read-only** (`list_accessible_customers`, `search` GAQL, `get_resource_metadata`) | ✅ | https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server + https://github.com/googleads/google-ads-mcp |
-| Meta Ads MCP oficial, remoto `https://mcp.facebook.com/ads`, cria/gerencia via agente (app + permissão `ads_mcp_management`) | ✅ | https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-overview + blog 2026-07-16 |
-| Google Ads API mutations (write) via client libraries | ✅ | https://developers.google.com/google-ads/api |
-| Meta Marketing API campaign/adset/ad structure | ✅ | https://developers.facebook.com/docs/marketing-api |
-| Token Lean (MCP 55–135k/sessão vs API direta ~5k) | ⚠️ vindo de 1 vídeo (`BuNVNP7FZUo`), não validado — medir no seu uso | vídeo, confirmar com `cost-aware-llm-pipeline` |
+| Google Ads MCP oficial, Python, **read-only** (`list_accessible_customers`, `search` GAQL, `get_resource_metadata`) | PASS: | https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server + https://github.com/googleads/google-ads-mcp |
+| Meta Ads MCP oficial, remoto `https://mcp.facebook.com/ads`, cria/gerencia via agente (app + permissão `ads_mcp_management`) | PASS: | https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-overview + blog 2026-07-16 |
+| Google Ads API mutations (write) via client libraries | PASS: | https://developers.google.com/google-ads/api |
+| Meta Marketing API campaign/adset/ad structure | PASS: | https://developers.facebook.com/docs/marketing-api |
+| Token Lean (MCP 55–135k/sessão vs API direta ~5k) | WARNING: vindo de 1 vídeo (`BuNVNP7FZUo`), não validado — medir no seu uso | vídeo, confirmar com `cost-aware-llm-pipeline` |
 
 ## Quando usar / NÃO usar
 
@@ -82,7 +82,7 @@ pausar, subir, relatar e alertar — sem montar app nem MCP.
 
 ### Fluxo de conexão (uma vez por conta)
 1. No Muse, abra as conexões e vincule o **Business Manager** e a
-   **conta de anúncios** (Meta; Google Ads segue o fluxo do § 0).
+**conta de anúncios** (Meta; Google Ads segue o fluxo do § 0).
 2. Confirme o acesso: liste as contas visíveis e confira se batem com
    as que você opera. Conta errada vinculada = relatório errado.
 3. Registre como no § 0: fuso, moeda, CPA/ROAS alvo, teto de gasto

@@ -27,16 +27,16 @@ sistema implementado.
 
 **NÃO é** (testa implementação — proibido):
 
-- ❌ "Verificar que o botão clica corretamente"
-- ❌ "Testar que o tratamento de erro funciona"
-- ❌ "Confirmar que a API retorna 200"
+- FAIL: "Verificar que o botão clica corretamente"
+- FAIL: "Testar que o tratamento de erro funciona"
+- FAIL: "Confirmar que a API retorna 200"
 
 **É** (testa qualidade dos requisitos):
 
-- ✅ "Os requisitos de hierarquia visual estão definidos para todos os tipos de card? [Completude]"
-- ✅ "'Display proeminente' está quantificado com tamanho/posição específicos? [Clareza]"
-- ✅ "Os requisitos de hover são consistentes em todos os elementos interativos? [Consistência]"
-- ✅ "O spec define o que acontece quando a imagem do logo falha ao carregar? [Edge Case]"
+- PASS: "Os requisitos de hierarquia visual estão definidos para todos os tipos de card? [Completude]"
+- PASS: "'Display proeminente' está quantificado com tamanho/posição específicos? [Clareza]"
+- PASS: "Os requisitos de hover são consistentes em todos os elementos interativos? [Consistência]"
+- PASS: "O spec define o que acontece quando a imagem do logo falha ao carregar? [Edge Case]"
 
 Metáfora: se o spec é código escrito em português, o checklist é a suíte de
 testes unitários dele. Testa-se se os requisitos estão bem escritos, completos,

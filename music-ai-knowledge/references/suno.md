@@ -17,7 +17,7 @@
 - **Personas 已改名為 Voices**（v5.5）。舊 Personas 全部保留在新的 **Voices 分頁**，不會遺失。
 - **v5 的所有 prompt / meta tags / negative prompts / style tags 在 v5.5 完全相容**，沒有任何移除或改變 — 不需要重寫既有 prompt 範本。
 - **免費帳號實際拿到 `v4.5-all`**（每日 50 credits ≈ 10 首，非商用）。送出後 Suno 常**額外附贈 2 首 v5.x Preview 試聽片段**（~1:08，要升 Pro 才能下載完整版）— 這是 upsell 機制。
-- **Studio DAW 綁 Premier**（$24/月 起）；Pro 可用 v5 model 但**不含 Studio**。（Studio↔Pro 細節見 §8.5，部分來源說法不一，標 (待驗證)）
+- **Studio DAW 綁 Premier**（$24/月 起）；Pro 可用 v5 model 但**不含 Studio**。（StudioPro 細節見 §8.5，部分來源說法不一，標 (待驗證)）
 
 ---
 
@@ -395,7 +395,7 @@ brass stabs, rising tension into heroic climax, 120 BPM, dramatic and heroic
 Lyrics:
 [Instrumental, rising tension]
 ```
-（⚠️ 寫風格詞，**不要寫作曲家本名**如 Hans Zimmer — 侵權降級）
+（WARNING: 寫風格詞，**不要寫作曲家本名**如 Hans Zimmer — 侵權降級）
 
 **4. Shibuya-kei / J-pop**
 ```
@@ -452,13 +452,13 @@ Morning light through the broken blind / Coffee cold on the windowsill ...
 
 | 方案 | 月費 | credits | 商用 | 重點 |
 |---|---|---|---|---|
-| **Basic / Free** | $0 | 50/天（≈10 首）| ❌ 非商用 | model `v4.5-all`，MP3 only |
-| **Pro** | $10（年繳 $8）| 2,500/月（≈500 首）| ✅ | v5 model、commercial、WAV/stems/video |
-| **Premier** | $30（年繳 $24）| 10,000/月（≈2,000 首）| ✅ | + **Suno Studio DAW**、early access |
+| **Basic / Free** | $0 | 50/天（≈10 首）| FAIL: 非商用 | model `v4.5-all`，MP3 only |
+| **Pro** | $10（年繳 $8）| 2,500/月（≈500 首）| PASS: | v5 model、commercial、WAV/stems/video |
+| **Premier** | $30（年繳 $24）| 10,000/月（≈2,000 首）| PASS: | + **Suno Studio DAW**、early access |
 
 - **credits 每日/每月不結轉**；加購 top-up credits 不過期但需有效訂閱才能用。
 - 商用權**只涵蓋訂閱期間做的歌**（退訂前產出的歌之權利請複查官方條款）。
-- **Studio↔Pro/Premier**：多數來源說 Studio 綁 Premier；少數說 Pro 也能開編輯。送出實際操作前以官方 Pricing 頁為準 **(待驗證)**。
+- **StudioPro/Premier**：多數來源說 Studio 綁 Premier；少數說 Pro 也能開編輯。送出實際操作前以官方 Pricing 頁為準 **(待驗證)**。
 
 ---
 

@@ -6,10 +6,10 @@ Baseado no vídeo Pavan Adhav `0ZSFOAyb5Og / -Pz6rEVuw9Q / zPDh4OSuBTU` + valida
 
 | Claim | Status | Fonte |
 |---|---|---|
-| `stripe.webhooks.constructEvent(payload, header, secret)` verifica assinatura com `stripe-signature` + raw body | ✅ | `/stripe/stripe-node` → `Webhooks.ts:verifyHeader` + `examples/webhook-signing/express/main.ts` |
-| `express.raw({type:'application/json'})` obrigatório no endpoint `/webhook` (não usar `express.json()` antes) | ✅ | `examples/webhook-signing/express/main.ts` — middleware condicional `if (req.originalUrl==='/webhook') next()` |
-| `generateTestHeaderString` para testes unitários | ✅ | `test/Webhook.spec.ts` + `examples/webhook-signing/test/main.ts` |
-| Stripe CLI `stripe listen --forward-to localhost:3000/webhook` para dev sem ngrok | ✅ | `/stripe/stripe-cli` |
+| `stripe.webhooks.constructEvent(payload, header, secret)` verifica assinatura com `stripe-signature` + raw body | PASS: | `/stripe/stripe-node` → `Webhooks.ts:verifyHeader` + `examples/webhook-signing/express/main.ts` |
+| `express.raw({type:'application/json'})` obrigatório no endpoint `/webhook` (não usar `express.json()` antes) | PASS: | `examples/webhook-signing/express/main.ts` — middleware condicional `if (req.originalUrl==='/webhook') next()` |
+| `generateTestHeaderString` para testes unitários | PASS: | `test/Webhook.spec.ts` + `examples/webhook-signing/test/main.ts` |
+| Stripe CLI `stripe listen --forward-to localhost:3000/webhook` para dev sem ngrok | PASS: | `/stripe/stripe-cli` |
 
 ## Pipeline (4 passos)
 
@@ -42,7 +42,7 @@ app.post('/webhook', express.raw({ type: 'application/json' }), (req, res) => {
   try {
     event = stripe.webhooks.constructEvent(req.body, sig, webhookSecret);
   } catch (err: any) {
-    console.log(`❌ Webhook Error: ${err.message}`);
+    console.log(`FAIL: Webhook Error: ${err.message}`);
     return res.status(400).send(`Webhook Error: ${err.message}`);
   }
 
@@ -52,13 +52,13 @@ app.post('/webhook', express.raw({ type: 'application/json' }), (req, res) => {
   switch (event.type) {
     case 'payment_intent.succeeded': {
       const pi = event.data.object as Stripe.PaymentIntent;
-      console.log(`💰 PI ${pi.id} ${pi.amount_received} ${pi.currency}`);
+      console.log(` PI ${pi.id} ${pi.amount_received} ${pi.currency}`);
       // TODO: fulfillOrder(pi)
       break;
     }
     case 'charge.succeeded': {
       const ch = event.data.object as Stripe.Charge;
-      console.log(`💵 Charge ${ch.id}`);
+      console.log(` Charge ${ch.id}`);
       break;
     }
     case 'customer.subscription.created':

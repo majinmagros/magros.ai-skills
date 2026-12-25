@@ -10,21 +10,21 @@
 
 ---
 
-## 🆕 2026-05-18 社群證據版（推翻部分前期斷言）
+## 2026-05-18 社群證據版（推翻部分前期斷言）
 
 **Source：** [`YouMind-OpenLab/awesome-seedance-2-prompts`](https://github.com/YouMind-OpenLab/awesome-seedance-2-prompts)（CC BY 4.0；截至 2026-05-31 repository 顯示 3,552 prompts）。篇數代表覆蓋量，不代表 3,552 次獨立成功驗證；2.5 新案例與去重規則見 [seedance-2-5-community-playbook.md](seedance-2-5-community-playbook.md)。
 
-### ⚠️ 推翻：以下 2026-04-21 斷言是錯的（Seedance 2.0 已升級）
+### WARNING: 推翻：以下 2026-04-21 斷言是錯的（Seedance 2.0 已升級）
 
 | 我之前說 | 實際是 | 證據 |
 |---|---|---|
-| ❌ `cinematic` 是 generic 不能用 | ✅ Seedance 2.0 **大量吃** `cinematic` | Featured #1 #3 #6 + Wing Chun + Coca-Cola + 50%+ 社群 prompt 都用 |
-| ❌ 35mm / 50mm 鏡頭沒效果 | ✅ **焦段 token 有效** | Wing Chun: `close 35mm follow shot, 50mm lateral tracking, 28mm push-in shot` |
-| ❌ 4+ shots 擠 15s = 災難 | ✅ **3-5 shots/15s 是甜蜜點**，前提是有時間區塊 | 6 Featured 全部 3 shots×5s 結構 |
-| ❌ 長度 60-100 字 | ✅ **單鏡 60-100 / 多鏡 200-700 字** | Featured #1 ~600 字、#4 ~400 字、Wing Chun ~400 字 |
-| ❌ 所有導演名都爛 | ⚠️ **分流**：藝術運動/品牌風格 ✅，個別 DP 名 ⚠️ | ✅ `Pixar style / Studio Ghibli / 90s anime film / Fast and Furious inspired / Bloom & Wild / Eric Chauvin`；⚠️ 純 DP 名仍弱證據 |
+| FAIL: `cinematic` 是 generic 不能用 | PASS: Seedance 2.0 **大量吃** `cinematic` | Featured #1 #3 #6 + Wing Chun + Coca-Cola + 50%+ 社群 prompt 都用 |
+| FAIL: 35mm / 50mm 鏡頭沒效果 | PASS: **焦段 token 有效** | Wing Chun: `close 35mm follow shot, 50mm lateral tracking, 28mm push-in shot` |
+| FAIL: 4+ shots 擠 15s = 災難 | PASS: **3-5 shots/15s 是甜蜜點**，前提是有時間區塊 | 6 Featured 全部 3 shots×5s 結構 |
+| FAIL: 長度 60-100 字 | PASS: **單鏡 60-100 / 多鏡 200-700 字** | Featured #1 ~600 字、#4 ~400 字、Wing Chun ~400 字 |
+| FAIL: 所有導演名都爛 | WARNING: **分流**：藝術運動/品牌風格 PASS:，個別 DP 名 WARNING: | PASS: `Pixar style / Studio Ghibli / 90s anime film / Fast and Furious inspired / Bloom & Wild / Eric Chauvin`；WARNING: 純 DP 名仍弱證據 |
 
-### ✅ 仍然正確
+### PASS: 仍然正確
 
 - ONE verb per shot（時間區塊內單動作）
 - Constraints tail 必放
@@ -33,7 +33,7 @@
 - `fast` 仍是垃圾詞 — 改用 `extreme speed / high-octane / rapid / kinetic / explosive acceleration`
 - Subject 前 10-15 token early-weight
 
-### 🆕 新發現的關鍵 pattern（**這次寫法重點**）
+### 新發現的關鍵 pattern（**這次寫法重點**）
 
 #### 1. Bracketed labels（方括號層級）是 Seedance 2.0 主流結構
 
@@ -81,14 +81,14 @@
 Format: Vertical 9:16 • UHD 8K • IMAX Fantasy Camera • Dolby Atmos • Hyper Realism
 ```
 
-`8K / 4K / UHD / 1080p` 都吃。⚠️ 2026-04-21 我說「`8K` 是 generic」是錯的，Seedance 2.0 對解析度 token 有反應。
+`8K / 4K / UHD / 1080p` 都吃。WARNING: 2026-04-21 我說「`8K` 是 generic」是錯的，Seedance 2.0 對解析度 token 有反應。
 
 #### 6. Audio Profile（4-modal Seedance 2.0 殺手鐧）
 
 Seedance 2.0 支援**原生音訊**生成。Audio 段必寫：
 
 ```
-Sound design: fabric friction, realistic wooden impacts, air swishes, breathing, 
+Sound design: fabric friction, realistic wooden impacts, air swishes, breathing,
 stone footwork, subtle ambient wind, bamboo rustling.
 ```
 
@@ -97,7 +97,7 @@ stone footwork, subtle ambient wind, bamboo rustling.
 ```
 Audio Profile (visualized):
 - Ambient: deafening seismic roar, crackle of plasma-ignited ash
-- SFX: sharp metallic ping of crystalline wings  
+- SFX: sharp metallic ping of crystalline wings
 - Music: high-tempo taiko drum + electric guitar crescendo
 - Dialogue: low-energy whispering, 200-400ms pauses
 ```
@@ -112,16 +112,16 @@ no historical costume drama feel.
 no gore.
 ```
 
-⚠️ 仍然不能用 `--no blur` 這種 flag 語法，但 `no X` 自然語言 OK。
+WARNING: 仍然不能用 `--no blur` 這種 flag 語法，但 `no X` 自然語言 OK。
 
 #### 8. Lip-sync directive（角色 dialogue 時必加）
 
 ```
-Lip synchronization is natural and precise, 
-emotional micro-tremors and breathing are synchronized, 
-dialogue is low-energy whispering with a shy tone, 
-natural short pauses between 200-400 milliseconds, 
-the mouth only moves slightly when speaking, 
+Lip synchronization is natural and precise,
+emotional micro-tremors and breathing are synchronized,
+dialogue is low-energy whispering with a shy tone,
+natural short pauses between 200-400 milliseconds,
+the mouth only moves slightly when speaking,
 without exaggeration or robotic feel.
 ```
 
@@ -129,7 +129,7 @@ without exaggeration or robotic feel.
 
 社群實戰 prompt 都註明創作者 X handle。雖然不影響生成品質，但**追蹤誰的 prompt 好用**是元學習。
 
-### 📚 完整 community-validated playbook 範本
+### 完整 community-validated playbook 範本
 
 #### 範本 0：高約束參考圖長片
 
@@ -182,8 +182,8 @@ no deformation, drift, no extra text/watermarks, locked horizon, stable temporal
 #### 範本 B：Single-shot 5-10s（簡短描述）
 
 ```
-<format anchor + style stack>. <Subject early-weight + 1 visual chip>. 
-<Camera move + lens>. <Lighting + atmosphere>. <ONE action>. 
+<format anchor + style stack>. <Subject early-weight + 1 visual chip>.
+<Camera move + lens>. <Lighting + atmosphere>. <ONE action>.
 <no X negatives>. <resolution>.
 ```
 
@@ -191,7 +191,7 @@ no deformation, drift, no extra text/watermarks, locked horizon, stable temporal
 
 > `Cinematic action sequence on top of speeding armored trucks racing through a neon dystopian megacity during torrential rain, holographic billboards flickering through smog. Camera mounted inches above wet asphalt weaving through traffic. Rain streaks aggressively across the lens. Slow-motion impact shakes the truck violently. No distortion, no stretching. 4K ultra-realistic.`
 
-### 🎬 範例：6 Featured Prompts 完整收錄
+### 範例：6 Featured Prompts 完整收錄
 
 → 見 [../templates/preset-packs.md §Seedance 2.0 Community Featured](../templates/preset-packs.md)
 
@@ -203,7 +203,7 @@ no deformation, drift, no extra text/watermarks, locked horizon, stable temporal
 - 80-year-old rapper MV（中文）— Featured #5
 - Street racing（英文）— Featured #6
 
-### 📊 107 Prompts 分類
+### 107 Prompts 分類
 
 | 類別 | 數量 | 代表 |
 |---|---|---|
@@ -221,7 +221,7 @@ no deformation, drift, no extra text/watermarks, locked horizon, stable temporal
 
 ---
 
-## ⚡ 2026-04-21 實戰鐵律（保留 — 已被 2026-05-18 更新部分推翻）
+## 2026-04-21 實戰鐵律（保留 — 已被 2026-05-18 更新部分推翻）
 
 **4 次 Seedance 2.0 pro 戰鬥 prompt 實測 + 跨平台社群研究的結論：**
 
@@ -255,9 +255,9 @@ Subject + Action + Scene + Light + Camera + Style + Quality + Constraints
 
 ### 騎馬戰鬥專屬 tip（今天實戰驗證）
 
-- ✅ **低角度 tracking dolly 沿馬側**跑 + dust/steam 粒子 + locked horizon + 1 鏡慢動作
-- ❌ **chaotic wide cavalry charge**（千軍衝鋒大遠景）= 失敗率最高
-- ✅ **Reference video cheat**：上傳 ≤15s 動作參考 + `imitate the movements of @video1` — 中國創作者公認武打最大 quality jump
+- PASS: **低角度 tracking dolly 沿馬側**跑 + dust/steam 粒子 + locked horizon + 1 鏡慢動作
+- FAIL: **chaotic wide cavalry charge**（千軍衝鋒大遠景）= 失敗率最高
+- PASS: **Reference video cheat**：上傳 ≤15s 動作參考 + `imitate the movements of @video1` — 中國創作者公認武打最大 quality jump
 
 ### 戰鬥 three-beat（多鏡頭結構）
 
@@ -287,7 +287,7 @@ Wide (建立間距) → Medium (跟拍節奏) → Close-up (衝擊 / 呼吸 / �
 
 - Seedance 2.0 pro 15s = **210 STAR**
 - Seedance 2.0 pro 10s = **140 STAR**
-- ⚠️ 「我想修改」flow 會 reset duration 到 10s（見 automation/site-profiles/oiioii.md §12.9.9）
+- WARNING: 「我想修改」flow 會 reset duration 到 10s（見 automation/site-profiles/oiioii.md §12.9.9）
 
 詳完整社群研究證據：[community-prompt-patterns.md](community-prompt-patterns.md)
 
@@ -298,7 +298,7 @@ Wide (建立間距) → Medium (跟拍節奏) → Close-up (衝擊 / 呼吸 / �
 最簡：`Subject + Action`
 完整：`Subject + Action + Scene + Camera + Style`
 
-⚠️ **2026-04-21 實戰補充：Constraints + Light + Quality 這 3 維官方沒寫但是必要**。見上面「8 維公式」。
+WARNING: **2026-04-21 實戰補充：Constraints + Light + Quality 這 3 維官方沒寫但是必要**。見上面「8 維公式」。
 
 混搭可自由組合，不用每段都寫。
 

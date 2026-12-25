@@ -60,7 +60,7 @@ constituição separada e explícita.
   de sucesso). Inclua só critérios que exigem trabalho construível — exclua
   métricas de resultado pós-launch (ex.: "reduzir tickets em 50%").
 - **Inventário de ações de usuário**: ações discretas com critérios de aceite.
-- **Mapa de cobertura**: cada tarefa ↔ requisitos/stories (por referência
+- **Mapa de cobertura**: cada tarefa  requisitos/stories (por referência
   explícita ou inferência por palavras-chave).
 - **Regras da constituição**: princípios e declarações normativas.
 

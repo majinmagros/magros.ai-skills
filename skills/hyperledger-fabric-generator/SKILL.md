@@ -17,12 +17,12 @@ Ferramenta web que gera boilerplate completo Hyperledger Fabric: CA, peers, orde
 
 | Claim | Status | Fonte |
 |---|---|---|
-| Hyperledger Fabric platform | ✅ | Context7 `/hyperledger/fabric` |
-| Fabric CA (certificate authority) | ✅ | Context7 `/hyperledger/fabric` |
-| Fabric chaincode (Go/Node.js) | ✅ | Context7 `/hyperledger-caliper/caliper` |
-| Fabric Explorer (dashboard) | ✅ | GitHub `hyperledger/blockchain-explorer` |
-| Fabric Caliper (benchmark) | ✅ | Context7 `/hyperledger-caliper/caliper` |
-| Fabric Gateway SDK (Node.js) | ✅ | Context7 `/hyperledger/fabric` |
+| Hyperledger Fabric platform | PASS: | Context7 `/hyperledger/fabric` |
+| Fabric CA (certificate authority) | PASS: | Context7 `/hyperledger/fabric` |
+| Fabric chaincode (Go/Node.js) | PASS: | Context7 `/hyperledger-caliper/caliper` |
+| Fabric Explorer (dashboard) | PASS: | GitHub `hyperledger/blockchain-explorer` |
+| Fabric Caliper (benchmark) | PASS: | Context7 `/hyperledger-caliper/caliper` |
+| Fabric Gateway SDK (Node.js) | PASS: | Context7 `/hyperledger/fabric` |
 
 ---
 
@@ -45,7 +45,7 @@ Ferramenta web que gera boilerplate completo Hyperledger Fabric: CA, peers, orde
 
 ```
 ┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐
-│ 1. CA       │───▶│ 2. PEERS    │───▶│ 3. ORDERERS │───▶│ 4. CHANNELS │───▶│ 5. CHAINCODE│───▶│ 6. EXPLORER │───▶│ 7. CALIPER  │───▶│ 8. API NODE │
+│ 1. CA       │───│ 2. PEERS    │───│ 3. ORDERERS │───│ 4. CHANNELS │───│ 5. CHAINCODE│───│ 6. EXPLORER │───│ 7. CALIPER  │───│ 8. API NODE │
 │ Certificate │    │ Peer orgs   │    │ Raft/Etcd   │    │ Configtx    │    │ Lifecycle   │    │ Dashboard   │    │ Benchmark   │    │ Gateway SDK │
 │ Authority   │    │ MSP/Anchor  │    │ Consensus   │    │ Profiles    │    │ Install/    │    │ Monitoring  │    │ Performance │    │ REST API    │
 └─────────────┘    └─────────────┘    └─────────────┘    └─────────────┘    └─────────────┘    └─────────────┘    └─────────────┘    └─────────────┘

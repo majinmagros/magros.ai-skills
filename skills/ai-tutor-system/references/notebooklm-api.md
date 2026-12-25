@@ -82,19 +82,19 @@ async function generateLessonPodcast(lesson: Lesson, notebookId: string): Promis
     type: "audio",
     // opcional: instruções de estilo
   });
-  
+
   const artifact = await client.artifacts.wait_for_completion({
     notebook_id: notebookId,
     task_id: task.task_id
   });
-  
+
   const audioPath = `lessons/${lesson.id}/podcast.m4a`;
   await client.artifacts.download_audio({
     notebook_id: notebookId,
     artifact_id: artifact.id,
     path: audioPath
   });
-  
+
   return audioPath;
 }
 ```

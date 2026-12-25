@@ -110,7 +110,7 @@ export default function NetworkConfig({ onNext, formData, setFormData }) {
       <Card>
         <CardContent>
           <Typography variant="h5" gutterBottom>Network Configuration</Typography>
-          
+
           <Grid container spacing={3}>
             <Grid item xs={12} sm={6}>
               <TextField
@@ -121,7 +121,7 @@ export default function NetworkConfig({ onNext, formData, setFormData }) {
                 fullWidth
               />
             </Grid>
-            
+
             <Grid item xs={12} sm={6}>
               <TextField
                 {...register('peerPerOrg')}
@@ -131,7 +131,7 @@ export default function NetworkConfig({ onNext, formData, setFormData }) {
                 fullWidth
               />
             </Grid>
-            
+
             <Grid item xs={12} sm={6}>
               <TextField
                 {...register('ordererCount')}
@@ -141,7 +141,7 @@ export default function NetworkConfig({ onNext, formData, setFormData }) {
                 fullWidth
               />
             </Grid>
-            
+
             <Grid item xs={12} sm={6}>
               <Select {...register('consensus')} label="Consensus" fullWidth>
                 <MenuItem value="etcdraft">etcdraft (Raft)</MenuItem>
@@ -149,7 +149,7 @@ export default function NetworkConfig({ onNext, formData, setFormData }) {
                 <MenuItem value="solo">Solo (Dev Only)</MenuItem>
               </Select>
             </Grid>
-            
+
             <Grid item xs={12}>
               <FormControlLabel control={<Switch {...register('enableTLS')} />} label="Enable TLS" />
             </Grid>
@@ -162,7 +162,7 @@ export default function NetworkConfig({ onNext, formData, setFormData }) {
             <Grid item xs={12}>
               <FormControlLabel control={<Switch {...register('enableCaliper')} />} label="Enable Caliper Benchmark" />
             </Grid>
-            
+
             <Grid item xs={12}>
               <Button type="submit" variant="contained" size="large" fullWidth>
                 Next: Channel Configuration
@@ -230,7 +230,7 @@ export default function OrgDetails({ orgCount, formData, setFormData, onNext, on
           </CardContent>
         </Card>
       ))}
-      
+
       <Button type="submit" variant="contained" fullWidth>Next: Channel Configuration</Button>
       <Button onClick={onBack} variant="outlined" fullWidth style={{ marginTop: 8 }}>Back</Button>
     </form>
@@ -317,43 +317,43 @@ class FabricGenerator {
 
     generate() {
         const files = {};
-        
+
         // 1. crypto-config.yaml
         files['crypto-config.yaml'] = this.generateCryptoConfig();
-        
+
         // 2. configtx.yaml
         files['configtx.yaml'] = this.generateConfigTx();
-        
+
         // 3. docker-compose.yaml
         files['docker-compose.yaml'] = this.generateDockerCompose();
-        
+
         // 4. Chaincode
         files['chaincode/assettransfer/main.go'] = this.generateChaincodeGo();
         files['chaincode/assettransfer/lib/assettransfer.js'] = this.generateChaincodeJS();
-        
+
         // 4. Explorer
         files['explorer/config.json'] = this.generateExplorerConfig();
         files['explorer/connection-profile/org1-network.json'] = this.generateConnectionProfile();
-        
+
         // 5. Caliper
         files['caliper/caliper-config.yaml'] = this.generateCaliperConfig();
         files['caliper/workload/assettransfer.js'] = this.generateCaliperWorkload();
-        
+
         // 6. API Server
         files['api/server.js'] = this.generateAPIServer();
         files['api/gateway.js'] = this.generateGateway();
-        
+
         // 7. Scripts
         files['scripts/deploy.sh'] = this.generateDeployScript();
         files['scripts/enroll-identities.js'] = this.generateEnrollScript();
-        
+
         return files;
     }
 
     generateCryptoConfig() {
         const { orgCount, ordererCount } = this.config;
         let yaml = `PeerOrgs:\n`;
-        
+
         for (let i = 1; i <= this.config.orgCount; i++) {
             const org = this.config.orgs[i - 1];
             yaml += `  - Name: ${org.name}\n`;
@@ -364,13 +364,13 @@ class FabricGenerator {
             yaml += `      SANS:\n        - "localhost"\n`;
             yaml += `    Users:\n      Count: ${org.usersCount}\n`;
         }
-        
+
         yaml += `\nOrdererOrgs:\n`;
         yaml += `  - Name: Orderer\n    Domain: example.com\n    EnableNodeOUs: true\n    Specs:\n`;
         for (let i = 1; i <= this.config.ordererCount; i++) {
             yaml += `      - Hostname: orderer${i}\n        SANS:\n          - "localhost"\n`;
         }
-        
+
         return yaml;
     }
 
@@ -420,7 +420,7 @@ class FabricGenerator {
 # deploy.sh - Deploy Fabric network
 set -e
 
-echo "🚀 Deploying Hyperledger Fabric Network"
+echo " Deploying Hyperledger Fabric Network"
 
 # 1. Generate crypto material
 cryptogen generate --config=crypto-config.yaml --output=crypto-config
@@ -450,7 +450,7 @@ peer channel update -o orderer.example.com:7050 -c mychannel -f ./channel-artifa
 peer lifecycle chaincode install assettransfer.tar.gz
 peer lifecycle chaincode approveformyorg ...
 
-echo "✅ Network deployed successfully!"
+echo "PASS: Network deployed successfully!"
 `;
     }
 
@@ -477,10 +477,10 @@ router.post('/generate', async (req, res) => {
         const config = req.body;
         const generator = new FabricGenerator(config);
         const files = generator.generate();
-        
+
         // Return as downloadable zip or file tree
-        res.json({ 
-            success: true, 
+        res.json({
+            success: true,
             files: Object.keys(files),
             preview: Object.fromEntries(
                 Object.entries(files).slice(0, 10).map(([k, v]) => [k, v.substring(0, 200)])
@@ -495,14 +495,14 @@ router.post('/download', async (req, res) => {
     // Generate zip file and send
     const archiver = require('archiver');
     const archive = archiver('zip');
-    
+
     res.attachment('fabric-network.zip');
     archive.pipe(res);
-    
+
     Object.entries(req.body.files).forEach(([name, content]) => {
         archive.append(content, { name });
     });
-    
+
     await archive.finalize();
 });
 
@@ -580,9 +580,9 @@ services:
   caliper:
     image: hyperledger/caliper:latest
     command: >
-      sh -c "npx caliper launch manager 
-        --caliper-workspace /workspace 
-        --caliper-benchconfig caliper-config.yaml 
+      sh -c "npx caliper launch manager
+        --caliper-workspace /workspace
+        --caliper-benchconfig caliper-config.yaml
         --caliper-networkconfig network-config.yaml"
     volumes:
       - ./:/workspace

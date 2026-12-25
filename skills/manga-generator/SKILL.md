@@ -22,7 +22,7 @@ História: "Mei descobre um portal" → âncora: cabelo azul, jaqueta vermelha
 → 4 painéis com Mei consistente + diálogos (DiffSensei/Comic AI)
 ```
 
-> ✅ **VERIFICADO (2026-08-26):** ferramentas confirmadas nesta sessão.
+> PASS: **VERIFICADO (2026-08-26):** ferramentas confirmadas nesta sessão.
 > Opções reais: **DiffSensei** (research, CVPR 2025 — manga customizado com
 > adaptação de personagem, github.com/jianzongwu/DiffSensei), **Comic AI**
 > (comicai.com), **Adobe Firefly** (ai-comic-generator, comercial-safe),

@@ -63,11 +63,11 @@ ScrollTrigger.create({
     const progress = self.progress;
     const radius = 30;
     const angle = progress * Math.PI * 4; // 2 full orbits
-    
+
     camera.position.x = Math.sin(angle) * radius;
     camera.position.z = Math.cos(angle) * radius;
     camera.position.y = 15 + Math.sin(progress * Math.PI * 2) * 5;
-    
+
     camera.lookAt(0, 0, 0);
   }
 });
@@ -112,9 +112,9 @@ blocks.forEach((block, index) => {
 
 // Scale on scroll into view
 blocks.forEach((block, id) => {
-  gsap.fromTo(block.scale, 
+  gsap.fromTo(block.scale,
     { x: 0, y: 0, z: 0 },
-    { 
+    {
       x: 1, y: 1, z: 1,
       duration: 1,
       ease: 'back.out(1.7)',
@@ -158,13 +158,13 @@ cameraPath.forEach((point, i) => {
     duration: 1,
     ease: 'power2.inOut'
   }, i === 0 ? 0 : '>-0.5'); // Overlap slightly
-  
+
   pathTimeline.to(camera, {
     fov: point.fov,
     duration: 1,
     ease: 'power2.inOut'
   }, i === 0 ? 0 : '>-0.5');
-  
+
   // Camera lookAt target
   pathTimeline.to({}, {
     duration: 1,

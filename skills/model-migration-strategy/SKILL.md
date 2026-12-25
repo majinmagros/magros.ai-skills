@@ -39,11 +39,11 @@ Migração segura entre famílias: **eval suite primeiro**, sem hyper-optimizati
 
 | Claim | Status | Fonte |
 |---|---|---|
-| Eval suite FIRST before migration | ✅ | Video + Anthropic best practices |
-| Avoid hyper-optimization per model family | ✅ | Video |
-| GPT-5: mais em dashes, AI telltale signs | ✅ | Video (empirical) |
-| New failure modes per family | ✅ | Video |
-| Cost attribution granularity | ✅ | Video |
+| Eval suite FIRST before migration | PASS: | Video + Anthropic best practices |
+| Avoid hyper-optimization per model family | PASS: | Video |
+| GPT-5: mais em dashes, AI telltale signs | PASS: | Video (empirical) |
+| New failure modes per family | PASS: | Video |
+| Cost attribution granularity | PASS: | Video |
 
 ---
 

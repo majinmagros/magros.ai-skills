@@ -1,10 +1,10 @@
 # Guia de Portabilidade Universal (Universal Portability Guide)
 
-**Versão:** 1.0  
-**Gerado em:** 2026-08-29  
-**Repositório:** magros.ai-skills (ECC-based)  
-**Total de skills:** 371  
-**Plataformas suportadas:** 12  
+**Versão:** 1.0
+**Gerado em:** 2026-08-29
+**Repositório:** magros.ai-skills (ECC-based)
+**Total de skills:** 371
+**Plataformas suportadas:** 12
 
 ---
 
@@ -14,7 +14,7 @@ Este guia documenta **como cada comando, hook, MCP, agente, skill e integração
 
 ### Princípios de Design Portável
 
-1. **Core = Markdown + Scripts determinísticos** — O conteúdo dos SKILL.md, eferences/, scripts/ é 100% portável (texto, Python, JS, YAML)
+1. **Core = Markdown + Scripts determinísticos** — O conteúdo dos SKILL.md,eferences/, scripts/ é 100% portável (texto, Python, JS, YAML)
 2. **Integrações = Específicas por plataforma** — Hooks, slash commands, MCP config, agents loading, permissions, memory, cost tracking variam por plataforma
 3. **Adapters = Camada de tradução** — Para cada skill com integração nativa, fornecemos dapters/<plataforma>/ com arquivos prontos
 4. **Progressive Disclosure** — Frontmatter (sempre) → SKILL.md (ativado) → references/scripts (sob demanda)
@@ -27,7 +27,7 @@ Fonte única da verdade: docs/command-registry.json (gerado por scripts/generate
 
 | Categoria | Quantidade | Descrição |
 |---|---|---|
-| **Skills** | 371 | Cada uma com SKILL.md + eferences/ + scripts/ |
+| **Skills** | 371 | Cada uma com SKILL.md +eferences/ + scripts/ |
 | **Root Commands** | 94 | Slash commands em commands/ (core ECC) |
 | **Skill Commands** | 5 | Slash commands em skills/*/references/claude-commands/ (fusion-harness) |
 | **Hooks** | 3 | Scripts em hooks/ + skills/*/hooks/ |
@@ -40,15 +40,15 @@ Fonte única da verdade: docs/command-registry.json (gerado por scripts/generate
 
 | Capacidade | claude-code | claude-project | opencode | cursor | codex | gemini-cli | zed | qwen | kimi | hermes | openclaw | antigravity |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **Slash Commands** | ✅ Native | ✅ Native | ✅ Native | ✅ Native | ✅ Native | ❌ Adapter | ❌ Adapter | ❌ Adapter | ❌ Adapter | ✅ Native | ✅ Native | ❌ Adapter |
-| **Hooks** | ✅ Native | ✅ Native | ✅ Native | ✅ Native | ✅ Native | ❌ Adapter | ❌ Adapter | ❌ | ❌ | ✅ Native | ✅ Native | ❌ |
-| **MCP** | ✅ Native | ✅ Native | ✅ Native | ✅ Native | ✅ Native | ✅ Native | ✅ Native | ❌ | ❌ | ✅ Native | ✅ Native | ❌ |
-| **Skills Loading** | ✅ Native | ✅ Native | ✅ Native | ✅ Native | ✅ Native | ✅ Native | ❌ | ✅ Native | ✅ Native | ✅ Native | ✅ Native | ❌ |
-| **Cost Tracking** | ✅ Native | ✅ Native | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| **Memory** | ✅ Native | ✅ Native | ✅ Native | ❌ | ❌ | ✅ Native | ❌ | ❌ | ❌ | ✅ Native | ✅ Native | ❌ |
-| **Permissions** | ✅ Native | ✅ Native | ✅ Native | ✅ Native | ✅ Native | ⚠️ Per-skill | ❌ | ❌ | ❌ | ✅ Native | ✅ Native | ❌ |
+| **Slash Commands** | PASS: Native | PASS: Native | PASS: Native | PASS: Native | PASS: Native | FAIL: Adapter | FAIL: Adapter | FAIL: Adapter | FAIL: Adapter | PASS: Native | PASS: Native | FAIL: Adapter |
+| **Hooks** | PASS: Native | PASS: Native | PASS: Native | PASS: Native | PASS: Native | FAIL: Adapter | FAIL: Adapter | FAIL: | FAIL: | PASS: Native | PASS: Native | FAIL: |
+| **MCP** | PASS: Native | PASS: Native | PASS: Native | PASS: Native | PASS: Native | PASS: Native | PASS: Native | FAIL: | FAIL: | PASS: Native | PASS: Native | FAIL: |
+| **Skills Loading** | PASS: Native | PASS: Native | PASS: Native | PASS: Native | PASS: Native | PASS: Native | FAIL: | PASS: Native | PASS: Native | PASS: Native | PASS: Native | FAIL: |
+| **Cost Tracking** | PASS: Native | PASS: Native | FAIL: | FAIL: | FAIL: | FAIL: | FAIL: | FAIL: | FAIL: | FAIL: | FAIL: | FAIL: |
+| **Memory** | PASS: Native | PASS: Native | PASS: Native | FAIL: | FAIL: | PASS: Native | FAIL: | FAIL: | FAIL: | PASS: Native | PASS: Native | FAIL: |
+| **Permissions** | PASS: Native | PASS: Native | PASS: Native | PASS: Native | PASS: Native | WARNING: Per-skill | FAIL: | FAIL: | FAIL: | PASS: Native | PASS: Native | FAIL: |
 
-**Legenda:** ✅ Native = suportado nativamente | ❌ = não suportado | ⚠️ Parcial | Adapter = requer adapter/customização
+**Legenda:** PASS: Native = suportado nativamente | FAIL: = não suportado | WARNING: Parcial | Adapter = requer adapter/customização
 
 ---
 
@@ -86,7 +86,7 @@ As seguintes skills têm arquivos de integração específicos (hooks, commands,
 | **agent-harness-construction** | (core portável) | — |
 | **agent-guardrails** | (core portável) | — |
 
-> **Nota:** Skills sem integrações nativas (apenas SKILL.md + eferences/ + scripts/) funcionam **em qualquer plataforma** que suporte carregar skills via Markdown.
+> **Nota:** Skills sem integrações nativas (apenas SKILL.md +eferences/ + scripts/) funcionam **em qualquer plataforma** que suporte carregar skills via Markdown.
 
 ---
 
@@ -134,9 +134,9 @@ skills/<skill-name>/
 
 Siga as regras em skills/universal-portability/references/portable-patterns.md:
 
-1. **Core portável primeiro** — Todo logic em SKILL.md, eferences/, scripts/
+1. **Core portável primeiro** — Todo logic em SKILL.md,eferences/, scripts/
 2. **Integrações isoladas** — Coloque hooks/commands/MCP em dapters/
-3. **Frontmatter universal** — 
+3. **Frontmatter universal** —
 ame, description com gatilhos claros
 4. **Scripts determinísticos** — Python/JS/Shell que rodam igual em qualquer lugar
 5. **Sem paths hardcoded** — Use variáveis de ambiente ou paths relativos
@@ -150,7 +150,7 @@ Script: scripts/ci/validate-portability.js
 Verifica:
 - [ ] Skills com integrações nativas têm dapters/ para plataformas declaradas no manifest
 - [ ] SKILL.md não usa sintaxe claude-specific sem fallback documentado
-- [ ] eferences/ tem portable-patterns.md linkado (para skills autorais)
+- [ ]eferences/ tem portable-patterns.md linkado (para skills autorais)
 - [ ] dapters/ seguem estrutura padrão
 - [ ] settings-hooks.json tem equivalentes documentados para outras plataformas
 

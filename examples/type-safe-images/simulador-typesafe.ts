@@ -40,7 +40,7 @@ class TypeSafeSimulador {
     // Validação: se tem imagem, precisa do header mágico
     const temImagem = req.assets && Object.keys(req.assets).length > 0;
     if (temImagem && !headers?.["TypeSafe-Danger-Zone-Images"]) {
-      throw new Error("❌ Erro 400: faltou o header TypeSafe-Danger-Zone-Images: true");
+      throw new Error("FAIL: Erro 400: faltou o header TypeSafe-Danger-Zone-Images: true");
     }
 
     this.requisicoesFeitas++;
@@ -68,7 +68,7 @@ class TypeSafeSimulador {
         requisicoes: this.requisicoesFeitas,
         custoEstimadoUSD: (this.tokensGastos * 0.000002).toFixed(6), // fictício
       },
-      aviso: "💡 Esta é uma SIMULAÇÃO. A TypeSafe real responderia com base na imagem de verdade.",
+      aviso: " Esta é uma SIMULAÇÃO. A TypeSafe real responderia com base na imagem de verdade.",
     };
   }
 
@@ -233,7 +233,7 @@ TYPESAFE:
 // 5. Rodar tudo
 // ------------------------------------------------------------------
 async function main() {
-  console.log("🚀 SIMULADOR TYPESAFE / JEV — apenas para aprendizado");
+  console.log(" SIMULADOR TYPESAFE / JEV — apenas para aprendizado");
   console.log("Nenhum dado sai do seu computador. Não gasta dinheiro.");
 
   await exemplo1Moderacao();
@@ -257,7 +257,7 @@ async function main() {
    (se houver plano gratuito) e rode com uma foto de verdade.
 `);
 
-  console.log("\n✅ Simulação concluída. Você pode modificar os exemplos acima e rodar novamente.");
+  console.log("\nPASS: Simulação concluída. Você pode modificar os exemplos acima e rodar novamente.");
 }
 
 main().catch(console.error);

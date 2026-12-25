@@ -5,21 +5,21 @@
 
 ---
 
-## ⭐ 跨模型 5 條 META rule（通吃）
+## 跨模型 5 條 META rule（通吃）
 
 1. **鏡頭詞彙是通用貨幣** — `35mm / 85mm / dolly / handheld / low-angle / rack focus / teal-orange` 幾乎所有模型都吃（MJ/Flux/Nano/Sora/Veo/Seedance/Kling/Runway）。想要寫實感就一定用。
 2. **Subject 放最前 10-15 token** — 所有模型都 early-weight 開頭。"ancient Chinese general" 一定 BEFORE "in battlefield fog"。
 3. **導演名分裂** — 不是所有模型都吃：
-   - ✅ 吃：MJ V8.1、SDXL、Sora 2、Veo 3.1
-   - ❌ 刷掉：Flux（BFL 訓練時 scrubbed）、Nano Banana Pro
-   - ⚠️ 不穩：Ideogram、Seedance（弱證據）、Kling（可能 over-weight 出現 "in the style of" artifact）
+   - PASS: 吃：MJ V8.1、SDXL、Sora 2、Veo 3.1
+   - FAIL: 刷掉：Flux（BFL 訓練時 scrubbed）、Nano Banana Pro
+   - WARNING: 不穩：Ideogram、Seedance（弱證據）、Kling（可能 over-weight 出現 "in the style of" artifact）
    - **對策**：中文模型（Seedance / Wan / Hailuo）改用具體視覺詞（墨色、留白、金色逆光、大遠景、慢鏡頭）
 4. **ONE verb per shot** — 兩個以上動詞 = 模型自選 = 混亂。Seedance 特別嚴重（"combining two motion verbs makes the model choose chaos"）。想要複雜動作？分 shot 用 `Cut to:`。
 5. **Anchor-noun 字串一致** — 多鏡頭時同一物件用**完全相同的名稱**。"olive sweater" 不能下一鏡變 "green knit" — Runway、Wan 會 break。
 
 ---
 
-## 🎥 影片模型 per-model 簽名
+## 影片模型 per-model 簽名
 
 ### Seedance 2.0 / 2.5（2026-08-09 更新）
 
@@ -32,8 +32,8 @@
 
 - **結構（首選 — 多鏡頭）：** Bracketed labels
   ```
-  [Style] + [Duration] + [Scene] + [Character] + 
-  [Shot N: time] {Visuals: / Action: / Details:} × 3-5 + 
+  [Style] + [Duration] + [Scene] + [Character] +
+  [Shot N: time] {Visuals: / Action: / Details:} × 3-5 +
   [Audio] + [Constraints]
   ```
 - **結構（單鏡頭 5-10s）：** 一句 format anchor → subject → camera → action → no-X negatives → resolution
@@ -57,20 +57,20 @@
   ```
 - **中文 vs 英文：** **武打/古裝/romance/MV** 寫中文 > 英文（Featured #1 #4 #5 全中文）；西方場景英文較順
 - **禁忌（更新版）：**
-  - ❌ `fast` — 仍是最爛詞，改 `extreme speed / high-octane / kinetic / rapid`
-  - ❌ 多動詞同句 — 仍 true（一個 time block 一個 ONE verb）
-  - ❌ 多主體獨立動作（A 打 B 閃 C 射）
-  - ❌ `--no blur` flag 語法（不支援，但 `no X` 自然語言 OK）
-  - ❌ Chaotic wide 戰場無時間區塊 → 失敗率最高（**3-5 shots 有時間區塊 OK**）
-  - ⚠️ 個別 DP 名（Deakins、Lubezki）— 弱證據；**藝術運動/品牌風格名（Pixar / Ghibli / 90s anime）✅ 有效**
+  - FAIL: `fast` — 仍是最爛詞，改 `extreme speed / high-octane / kinetic / rapid`
+  - FAIL: 多動詞同句 — 仍 true（一個 time block 一個 ONE verb）
+  - FAIL: 多主體獨立動作（A 打 B 閃 C 射）
+  - FAIL: `--no blur` flag 語法（不支援，但 `no X` 自然語言 OK）
+  - FAIL: Chaotic wide 戰場無時間區塊 → 失敗率最高（**3-5 shots 有時間區塊 OK**）
+  - WARNING: 個別 DP 名（Deakins、Lubezki）— 弱證據；**藝術運動/品牌風格名（Pixar / Ghibli / 90s anime）PASS: 有效**
 - **戰鬥 three-beat**：wide 建立間距 → medium 跟拍節奏 → close-up 衝擊/呼吸/腳步
 - **騎馬專 tip：** 低角度 tracking dolly **沿馬側**跑 + dust/steam 粒子 + locked horizon + 1 鏡慢動作
 - **Reference video cheat：** 上傳 ≤15s 動作參考 + `imitate the movements of @video1` — 武打最大 quality jump
 - **2026-04-21 vs 2026-05-18 推翻清單**（重要）：
-  - ❌ 之前說「`cinematic` 是 generic」→ ✅ Seedance 2.0 大量吃
-  - ❌ 之前說「35mm 沒效」→ ✅ 焦段 token 有效
-  - ❌ 之前說「4+ shots 擠 15s」→ ✅ 3-5 shots/15s 是甜蜜點（有時間區塊前提）
-  - ❌ 之前說「`8K` 是 generic」→ ✅ Seedance 2.0 對解析度 token 有反應
+  - FAIL: 之前說「`cinematic` 是 generic」→ PASS: Seedance 2.0 大量吃
+  - FAIL: 之前說「35mm 沒效」→ PASS: 焦段 token 有效
+  - FAIL: 之前說「4+ shots 擠 15s」→ PASS: 3-5 shots/15s 是甜蜜點（有時間區塊前提）
+  - FAIL: 之前說「`8K` 是 generic」→ PASS: Seedance 2.0 對解析度 token 有反應
 
 ### Kling 3.0 / 2.1（快手）
 - **結構：** Scene → Characters → Action → Camera → Audio
@@ -80,7 +80,7 @@
 - **禁忌：** >4-5 distinct nouns break it；"slow motion" 放負面 prompt 沒用；stacking 相機運動
 
 ### Sora 2（OpenAI）
-> 🔴 2026-04-26 app/web 已停運，API 撐到 2026-09-24；以下知識僅供 API 用戶或歷史參考，新任務改用 Runway/Veo/Kling
+> 2026-04-26 app/web 已停運，API 撐到 2026-09-24；以下知識僅供 API 用戶或歷史參考，新任務改用 Runway/Veo/Kling
 - **結構：** Shot-list briefing a cinematographer
 - **長度：** 40-100 字
 - **簽名 token：**
@@ -88,7 +88,7 @@
   - 冒號對白：`Detective: "You're lying."`
   - 光線方向明確：`warm key from left, cool rim from neon`
   - 語氣詞：`professional`, `deadpan`, `dramatic`
-  - **🆕 導演 style 強支援**（31 位範本見 [director-style-library.md](director-style-library.md)）：
+  - ** 導演 style 強支援**（31 位範本見 [director-style-library.md](director-style-library.md)）：
     - `in the style of Wong Kar-wai` — neon + slow-motion + tracking
     - `in the style of Denis Villeneuve` — epic landscape + atmospheric
     - `in the style of Wes Anderson` — symmetric + pastel
@@ -98,7 +98,7 @@
 
 ### Veo 3.1（Google Flow）
 - **結構：** [Cinematography] + [Subject] + [Action] + [Context] + [Style & Ambiance]
-- **🆕 結構 v2（2026-05-19 發現）：JSON-structured prompt** — Veo3 直接解析結構化 JSON，比自由文本更精準。8 個 key：
+- ** 結構 v2（2026-05-19 發現）：JSON-structured prompt** — Veo3 直接解析結構化 JSON，比自由文本更精準。8 個 key：
   ```json
   {
     "shot_name": "Aerial Shot - Car on Dirt Road",
@@ -110,7 +110,7 @@
     "implied_elements": {"sound": "..."}
   }
   ```
-  Source: [`liu-kaining/Awesome-Veo3-Prompts`](https://github.com/liu-kaining/Awesome-Veo3-Prompts) 68⭐ — 31 個 JSON-formatted 範本，雙語版（EN+中文 JSON）。
+  Source: [`liu-kaining/Awesome-Veo3-Prompts`](https://github.com/liu-kaining/Awesome-Veo3-Prompts) 68 — 31 個 JSON-formatted 範本，雙語版（EN+中文 JSON）。
 - **長度：** 1-2 句 simple / 4-8 複雜 / timecode blocks 150+ 字 / **JSON 200-400 字最穩**
 - **簽名 token（唯一 load-bearing audio）：**
   - `SFX: rustle of leaves, distant bird calls`
@@ -143,18 +143,18 @@
 
 ---
 
-## 🖼 圖片模型 per-model 簽名
+## 圖片模型 per-model 簽名
 
 ### Midjourney V8.1
 - **結構：** `[subject], [5-8 details], [lighting], [camera/lens], --ar X:Y --stylize N --style raw --sref/--oref`
 - **長度：** 30-60 comma chips
-- **🆕 V7 sweet spot params（2026-05-19 確認 from [`Pixmind-io/awesome-midjourney-v7-example-prompts`](https://github.com/Pixmind-io/awesome-midjourney-v7-example-prompts)）：**
+- ** V7 sweet spot params（2026-05-19 確認 from [`Pixmind-io/awesome-midjourney-v7-example-prompts`](https://github.com/Pixmind-io/awesome-midjourney-v7-example-prompts)）：**
   - **Portrait/Editorial：** `--ar 4:5 --s 250-350 --v 7`
   - **Cinematic/Documentary：** `--ar 16:9 --s 300-400 --style raw --v 7`
   - **Anime/Concept Art：** `--ar 9:16 --s 400-750 --v 7`
   - **Architecture：** `--ar 3:2 --s 200-300 --v 7`
   - **3D/Isometric：** `--ar 1:1 --s 250 --v 7`
-- **🆕 廣告級 anchor token（V7 證據版）：**
+- ** 廣告級 anchor token（V7 證據版）：**
   - `Editorial fashion portrait` / `Cinematic portrait` / `Documentary photography style`
   - `Hasselblad medium format` / `shot on 35mm film` / `Leica`
   - `Natural window light from left` / `Soft diffused lighting`
@@ -165,7 +165,7 @@
   - `--style raw` 給寫實用，消 MJ house style
   - `--chaos 0-25`、`--exp 5-25`（v7 新）
   - `--sref` 風格 ref + `--sw 50-500`
-  - `--oref` 角色 ref + `--ow 100`（⚠️ Omni Reference 為 V7-only，V8.1 未沿用；如需角色一致改用 `--sref` 或 V8 對應功能）
+  - `--oref` 角色 ref + `--ow 100`（WARNING: Omni Reference 為 V7-only，V8.1 未沿用；如需角色一致改用 `--sref` 或 V8 對應功能）
 - **範例（古代戰士）：**
 ```
 cowboy shot, realistic, male warrior, ancient chinese, beard, long black hair, han_armor, chinese_armor, battleground, volume fog, cinematic pose --ar 97:128 --style raw --stylize 750
@@ -203,7 +203,7 @@ cowboy shot, realistic, male warrior, ancient chinese, beard, long black hair, h
 Corporate headshot of a middle-aged Asian businessman, navy suit, neutral gray background, soft box lighting from 45-degree angle, sharp focus on eyes.
 ```
 
-### 🆕 Nano Banana Pro（2026-05-19 補充 from [`Banana-Prompts/awesome-nano-banana-prompts`](https://github.com/Banana-Prompts/awesome-nano-banana-prompts) 51⭐）
+### Nano Banana Pro（2026-05-19 補充 from [`Banana-Prompts/awesome-nano-banana-prompts`](https://github.com/Banana-Prompts/awesome-nano-banana-prompts) 51）
 - **核心發現：** Nano Banana 短句也能 work（單 sentence + style anchor）
 - **短式範例：**
   ```
@@ -221,15 +221,15 @@ Corporate headshot of a middle-aged Asian businessman, navy suit, neutral gray b
 
 ---
 
-## 🎵 音樂模型 per-model 簽名
+## 音樂模型 per-model 簽名
 
 ### Suno v5.5（2026-05-19 大更新 — 1000+ prompts 證據）
 
-> **Source：** [`naqashmunir21/awesome-suno-prompts`](https://github.com/naqashmunir21/awesome-suno-prompts) 37⭐ (CC0)，1000+ genre-organized prompts
+> **Source：** [`naqashmunir21/awesome-suno-prompts`](https://github.com/naqashmunir21/awesome-suno-prompts) 37 (CC0)，1000+ genre-organized prompts
 
 - **結構：** 4-line body — `主風格 vocals/style` + `製作元素 production tags` + `情緒 energy` + `BPM + Key`
 - **長度：** 30-80 字 / 4 行
-- **🆕 BPM + Key 必標**（這是 v5 sweet spot）：
+- ** BPM + Key 必標**（這是 v5 sweet spot）：
   - `BPM: 128, Key: C Major` — Pop / Dance
   - `BPM: 90, Key: A Minor` — Hip-Hop / Trap
   - `BPM: 140, Key: F# Minor` — EDM Festival
@@ -246,20 +246,20 @@ Corporate headshot of a middle-aged Asian businessman, navy suit, neutral gray b
   - **Jazz / Blues：** `walking bass line`, `swing rhythm`, `brass section`, `improvised solo`
 - **Use Case + Energy tag 約定**：
   ```
-  **Use Case:** TikTok viral hits, summer anthems
-  **Energy:** 9/10
-  **Notable Feature:** Perfect for social media campaigns
+**Use Case:** TikTok viral hits, summer anthems
+**Energy:** 9/10
+**Notable Feature:** Perfect for social media campaigns
   ```
   雖然不會送進 Suno，但**標註幫助你日後 reuse**。
 - **禁忌：** 同一行寫 >3 種衝突 genre（"jazz + EDM + country"）、模糊形容詞（"good music"）、無 BPM 反而易隨機
 
 ---
 
-## 🎯 跨模型 workflow 組合（實戰）
+## 跨模型 workflow 組合（實戰）
 
 ### 寫實戰鬥短片（當前 use case）
 1. **Nano Pro / Midjourney V8.1 + Hao0321 ref** → 生 key frame 圖（含武打氛圍）
-2. **Kling 3.0 / Runway Gen-4.5 / Veo 3.1** 用該圖做 i2v（Sora 2 🔴 已停運，不再列為活平台）
+2. **Kling 3.0 / Runway Gen-4.5 / Veo 3.1** 用該圖做 i2v（Sora 2  已停運，不再列為活平台）
    - Kling：40-80 字、handheld + whip pans
    - Runway Gen-4.5：25-60 字、`camera tracks from behind` + low-angle（接替 Sora 2 bodycam 寫實感）
    - Veo 3.1：加 `SFX: horse hooves, steel clash` + `Ambient: battle drums`
@@ -275,7 +275,7 @@ Corporate headshot of a middle-aged Asian businessman, navy suit, neutral gray b
 
 ---
 
-## 📌 重要踩坑記（2026-04-21 實戰驗證）
+## 重要踩坑記（2026-04-21 實戰驗證）
 
 1. **Seedance 英文戰鬥 prompt = 失敗** — 4 shot 擠 15s、導演名堆、fast 動詞、chaotic wide → 效果差
 2. **修正方向**：中文 + 8 維公式 + 單鏡單動詞 + Constraints tail + 低角度跟馬側
@@ -284,9 +284,9 @@ Corporate headshot of a middle-aged Asian businessman, navy suit, neutral gray b
 
 ---
 
-## 🔗 Sources（研究時的權威站）
+## Sources（研究時的權威站）
 
-- OpenAI Sora 2 Prompting Guide Cookbook（🔴 平台已停運，僅存歷史參考）
+- OpenAI Sora 2 Prompting Guide Cookbook（ 平台已停運，僅存歷史參考）
 - Google Cloud - Ultimate Veo 3.1 Guide
 - Runway Gen-4.5 / Aleph Prompting Guides
 - fal.ai Kling 3.0 / Wan 2.6 / Seedream 5.0 prompt guides

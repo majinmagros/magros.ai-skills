@@ -167,13 +167,13 @@ async function cloneVoice(params: {
   const py = spawn('python', ['scripts/qwen-tts-bridge.py'], { stdio: ['pipe', 'pipe', 'inherit'] });
   py.stdin.write(JSON.stringify(params));
   py.stdin.end();
-  
+
   const output = await new Promise<string>(resolve => {
     let data = '';
     py.stdout.on('data', chunk => data += chunk);
     py.on('close', () => resolve(data));
   });
-  
+
   return JSON.parse(output).files;
 }
 ```

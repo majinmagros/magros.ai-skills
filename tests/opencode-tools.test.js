@@ -1,7 +1,7 @@
 /**
  * Tests for OpenCode custom tools
- * 
- * Tests the 7 custom tools: run-tests, check-coverage, security-audit, 
+ *
+ * Tests the 7 custom tools: run-tests, check-coverage, security-audit,
  * format-code, lint-check, git-summary, changed-files
  */
 
@@ -33,10 +33,10 @@ async function loadTools() {
     encoding: "utf8",
   })
   assert.strictEqual(buildResult.status, 0, buildResult.stderr || buildResult.stdout)
-  
+
   const toolsDir = path.join(repoRoot, ".opencode", "dist", "tools")
   const tools = {}
-  
+
   // Load each tool
   const toolFiles = [
     "format-code.js",
@@ -47,7 +47,7 @@ async function loadTools() {
     "check-coverage.js",
     "security-audit.js",
   ]
-  
+
   for (const toolFile of toolFiles) {
     const toolPath = path.join(toolsDir, toolFile)
     if (fs.existsSync(toolPath)) {
@@ -57,7 +57,7 @@ async function loadTools() {
       tools[toolName] = toolModule.default || toolModule
     }
   }
-  
+
   return tools
 }
 
@@ -214,12 +214,12 @@ async function main() {
           spawnSync("git", ["init"], { cwd: projectDir })
           spawnSync("git", ["config", "user.email", "test@test.com"], { cwd: projectDir })
           spawnSync("git", ["config", "user.name", "Test"], { cwd: projectDir })
-          
+
           // Create a file and commit
           fs.writeFileSync(path.join(projectDir, "test.txt"), "test")
           spawnSync("git", ["add", "test.txt"], { cwd: projectDir })
           spawnSync("git", ["commit", "-m", "test commit"], { cwd: projectDir })
-          
+
           const context = createMockContext(projectDir)
           const result = await tools.gitsummary.execute(
             { depth: 1, includeDiff: false },

@@ -157,11 +157,11 @@ same outfit, warm interior light, close-up shallow DoF.
 **核心：講清楚「改什麼 + 保留什麼」**
 
 ```
-❌ 不明確：
+FAIL: 不明確：
 "make it better"
 "change the look"
 
-✅ 明確：
+PASS: 明確：
 "keep the subject's face, hair, and clothing unchanged. Change only the
 background from a plain studio to a sunlit meadow with wildflowers."
 ```
@@ -190,13 +190,13 @@ Same lighting tone as reference 3.
 
 | 能力 | Nano Banana Pro | Seedream 4.5/5 | Flux 1.1 Pro | Midjourney v7 |
 |---|---|---|---|---|
-| 文字渲染 | ⭐⭐⭐⭐⭐ 業界第一 | ⭐⭐⭐⭐⭐ 中英文雙強 | ⭐⭐⭐⭐ | ⭐⭐⭐ |
-| 角色一致性 | ⭐⭐⭐⭐⭐ (5 人) | ⭐⭐⭐ 需要 reference | ⭐⭐⭐ Kontext | ⭐⭐⭐⭐ --oref |
-| 自然語言編輯 | ⭐⭐⭐⭐⭐ 對話式 | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ Kontext | ⭐⭐ |
-| 寫實攝影 | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ 最寫實 | ⭐⭐⭐⭐ |
-| 藝術插畫 | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ 美感最高 |
-| 中文文化 | ⭐⭐⭐ | ⭐⭐⭐⭐⭐ 中式最強 | ⭐⭐ | ⭐⭐⭐ |
-| 多圖融合 | ⭐⭐⭐⭐⭐ 原生 | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ Kontext | ⭐⭐⭐ |
+| 文字渲染 |  業界第一 |  中英文雙強 |  |  |
+| 角色一致性 |  (5 人) |  需要 reference |  Kontext |  --oref |
+| 自然語言編輯 |  對話式 |  |  Kontext |  |
+| 寫實攝影 |  |  |  最寫實 |  |
+| 藝術插畫 |  |  |  |  美感最高 |
+| 中文文化 |  |  中式最強 |  |  |
+| 多圖融合 |  原生 |  |  Kontext |  |
 | 定價 | $0.039/image | 中低 | 中 | 訂閱 $10+/月 |
 | 商業授權 | ✓ Google 授權 | ✓ | ✓ Pro | ✓ Basic+ |
 

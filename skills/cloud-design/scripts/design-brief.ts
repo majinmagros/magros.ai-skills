@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * design-brief.ts — Wizard para capturar brief de design.
- * 
+ *
  * Uso: npx ts-node scripts/design-brief.ts
  */
 
@@ -33,7 +33,7 @@ interface DesignBrief {
 
 const PROJECT_TYPES = [
   'landing-page',
-  'pitch-deck', 
+  'pitch-deck',
   'dashboard',
   'social-post',
   'pm-spec',
@@ -143,9 +143,9 @@ async function main() {
   const briefPath = join(projectDir, 'brief.json');
   writeFileSync(briefPath, JSON.stringify(brief, null, 2), 'utf8');
 
-  console.log('\n✅ Brief salvo!');
-  console.log(`📁 Projeto: ${projectDir}`);
-  console.log(`📄 Brief: ${briefPath}`);
+  console.log('\nPASS: Brief salvo!');
+  console.log(` Projeto: ${projectDir}`);
+  console.log(` Brief: ${briefPath}`);
   console.log('\nPróximos passos:');
   console.log('  1. npx ts-node scripts/design-direction.ts   # Lock visual direction');
   console.log('  2. npx ts-node scripts/generate-artifact.ts  # Gerar artifact');

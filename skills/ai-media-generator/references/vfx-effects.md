@@ -262,7 +262,7 @@ Cut to: particles disperse as hand passes through.
 
 ## Part 10 — 超難 VFX 情境的 Prompt Recipes
 
-### 💧 水下世界
+### 水下世界
 ```
 Underwater scene, dappled sunlight caustics on sandy floor, visible
 suspended particles, slight blue-green color shift, gentle current
@@ -270,7 +270,7 @@ movement, bubble streams rising, long focal length with shallow DoF
 isolating fish subject, natural reef coral in background
 ```
 
-### 🌋 火山爆發
+### 火山爆發
 ```
 Volcanic eruption at dusk, lava fountain spewing orange molten rock, black
 smoke plume reaching stratosphere, volcanic ash fall foreground, lightning
@@ -278,7 +278,7 @@ within the ash cloud, hero shot from low angle with silhouetted figure
 witnessing, Hoyte van Hoytema IMAX 70mm
 ```
 
-### 🌆 賽博龐克雨夜
+### 賽博龐克雨夜
 ```
 Cyberpunk megacity rain-soaked street at night, neon magenta and cyan
 signage reflected in puddles, Cinestill 800T halation bloom around every
@@ -286,7 +286,7 @@ light source, volumetric haze from food stalls, dense atmospheric depth,
 Roger Deakins Blade Runner 2049 cinematography, anamorphic 2.39:1
 ```
 
-### 🚀 宇宙飛船內部
+### 宇宙飛船內部
 ```
 Interior of spacecraft, mixed lighting: warm practical panel lights vs
 cool cold-blue emergency strip lights, weightless dust particles floating,
@@ -295,7 +295,7 @@ through window, cables and tubes lit by practical panel illumination, Greig
 Fraser Alexa 65 cinematography
 ```
 
-### 🌲 魔幻森林
+### 魔幻森林
 ```
 Enchanted forest at twilight, dense volumetric god rays piercing through
 ancient canopy, floating magical particles drifting upward (fireflies plus
@@ -304,7 +304,7 @@ practical accent light, cool blue-green base with warm accent from magical
 sources, Terrence Malick Lubezki-style Steadicam drift
 ```
 
-### ⚔️ 武俠決鬥
+### 武俠決鬥
 ```
 Two wuxia swordsmasters mid-duel in a bamboo forest at dawn, slow motion
 240fps, falling bamboo leaves drift around them, misty morning air with
@@ -313,7 +313,7 @@ weightlessness, Zhang Yimou saturated emerald and amber, Panavision
 anamorphic horizontal flares on the blades as they catch light
 ```
 
-### 🎭 超現實夢境
+### 超現實夢境
 ```
 Dreamlike surreal scene, objects floating impossibly without gravity, soft
 backlit subject with long shadow, muted pastel palette shifting subtly
@@ -322,7 +322,7 @@ Gondry handmade practical feel, time moving at half-speed, unresolved
 reality
 ```
 
-### 🏛️ 古希臘 / 神話
+### 古希臘 / 神話
 ```
 Ancient Greek temple at golden hour, marble columns catching warm sunset
 rays, god rays streaming between columns creating cathedral light, dust
@@ -330,7 +330,7 @@ motes floating, ambient haze, Ridley Scott Gladiator-style grandeur,
 overhead crane shot establishing scale, Arri Alexa 65 with Cooke S7/i
 ```
 
-### 🕳️ Horror / 恐怖
+### Horror / 恐怖
 ```
 Dimly lit abandoned hospital corridor, flickering fluorescent practical
 lights with green color cast, thin layer of haze, muted desaturated
@@ -345,12 +345,12 @@ lowlight, locked tripod, no music cue
 
 **案例：廣告「登山家登頂，暴風雪中的頑強」**
 
-### ❌ 無 VFX 語彙
+### FAIL: 無 VFX 語彙
 ```
 mountaineer reaching summit in snowstorm, epic
 ```
 
-### ✅ VFX-directed
+### PASS: VFX-directed
 ```
 A solitary mountaineer in technical orange gear reaches the summit of a
 sheer peak during a blizzard. Wide heroic low-angle shot with mountain

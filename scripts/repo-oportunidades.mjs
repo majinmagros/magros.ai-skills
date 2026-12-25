@@ -28,7 +28,7 @@ async function findSkills(repo) {
   console.log(`[${repo}] Buscando recursivamente...`);
   const tree = gh(['api', `repos/${repo}/git/trees/master?recursive=1`]);
   if (!tree || !tree.tree) return [];
-  
+
   const skillFiles = tree.tree.filter(f => f.path.endsWith('SKILL.md'));
   const skills = [];
 
@@ -38,7 +38,7 @@ async function findSkills(repo) {
 
     const raw = Buffer.from(content.content, 'base64').toString('utf8');
     const skillName = file.path.split('/').slice(-2, -1)[0];
-    
+
     // Parse frontmatter
     const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
     const meta = { name: skillName, path: file.path };

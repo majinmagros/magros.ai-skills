@@ -9,7 +9,7 @@
 
 ---
 
-## 🎭 角色卡 (Character Cards)
+## 角色卡 (Character Cards)
 
 ### @深夜鳥-少女 (Aya-夜貓版)
 **首次出現：** 2026-04-18 OiiOii + Flow 深夜鳥系列
@@ -23,7 +23,7 @@
 **最佳平台：** Flow Veo 3.1 (生過兩版) / Kling I2V / Runway Gen-4 Refs
 **English tokens：**
 ```
-a 16-year-old girl with long black hair and bangs, wearing a cream oversized 
+a 16-year-old girl with long black hair and bangs, wearing a cream oversized
 cardigan over a dark t-shirt, shy gentle smile
 ```
 
@@ -42,8 +42,8 @@ cardigan over a dark t-shirt, shy gentle smile
 **最佳平台：** Kling 3.0 Native Audio / Flow Veo 3.1 / Seedance multi-shot
 **English tokens：**
 ```
-a 14-year-old girl with long black hair, wearing a crimson-red hooded cloak 
-over cream leather traveling clothes, small leather pouch at waist, wonder 
+a 14-year-old girl with long black hair, wearing a crimson-red hooded cloak
+over cream leather traveling clothes, small leather pouch at waist, wonder
 and quiet unease on her face
 ```
 
@@ -60,7 +60,7 @@ and quiet unease on her face
 **最佳平台：** Seedance 1.0 Pro (multi-shot 故事)
 **English tokens：**
 ```
-a woman in her late 20s with short black hair in a low ponytail, wearing a 
+a woman in her late 20s with short black hair in a low ponytail, wearing a
 crisp white collared shirt and brown apron, thin silver ring on left hand
 ```
 
@@ -77,7 +77,7 @@ crisp white collared shirt and brown apron, thin silver ring on left hand
 **最佳平台：** OiiOii Story Video / Kling 武俠感 / Seedance
 **English tokens：**
 ```
-Chef Lin, middle-aged man, white chef coat, scar on left brow, 
+Chef Lin, middle-aged man, white chef coat, scar on left brow,
 digital cigarette in mouth
 ```
 
@@ -91,7 +91,7 @@ digital cigarette in mouth
 - 琥珀色發光雙眼
 **English tokens：**
 ```
-tall figure in a black trench coat, face hidden under a wide-brim hat, 
+tall figure in a black trench coat, face hidden under a wide-brim hat,
 glowing amber eyes
 ```
 
@@ -108,20 +108,20 @@ glowing amber eyes
 **最佳平台：** Kling 2.6 Pro / 3.0 Noir prompts / Runway Gen-4
 **English tokens：**
 ```
-a weary male detective in his 30s, damp charcoal-grey trench coat, 
+a weary male detective in his 30s, damp charcoal-grey trench coat,
 stubble, tired eyes lit by a dying cigarette ember
 ```
 
 ---
 
-## 🎨 風格卡 (Style Cards)
+## 風格卡 (Style Cards)
 
 ### @Shinkai-Ghibli-Blend
 **場景適用：** 動漫異世界 / 校園青春 / 療癒日常
 **Style token：**
 ```
-Makoto Shinkai cinematic anime blended with Studio Ghibli hand-painted 
-backgrounds, Hoyte van Hoytema warm-cool contrast, Kodak Vision3 500T 
+Makoto Shinkai cinematic anime blended with Studio Ghibli hand-painted
+backgrounds, Hoyte van Hoytema warm-cool contrast, Kodak Vision3 500T
 emulation, volumetric god rays piercing the canopy, 16:9 widescreen
 ```
 **配套 SFX：** 風吹樹葉、鳥鳴、遠處環境、少女的呼吸
@@ -131,10 +131,10 @@ emulation, volumetric god rays piercing the canopy, 16:9 widescreen
 **場景適用：** 賽博龐克偵探 / 未來城市夜景
 **Style token：**
 ```
-shot by Roger Deakins, Panavision C-Series anamorphic 50mm at T2.0, 
-Arri Alexa LF, Cinestill 800T emulation with heavy red halation around 
-every light source, teal shadows crushed deep, sodium-amber highlights, 
-magenta-cyan neon rim, 2.39:1 anamorphic horizontal flares, volumetric 
+shot by Roger Deakins, Panavision C-Series anamorphic 50mm at T2.0,
+Arri Alexa LF, Cinestill 800T emulation with heavy red halation around
+every light source, teal shadows crushed deep, sodium-amber highlights,
+magenta-cyan neon rim, 2.39:1 anamorphic horizontal flares, volumetric
 atmospheric haze
 ```
 
@@ -142,8 +142,8 @@ atmospheric haze
 **場景適用：** HK 90s 懷舊 / 慢動作步態 / 紅綠色彩碰撞
 **Style token：**
 ```
-Wong Kar-wai style, Christopher Doyle handheld cinematography, 
-stepped-frame slow motion at 48fps printed to 24fps, Fuji 8mm film grain, 
+Wong Kar-wai style, Christopher Doyle handheld cinematography,
+stepped-frame slow motion at 48fps printed to 24fps, Fuji 8mm film grain,
 saturated red and emerald color collision, In the Mood for Love palette
 ```
 
@@ -151,8 +151,8 @@ saturated red and emerald color collision, In the Mood for Love palette
 **場景適用：** 科技產品廣告 / 靜物極簡
 **Style token：**
 ```
-Apple product commercial aesthetic, pure white cyclorama infinity background, 
-100mm macro at f/8 focus stacked, Phase One IQ4 150MP, cool 5600K lighting, 
+Apple product commercial aesthetic, pure white cyclorama infinity background,
+100mm macro at f/8 focus stacked, Phase One IQ4 150MP, cool 5600K lighting,
 seamless gradient, zero grain, zero imperfection
 ```
 
@@ -160,8 +160,8 @@ seamless gradient, zero grain, zero imperfection
 **場景適用：** 運動廣告 / 英雄鏡 / 汗珠慢動作
 **Style token：**
 ```
-Nike commercial heroic aesthetic, 200fps Phantom Flex 4K slow motion, 
-low-angle hero shot, sweat droplets frozen mid-air, bleach bypass crushed 
+Nike commercial heroic aesthetic, 200fps Phantom Flex 4K slow motion,
+low-angle hero shot, sweat droplets frozen mid-air, bleach bypass crushed
 blacks, stadium arc lamp rim light, saturated brand red gel
 ```
 
@@ -169,14 +169,14 @@ blacks, stadium arc lamp rim light, saturated brand red gel
 **場景適用：** 文青獨立 / 冷靜敘事 / 真實不美化
 **Style token：**
 ```
-A24 indie film aesthetic, naturalistic unglamorous cinematography, handheld 
-subtle shake, 35mm film grain, Kodak Vision3 500T, available natural light 
+A24 indie film aesthetic, naturalistic unglamorous cinematography, handheld
+subtle shake, 35mm film grain, Kodak Vision3 500T, available natural light
 only, slight green color cast, real skin texture no beauty retouching
 ```
 
 ---
 
-## 🎵 Suno 聲線/風格卡 (Persona / Style Cards)
+## Suno 聲線/風格卡 (Persona / Style Cards)
 
 > 把每首生成過的歌存成可重用 Persona — 下次只換 lyrics，style 自動繼承，省 5 倍 type 量。
 > 完整 SOP 見 [site-profiles/suno.md §6 Speed Optimization](../automation/site-profiles/suno.md)
@@ -187,7 +187,7 @@ only, slight green color cast, real skin texture no beauty retouching
 ```
 Lo-fi Mandarin sentimental ballad in C major, 72 BPM, Rhodes MK II electric piano
 through tape saturation, fingerpicked nylon-string guitar, brushed kit ghost snares,
-side-chained warm pads, female vocal close-mic intimate breath, vinyl crackle 
+side-chained warm pads, female vocal close-mic intimate breath, vinyl crackle
 ambience, late-night convenience store atmosphere, 70s soft city pop production
 ```
 **配套主題：** 雨夜、便利店、孤單溫柔、城市寂寞
@@ -197,7 +197,7 @@ ambience, late-night convenience store atmosphere, 70s soft city pop production
 **首次生成：** 2026-04-20 Suno v4.5-all (4:07)
 **Style token：**
 ```
-Smooth acoustic Mandarin folk-pop in D major, 78 BPM, fingerpicked steel-string 
+Smooth acoustic Mandarin folk-pop in D major, 78 BPM, fingerpicked steel-string
 guitar, Wurlitzer 200A electric piano, brushed jazz kit, walking upright bass,
 warm female vocal with subtle vibrato, autumn afternoon golden hour atmosphere,
 70s Taiwanese folk revival production
@@ -209,9 +209,9 @@ warm female vocal with subtle vibrato, autumn afternoon golden hour atmosphere,
 **首次生成：** 2026-04-20 Suno v4.5-all (4:23 + 4:19)
 **Style token：**
 ```
-Indie Mandarin winter ballad in A minor, 68 BPM, glassy felted piano, 
-ambient pad textures, gentle brushed kit, sub-bass low end, female vocal 
-ethereal close-mic, snow-covered Hokkaido aesthetic, Sigur Rós-inspired 
+Indie Mandarin winter ballad in A minor, 68 BPM, glassy felted piano,
+ambient pad textures, gentle brushed kit, sub-bass low end, female vocal
+ethereal close-mic, snow-covered Hokkaido aesthetic, Sigur Rós-inspired
 post-rock build, cinematic crescendo
 ```
 **配套主題：** 冬天、雪、思念、距離
@@ -222,8 +222,8 @@ post-rock build, cinematic crescendo
 **Style token：**
 ```
 Smooth jazz Mandarin pop ballad in G major, 84 BPM, intimate Hammond B3 organ,
-brushed jazz kit, walking upright bass, muted trumpet solos, female vocal 
-sultry close-mic, late-night jazz cafe atmosphere, Diana Krall-inspired 
+brushed jazz kit, walking upright bass, muted trumpet solos, female vocal
+sultry close-mic, late-night jazz cafe atmosphere, Diana Krall-inspired
 production, smoky room ambience
 ```
 **配套主題：** 咖啡、深夜、爵士、成熟思考
@@ -234,8 +234,8 @@ production, smoky room ambience
 **Style token：**
 ```
 Warm Mandarin folk-pop in F major, 96 BPM, fingerpicked acoustic guitar,
-ukulele, soft handclaps, glockenspiel sparkles, accordion warmth, female 
-vocal bright cheerful, kitchen warmth atmosphere, 70s Taiwanese sunshine 
+ukulele, soft handclaps, glockenspiel sparkles, accordion warmth, female
+vocal bright cheerful, kitchen warmth atmosphere, 70s Taiwanese sunshine
 pop production
 ```
 **配套主題：** 家、廚房、日常、溫暖
@@ -243,7 +243,7 @@ pop production
 
 ---
 
-## 🌍 場景卡 (Scene Cards)
+## 場景卡 (Scene Cards)
 
 ### @Taipei-夜市-Cyberpunk
 **核心元素：**
