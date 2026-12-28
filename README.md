@@ -2,6 +2,11 @@
 
 Biblioteca pessoal de skills de IA para agentes de código (Claude Code, OpenCode, Codex, etc.).
 
+> 🧑 **Feito por uma pessoa real.** Sou o Magros, engenheiro de software em São Paulo.
+> Cada skill autoral daqui foi testada no meu trabalho real antes de entrar —
+> nada de conteúdo gerado em massa sem dono. Se uma skill te ajudar, apoia via
+> Pix (chave no fim deste README) ou GitHub Sponsors.
+
 Este repositório é uma **base do bundle ECC v2.2.0** ([Everything Claude Code](https://github.com/affaan-m/ECC), MIT) com um conjunto de **skills autorais** adicionadas por cima.
 
 > **Primeira vez aqui?** Veja o [Guia de Instalação para Iniciantes](GUIA-INSTALACAO-INICIANTES.md) —
