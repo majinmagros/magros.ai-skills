@@ -21,13 +21,13 @@ Este repositório é uma **base do bundle ECC v2.2.0** ([Everything Claude Code]
 
 ## Catálogo
 
-Access to 69 agents, 542 skills, and 94 legacy command shims.
+Access to 69 agents, 546 skills, and 94 legacy command shims.
 
 | Feature | Claude Code | Cursor IDE | Codex CLI | OpenCode |
 |---------|------------|------------|-----------|----------|
 | Agents | PASS: 69 agents | Shared | Shared | 1 |
 | Commands | PASS: 94 commands | Shared | Shared | 1 |
-| Skills | PASS: 542 skills | Shared | Shared | 1 |
+| Skills | PASS: 546 skills | Shared | Shared | 1 |
 
 ## Navegue por área
 

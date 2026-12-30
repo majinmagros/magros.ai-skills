@@ -273,7 +273,8 @@
         "skills/landing-page-design",
         "skills/redesign-existing-projects",
         "skills/powerbi-claude-mcp",
-        "skills/mcp-server-python"
+        "skills/mcp-server-python",
+        "skills/interface-sem-maos"
       ],
       "targets": [
         "claude",
@@ -584,7 +585,8 @@
         "skills/documentation-lookup",
         "skills/pesquisa-social",
         "skills/auditoria-cientifica-ia",
-        "skills/rea-reverse-engineering"
+        "skills/rea-reverse-engineering",
+        "skills/busca-arquivo-variantes"
       ],
       "targets": [
         "claude",
@@ -713,7 +715,9 @@
         "skills/muse-spaces",
         "skills/muse-ligacoes-ia",
         "skills/n8n-mcp-server",
-        "skills/n8n-inbox-triage"
+        "skills/n8n-inbox-triage",
+        "skills/copiloto-negociacao-ao-vivo",
+        "skills/dispositivo-sem-nuvem"
       ],
       "targets": [
         "claude",
