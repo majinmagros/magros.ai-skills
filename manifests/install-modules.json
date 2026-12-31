@@ -652,7 +652,11 @@
         "skills/junior-seniorizado-playbook",
         "skills/carrossel-autopilot",
         "skills/explicacao-em-degraus",
-        "skills/chatgpt-work-dot-team"
+        "skills/chatgpt-work-dot-team",
+        "skills/dinheiro-esquecido",
+        "skills/caca-peca-perdida",
+        "skills/candidatura-assistida",
+        "skills/negociacao-de-conta"
       ],
       "targets": [
         "claude",
@@ -816,7 +820,8 @@
         "skills/x-api",
         "skills/social-publisher",
         "skills/dm-keyword-automation",
-        "skills/linkedin-inbox-triage"
+        "skills/linkedin-inbox-triage",
+        "skills/copiloto-redes-sociais"
       ],
       "targets": [
         "claude",
