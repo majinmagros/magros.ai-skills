@@ -14,6 +14,8 @@
     "automacao-deterministica",
     "avaliar-ferramenta-ia",
     "baixar-musica",
+    "caca-peca-perdida",
+    "candidatura-assistida",
     "cartao-pontos-optimizer",
     "caveman-saida-enxuta",
     "checklist-requisitos",
@@ -33,6 +35,7 @@
     "conversa",
     "coordenacao",
     "context-handoff-compact",
+    "copiloto-redes-sociais",
     "criar-campanha-visual",
     "criar-skill",
     "criatividade",
@@ -40,6 +43,7 @@
     "design-code-drift-ci",
     "design-in-repo",
     "devin-ecosystem",
+    "dinheiro-esquecido",
     "dnb-production",
     "doctor",
     "drive-screen-os-control",
@@ -115,6 +119,7 @@
     "figma-designer",
     "landing-page-design",
     "redesign-existing-projects",
-    "landing-page-audit"
+    "landing-page-audit",
+    "negociacao-de-conta"
   ]
 }
