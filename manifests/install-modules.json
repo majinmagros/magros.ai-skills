@@ -821,7 +821,9 @@
         "skills/social-publisher",
         "skills/dm-keyword-automation",
         "skills/linkedin-inbox-triage",
-        "skills/copiloto-redes-sociais"
+        "skills/copiloto-redes-sociais",
+        "skills/territorio-do-canal",
+        "skills/auditoria-conteudo-substituivel-ia"
       ],
       "targets": [
         "claude",
