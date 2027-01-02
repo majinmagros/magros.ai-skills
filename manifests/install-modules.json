@@ -661,7 +661,10 @@
         "skills/tribunal-da-ideia",
         "skills/auditoria-de-cliques",
         "skills/criterio-de-pronto",
-        "skills/vender-item-parado"
+        "skills/vender-item-parado",
+        "skills/parceiro-conversacao-idioma",
+        "skills/vocabulario-visual-camera",
+        "skills/auditoria-pronuncia-ia-voz"
       ],
       "targets": [
         "claude",
