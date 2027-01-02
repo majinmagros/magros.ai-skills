@@ -664,7 +664,10 @@
         "skills/vender-item-parado",
         "skills/parceiro-conversacao-idioma",
         "skills/vocabulario-visual-camera",
-        "skills/auditoria-pronuncia-ia-voz"
+        "skills/auditoria-pronuncia-ia-voz",
+        "skills/prompt-salvo-para-skill",
+        "skills/benchmark-custo-por-tarefa",
+        "skills/nao-seja-o-gatilho"
       ],
       "targets": [
         "claude",
