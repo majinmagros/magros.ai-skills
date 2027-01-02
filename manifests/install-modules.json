@@ -548,7 +548,8 @@
         "skills/vibe-security-scanner",
         "skills/muse-cofre-senhas",
         "skills/agent-config-audit",
-        "skills/vibe-coding-seguro"
+        "skills/vibe-coding-seguro",
+        "skills/revisao-permissoes-e-memoria"
       ],
       "targets": [
         "claude",
@@ -659,7 +660,8 @@
         "skills/negociacao-de-conta",
         "skills/tribunal-da-ideia",
         "skills/auditoria-de-cliques",
-        "skills/criterio-de-pronto"
+        "skills/criterio-de-pronto",
+        "skills/vender-item-parado"
       ],
       "targets": [
         "claude",
@@ -728,7 +730,9 @@
         "skills/n8n-mcp-server",
         "skills/n8n-inbox-triage",
         "skills/copiloto-negociacao-ao-vivo",
-        "skills/dispositivo-sem-nuvem"
+        "skills/dispositivo-sem-nuvem",
+        "skills/vigia-de-pagina",
+        "skills/foto-da-geladeira-cardapio"
       ],
       "targets": [
         "claude",
