@@ -13,6 +13,7 @@
     "auditoria-artefatos",
     "auditoria-conteudo-substituivel-ia",
     "auditoria-de-cliques",
+    "auditoria-pronuncia-ia-voz",
     "automacao-deterministica",
     "avaliar-ferramenta-ia",
     "baixar-musica",
@@ -95,6 +96,7 @@
     "negociacao-de-conta",
     "obsidian-cli",
     "opencode-agents",
+    "parceiro-conversacao-idioma",
     "pesquisa-social",
     "pipeline-video-agente",
     "plain-language-response",
@@ -136,6 +138,7 @@
     "vibe-security-scanner",
     "video-editor-claude-code",
     "vigia-de-pagina",
+    "vocabulario-visual-camera",
     "workflows",
     "youtube-packaging"
   ]
