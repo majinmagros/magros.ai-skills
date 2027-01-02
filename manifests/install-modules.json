@@ -656,7 +656,10 @@
         "skills/dinheiro-esquecido",
         "skills/caca-peca-perdida",
         "skills/candidatura-assistida",
-        "skills/negociacao-de-conta"
+        "skills/negociacao-de-conta",
+        "skills/tribunal-da-ideia",
+        "skills/auditoria-de-cliques",
+        "skills/criterio-de-pronto"
       ],
       "targets": [
         "claude",
